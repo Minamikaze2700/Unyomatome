@@ -230,6 +230,45 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "sideView": {
+            "template": "noda",
+            "bodyFill": "#d8be88",
+            "outline": "#111111",
+            "stripeLayers": [
+              {
+                "x": 4,
+                "y": 29.5,
+                "width": 132,
+                "height": 10.3,
+                "color": "#f25925"
+              },
+              {
+                "x": 4,
+                "y": 46.5,
+                "width": 132,
+                "height": 1.5,
+                "color": "#f25925"
+              }
+            ]
+          },
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -253,6 +292,24 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -314,7 +371,33 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "8163": "行先表示字幕式",
+            "8263": "行先表示字幕式",
+            "8363": "行先表示字幕式",
+            "8463": "行先表示字幕式",
+            "8763": "行先表示字幕式",
+            "8863": "行先表示字幕式"
+          }
         },
         {
           "id": "8166",
@@ -337,6 +420,24 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -360,6 +461,24 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -383,6 +502,24 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -406,6 +543,24 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -429,12 +584,51 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.27,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         }
       ],
       "formationType": "8000型",
       "manufacturingYear": "1963年～1983年",
-      "manufacturer": "アルナ工機（旧ナニワ工機）・日本車輌製造・汽車製造・東急車輛製造・富士重工業"
+      "manufacturer": "アルナ工機（旧ナニワ工機）・日本車輌製造・汽車製造・東急車輛製造・富士重工業",
+      "sideView": {
+        "template": "noda",
+        "bodyFill": "#fffbf1",
+        "outline": "#111111",
+        "stripeLayers": [
+          {
+            "x": 4,
+            "y": 39.4,
+            "width": 132,
+            "height": 1.45,
+            "color": "#2fb6e9"
+          },
+          {
+            "x": 4,
+            "y": 41.4,
+            "width": 132,
+            "height": 1.55,
+            "color": "#0055d2"
+          }
+        ]
+      }
     },
     {
       "type": "10030型",
@@ -476,6 +670,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -499,6 +703,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -522,6 +736,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -545,6 +769,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -568,6 +802,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -629,7 +873,33 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "11651": "行先表示字幕式",
+            "12651": "行先表示字幕式",
+            "13651": "行先表示字幕式",
+            "14651": "行先表示字幕式",
+            "15651": "行先表示字幕式",
+            "16651": "行先表示字幕式"
+          }
         },
         {
           "id": "11652",
@@ -690,7 +960,33 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "11652": "行先表示字幕式",
+            "12652": "行先表示字幕式",
+            "13652": "行先表示字幕式",
+            "14652": "行先表示字幕式",
+            "15652": "行先表示字幕式",
+            "16652": "行先表示字幕式"
+          }
         },
         {
           "id": "11653",
@@ -751,7 +1047,33 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "11653": "行先表示字幕式",
+            "12653": "行先表示字幕式",
+            "13653": "行先表示字幕式",
+            "14653": "行先表示字幕式",
+            "15653": "行先表示字幕式",
+            "16653": "行先表示字幕式"
+          }
         },
         {
           "id": "11654",
@@ -812,12 +1134,59 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 1,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            },
+            {
+              "car": 2,
+              "shape": "diamond",
+              "position": {
+                "x": 0.3,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "11654": "行先表示字幕式",
+            "12654": "行先表示字幕式",
+            "13654": "行先表示字幕式",
+            "14654": "行先表示字幕式",
+            "15654": "行先表示字幕式",
+            "16654": "行先表示字幕式"
+          }
         }
       ],
       "formationType": "10030型",
       "manufacturingYear": "1988年～1996年",
-      "manufacturer": "アルナ工機・東急車輛製造・富士重工業"
+      "manufacturer": "アルナ工機・東急車輛製造・富士重工業",
+      "sideView": {
+        "template": "noda",
+        "bodyFill": "#e4e4e4",
+        "outline": "#111111",
+        "stripeLayers": [
+          {
+            "x": 4,
+            "y": 26.4,
+            "width": 132,
+            "height": 1.2,
+            "color": "#68de16"
+          },
+          {
+            "x": 4,
+            "y": 39.4,
+            "width": 132,
+            "height": 2.0,
+            "color": "#2575ff"
+          }
+        ]
+      }
     },
     {
       "type": "60000型",
@@ -891,7 +1260,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61501": "行先表示FC",
+            "62501": "行先表示FC",
+            "63501": "行先表示FC",
+            "64501": "行先表示FC",
+            "65501": "行先表示FC"
+          }
         },
         {
           "id": "61502",
@@ -946,7 +1332,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61502": "行先表示FC",
+            "62502": "行先表示FC",
+            "63502": "行先表示FC",
+            "64502": "行先表示FC",
+            "65502": "行先表示FC"
+          }
         },
         {
           "id": "61503",
@@ -1001,7 +1404,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61503": "行先表示FC",
+            "62503": "行先表示FC",
+            "63503": "行先表示FC",
+            "64503": "行先表示FC",
+            "65503": "行先表示FC"
+          }
         },
         {
           "id": "61504",
@@ -1056,7 +1476,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61504": "行先表示FC",
+            "62504": "行先表示FC",
+            "63504": "行先表示FC",
+            "64504": "行先表示FC",
+            "65504": "行先表示FC"
+          }
         },
         {
           "id": "61505",
@@ -1111,7 +1548,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61505": "行先表示FC",
+            "62505": "行先表示FC",
+            "63505": "行先表示FC",
+            "64505": "行先表示FC",
+            "65505": "行先表示FC"
+          }
         },
         {
           "id": "61506",
@@ -1166,7 +1620,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61506": "行先表示FC",
+            "62506": "行先表示FC",
+            "63506": "行先表示FC",
+            "64506": "行先表示FC",
+            "65506": "行先表示FC"
+          }
         },
         {
           "id": "61507",
@@ -1221,7 +1692,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61507": "行先表示FC",
+            "62507": "行先表示FC",
+            "63507": "行先表示FC",
+            "64507": "行先表示FC",
+            "65507": "行先表示FC"
+          }
         },
         {
           "id": "61508",
@@ -1276,7 +1764,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61508": "行先表示FC",
+            "62508": "行先表示FC",
+            "63508": "行先表示FC",
+            "64508": "行先表示FC",
+            "65508": "行先表示FC"
+          }
         },
         {
           "id": "61509",
@@ -1331,7 +1836,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61509": "行先表示FC",
+            "62509": "行先表示FC",
+            "63509": "行先表示FC",
+            "64509": "行先表示FC",
+            "65509": "行先表示FC"
+          }
         },
         {
           "id": "61510",
@@ -1387,7 +1909,24 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61510": "行先表示FC",
+            "62510": "行先表示FC",
+            "63510": "行先表示FC",
+            "64510": "行先表示FC",
+            "65510": "行先表示FC"
+          }
         },
         {
           "id": "61611",
@@ -1449,7 +1988,25 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61611": "行先表示FC",
+            "62611": "行先表示FC",
+            "63611": "行先表示FC",
+            "64611": "行先表示FC",
+            "65611": "行先表示FC",
+            "66611": "行先表示FC"
+          }
         },
         {
           "id": "61612",
@@ -1473,6 +2030,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1497,6 +2064,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1521,6 +2098,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1545,6 +2132,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1569,6 +2166,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1593,6 +2200,16 @@
           ],
           "womenOnlyCars": [
             6
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1655,12 +2272,102 @@
           ],
           "womenOnlyCars": [
             6
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "61618": "行先表示FC",
+            "62618": "行先表示FC",
+            "63618": "行先表示FC",
+            "64618": "行先表示FC",
+            "65618": "行先表示FC",
+            "66618": "行先表示FC"
+          }
         }
       ],
       "formationType": "60000型",
       "manufacturingYear": "2013年～2015年",
-      "manufacturer": "日立製作所"
+      "manufacturer": "日立製作所",
+      "sideView": {
+        "template": "noda",
+        "bodyFill": "#ededed",
+        "outline": "#111111",
+        "stripeLayers": [
+          {
+            "x": 4,
+            "y": 24,
+            "width": 132,
+            "height": 2.7,
+            "color": "#0058de"
+          }
+        ],
+        "windowBars": [
+          {
+            "x": 12,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 24,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 36,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 48,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 84,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 96,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 108,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          },
+          {
+            "x": 120,
+            "y": 32,
+            "width": 2.2,
+            "height": 10,
+            "color": "#68de16"
+          }
+        ]
+      }
     },
     {
       "type": "80000系",
@@ -1701,6 +2408,16 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1723,6 +2440,16 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1745,6 +2472,16 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1767,6 +2504,16 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1789,6 +2536,16 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         },
         {
@@ -1819,7 +2576,20 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "83551": "元60000型64602号車"
+          }
         },
         {
           "id": "81552",
@@ -1849,7 +2619,20 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "83552": "元60000型64603号車"
+          }
         },
         {
           "id": "81553",
@@ -1879,7 +2662,20 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "83553": "元60000型64605号車"
+          }
         },
         {
           "id": "81554",
@@ -1909,7 +2705,20 @@
           ],
           "womenOnlyCars": [
             5
-          ]
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
+          ],
+          "carRemarks": {
+            "83554": "元60000型64607号車"
+          }
         },
         {
           "id": "81555",
@@ -1929,12 +2738,45 @@
           ],
           "womenOnlyCars": [
             5
+          ],
+          "pantographs": [
+            {
+              "car": 2,
+              "shape": "single-arm",
+              "position": {
+                "x": 0.74,
+                "y": 16.2
+              }
+            }
           ]
         }
       ],
       "formationType": "80000系",
       "manufacturingYear": "2024年～2026年",
-      "manufacturer": "近畿車輛・日立製作所"
+      "manufacturer": "近畿車輛・日立製作所",
+      "sideView": {
+        "template": "noda",
+        "bodyFill": "#ededed",
+        "outline": "#111111",
+        "stripeLayers": [
+          {
+            "x": 4,
+            "y": 24,
+            "width": 132,
+            "height": 2.7,
+            "color": "#0058de"
+          },
+          {
+            "x": 4,
+            "y": 26.8,
+            "width": 132,
+            "height": 0.95,
+            "color": "#68de16"
+          }
+        ],
+        "frontPath": "M 3 24 H 135 V 48 H 3 Z",
+        "middlePath": "M 3 24 H 135 V 48 H 3 Z"
+      }
     }
   ],
   "vehicleToFormation": {
@@ -73722,5 +74564,28 @@
     "急行": "急行",
     "区間急行": "区急",
     "普通": "普通"
+  },
+  "vehicleSideView": {
+    "defaultTemplate": "plain",
+    "pantographShapes": {
+      "diamond": {
+        "path": "M 8.6 7.82 L 0 2.71 L 4.3 0 L 8.6 2.71 L 0 7.82"
+      },
+      "single-arm": {
+        "path": "M 0 0 L 8 3.77 L 0 7.82"
+      }
+    },
+    "templates": {
+      "plain": {
+        "template": "plain",
+        "bodyFill": "#ffffff",
+        "outline": "#111111"
+      },
+      "noda": {
+        "template": "noda",
+        "bodyFill": "#e4e4e4",
+        "outline": "#111111"
+      }
+    }
   }
 }
