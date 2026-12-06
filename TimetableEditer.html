@@ -75,7 +75,7 @@ button,input,select,textarea{font-family:inherit}
 .tab-btn.active{background:var(--primary);color:#fff}
 .ctrl-sep{width:1px;height:24px;background:#ddd;margin:0 2px}
 .ctrl-chip{
-  display:inline-flex;align-items:center;gap:6px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;
   border:1.5px solid #ccc;border-radius:999px;padding:4px 11px;
   font-size:.83rem;font-weight:700;background:#fafafa;user-select:none;
 }
@@ -135,22 +135,51 @@ button,input,select,textarea{font-family:inherit}
   padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;
 }
 
-/* 時刻表スクロール領域＆固定2列の描画境界クリッピング */
-.timetable-scroll-area{
+/* 表の表示枠と横スクロール領域を分離。
+   外側の枠は左右上下同じ余白で固定し、内側だけをスクロールさせる。
+   sticky列は内側の固定ビューポートを基準に固定されるため、
+   左右の余白からスクロール後の列車セルが見えることがない。 */
+.timetable-scroll-frame{
   flex:1 1 auto;
   min-width:0;
   min-height:0;
-  overflow:auto;
   padding:14px;
+  overflow:hidden;
   background:#f5f5f5;
+  display:flex;
   position:relative;
+}
+/* 表示枠の右端境界線はスクロールする表とは別レイヤーに置き、
+   横スクロールしても常に同じ画面位置に残す */
+.timetable-scroll-frame::after{
+  content:"";
+  position:absolute;
+  top:14px;
+  right:14px;
+  bottom:14px;
+  width:0;
+  border-right:1px solid #999;
+  z-index:30;
+  pointer-events:none;
+}
+.timetable-scroll-area{
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  padding:0;
+  background:#fff;
+  position:relative;
+  isolation:isolate;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
 }
 .timetable-clip-frame{
   display:inline-block;
   position:relative;
   min-width:max-content;
   background:#fff;
-  box-shadow:0 2px 8px rgba(0,0,0,.1);
 }
 table.paper-timetable{
   table-layout:fixed;
@@ -189,8 +218,9 @@ table.paper-timetable th.sticky-col,
 table.paper-timetable td.sticky-col{
   position:sticky;
   left:0;
-  z-index:30;
-  background:#f8f8f8;
+  z-index:50;
+  background-color:#f8f8f8;
+  background-clip:padding-box;
   width:var(--sticky-col1-w);
   min-width:var(--sticky-col1-w);
   max-width:var(--sticky-col1-w);
@@ -200,7 +230,7 @@ table.paper-timetable td.sticky-col{
   transition:background .15s, box-shadow .15s;
 }
 table.paper-timetable thead th.sticky-col{
-  z-index:45;
+  z-index:65;
   background:#e0e0e0;
 }
 
@@ -208,8 +238,9 @@ table.paper-timetable th.sticky-col2,
 table.paper-timetable td.sticky-col2{
   position:sticky;
   left:var(--sticky-col1-w);
-  z-index:30;
-  background:#fafafa;
+  z-index:50;
+  background-color:#fafafa;
+  background-clip:padding-box;
   width:var(--sticky-col2-w);
   min-width:var(--sticky-col2-w);
   max-width:var(--sticky-col2-w);
@@ -220,7 +251,7 @@ table.paper-timetable td.sticky-col2{
   box-shadow:4px 0 6px -2px rgba(0,0,0,0.16);
 }
 table.paper-timetable thead th.sticky-col2{
-  z-index:45;
+  z-index:65;
   background:#e0e0e0;
 }
 
@@ -416,13 +447,19 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 }
 
 .station-row-editor{
-  display:flex;align-items:center;gap:4px;flex-wrap:nowrap;
+  display:flex;align-items:center;gap:4px;flex-wrap:nowrap;width:100%;
 }
 .station-name-input{
-  flex:1;min-width:85px;border:1px solid #ccc;border-radius:4px;
-  padding:3px 6px;font-size:12.5px;font-weight:700;background:#fff;color:#111;
+  flex:0 0 125.975px;width:125.975px;min-width:125.975px;max-width:125.975px;height:15.200px;
+  box-sizing:content-box;border:1px solid #ccc;border-radius:4px;padding:3px 6px;
+  font-size:12.5px;font-weight:700;background:#fff;color:#111;
+  text-align:left;line-height:normal;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;
 }
-.station-name-input:focus{outline:none;border-color:var(--primary);background:#fffdf0;}
+.station-name-input:focus{outline:none;border-color:var(--primary);background:#fffdf0;text-align:left;text-overflow:ellipsis;}
+.row-mode-spacer{
+  display:inline-block;flex:0 0 40px;width:40px;height:18px;
+}
 
 .train-col-head{
   min-width:96px;width:96px;padding:4px !important;
@@ -435,10 +472,45 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 .train-head-top{
   display:flex;align-items:center;justify-content:space-between;gap:2px;margin-bottom:3px;
 }
-.train-col-head input[type="text"], .train-col-head select{
+.train-col-head input[type="text"]{
   width:100%;border:1px solid #bbb;border-radius:4px;
   padding:2px 3px;font-size:11px;font-weight:800;text-align:center;margin-bottom:2px;
 }
+/* OS標準の青い選択色を避け、種別ごとの色を確実に表示するカスタムプルダウン */
+.type-dropdown{position:relative;width:100%;margin-bottom:2px;}
+.type-dropdown-trigger{
+  position:relative;display:block;width:100%;height:24px;
+  border:1px solid var(--type-option-color,#bbb);border-radius:4px;
+  padding:2px 5px;font-size:11px;font-weight:800;
+  text-align:center;text-align-last:center;line-height:18px;
+  background:var(--type-option-light,#fff);color:#111;cursor:pointer;
+}
+.type-dropdown-trigger::after{
+  content:"▾";position:absolute;right:5px;top:50%;transform:translateY(-50%);
+  font-size:10px;line-height:1;color:#444;pointer-events:none;
+}
+.type-dropdown-trigger:focus-visible{outline:2px solid var(--type-option-color,#ff6600);outline-offset:1px;}
+.type-dropdown-menu{
+  position:absolute;left:0;top:calc(100% + 2px);z-index:1000;
+  min-width:100%;width:max-content;max-width:220px;max-height:220px;overflow-y:auto;
+  padding:3px;background:#fff;border:1px solid #999;border-radius:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);display:none;
+}
+.type-dropdown.open .type-dropdown-menu{display:flex;flex-direction:column;gap:3px;}
+.type-dropdown-option{
+  appearance:none;display:block;width:100%;min-height:25px;border:1px solid transparent;
+  border-radius:3px;padding:3px 8px;background:var(--type-option-light,#fff);
+  color:#111;font:800 11px/1.35 inherit;text-align:center;cursor:pointer;
+  transition:background-color .08s,color .08s;
+}
+.type-dropdown-option:hover,
+.type-dropdown-option:focus-visible,
+.type-dropdown-option[aria-selected="true"]:hover{
+  background:var(--type-option-color,#ff6600) !important;
+  color:var(--type-option-text,#fff) !important;
+  border-color:var(--type-option-color,#ff6600);outline:none;
+}
+.type-dropdown-option[aria-selected="true"]{border-color:var(--type-option-color,#ff6600);}
 .train-head-actions{
   display:flex;gap:2px;justify-content:center;align-items:center;
 }
@@ -472,8 +544,11 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
   background:#efefef;color:#777;font-weight:800;user-select:none;cursor:not-allowed;
 }
 .row-mode-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 40px;width:40px;min-width:40px;max-width:40px;height:18px;
   border:1px solid #bbb;background:#fff;border-radius:4px;
-  padding:1px 4px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;
+  padding:1px 4px;font-size:10px;font-weight:700;line-height:1;
+  text-align:center;white-space:nowrap;cursor:pointer;box-sizing:border-box;
 }
 .row-mode-btn.both{background:var(--primary);color:#fff;border-color:var(--primary)}
 
@@ -879,7 +954,9 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
       <button class="btn-pill" type="button" onclick="openPatternModal()">パターンダイヤ複製</button>
       <span style="font-size:11.5px;color:#555;font-weight:700;">※駅・列車の境界枠付近で「＋駅挿入／＋列車挿入」表示／「⋮⋮」をドラッグで並び替え／セル長押し＋ドラッグで複数選択</span>
     </div>
-    <div class="timetable-scroll-area" id="timetableScrollArea"></div>
+    <div class="timetable-scroll-frame">
+      <div class="timetable-scroll-area" id="timetableScrollArea"></div>
+    </div>
   </div>
 
   <!-- 2. ダイヤグラム表示：既存のダイヤグラムタブの中へmainpageの描画画面を直接配置 -->
@@ -1741,9 +1818,16 @@ function renderTimetable(){
     const lightBg = lightenHex(tColor, 0.84);
     const isSelected = patternSelectedCols.has(cIdx);
     const gripLabel = esc(tr.no || ((cIdx + 1) + '本目'));
-    const typeOptions = state.trainTypes.map(tp =>
-      `<option value="${esc(tp.name)}" style="background:${esc(tp.color)};color:${contrastTextColor(tp.color)};" ${tr.type === tp.name ? 'selected' : ''}>${esc(tp.name)}</option>`
-    ).join('');
+    const selectedType = state.trainTypes.find(tp => tp.name === tr.type) || state.trainTypes[0] || {name: tr.type || '種別未設定', color: tColor};
+    const selectedTypeColor = normalizeHex(selectedType.color, tColor);
+    const selectedTypeLight = lightenHex(selectedTypeColor, 0.84);
+    const typeOptions = state.trainTypes.map((tp, typeIdx) => {
+      const optionColor = normalizeHex(tp.color, tColor);
+      const optionLight = lightenHex(optionColor, 0.84);
+      const optionText = contrastTextColor(optionColor);
+      const selectedAttr = tr.type === tp.name ? 'true' : 'false';
+      return `<button type="button" class="type-dropdown-option" role="option" aria-selected="${selectedAttr}" data-train-idx="${cIdx}" data-type-name="${esc(tp.name)}" style="--type-option-color:${esc(optionColor)};--type-option-light:${esc(optionLight)};--type-option-text:${esc(optionText)};">${esc(tp.name)}</button>`;
+    }).join('');
 
     thead += `<th class="train-col-head ${isSelected ? 'pattern-selected rect-col-selected' : ''}" data-train-idx="${cIdx}">
       <div class="train-head-top">
@@ -1754,13 +1838,12 @@ function renderTimetable(){
         </div>
       </div>
       ${!state.noTrainNumbers ? `<input type="text" value="${esc(tr.no)}" placeholder="列番" onchange="updateTrainMeta(${cIdx}, 'no', this.value)">` : ''}
-      ${!state.noTrainTypes ? `<select
-        data-type-color="${esc(tColor)}"
-        data-light-bg="${esc(lightBg)}"
-        style="background:${esc(lightBg)};color:#111;border-color:${esc(tColor)};"
-        onfocus="this.style.background=this.dataset.typeColor;this.style.color='${contrastTextColor(tColor)}';"
-        onblur="this.style.background=this.dataset.lightBg;this.style.color='#111';"
-        onchange="updateTrainMeta(${cIdx}, 'type', this.value)">${typeOptions}</select>` : ''}
+      ${!state.noTrainTypes ? `<div class="type-dropdown" data-train-idx="${cIdx}">
+        <button type="button" class="type-dropdown-trigger" aria-haspopup="listbox" aria-expanded="false"
+          style="--type-option-color:${esc(selectedTypeColor)};--type-option-light:${esc(selectedTypeLight)};"
+          onclick="toggleTypeDropdown(event)"><span>${esc(selectedType.name)}</span></button>
+        <div class="type-dropdown-menu" role="listbox">${typeOptions}</div>
+      </div>` : ''}
     </th>`;
   });
   thead += `</tr></thead>`;
@@ -1799,7 +1882,7 @@ function renderTimetable(){
       const spanAttr = row.rowSpan > 1 ? ` rowspan="${row.rowSpan}"` : '';
       const toggleBtn = row.canToggleBoth
         ? `<button type="button" class="row-mode-btn ${st.showBothTimes ? 'both' : ''}" data-st-id="${esc(st.id)}" onclick="toggleStationBothTimes(this.dataset.stId)">${st.showBothTimes ? '着発' : '発のみ'}</button>`
-        : '';
+        : `<span class="row-mode-spacer" aria-hidden="true"></span>`;
       const delBtn = `<button type="button" class="mini-btn danger" title="駅を削除" data-st-id="${esc(st.id)}" onclick="removeStationById(this.dataset.stId)">×</button>`;
 
       tbody += `<td class="sticky-col"${spanAttr} data-disp-st-idx="${row.dispStIdx}">
@@ -1994,6 +2077,50 @@ function removeTrainColumn(cIdx){
   renderTimetable();
   if(document.getElementById('pane-diagram')?.classList.contains('active')) renderDiagram();
 }
+function closeTypeDropdowns(exceptWrap=null){
+  document.querySelectorAll('.type-dropdown.open').forEach(wrap => {
+    if(wrap === exceptWrap) return;
+    wrap.classList.remove('open');
+    const trigger = wrap.querySelector('.type-dropdown-trigger');
+    if(trigger) trigger.setAttribute('aria-expanded','false');
+    const head = wrap.closest('.train-col-head');
+    if(head) head.style.zIndex = '';
+  });
+}
+function toggleTypeDropdown(event){
+  event?.stopPropagation();
+  const trigger = event?.currentTarget;
+  const wrap = trigger?.closest('.type-dropdown');
+  if(!wrap) return;
+  const shouldOpen = !wrap.classList.contains('open');
+  closeTypeDropdowns(wrap);
+  wrap.classList.toggle('open', shouldOpen);
+  trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  const head = wrap.closest('.train-col-head');
+  if(head) head.style.zIndex = shouldOpen ? '100' : '';
+  if(shouldOpen){
+    const selected = wrap.querySelector('.type-dropdown-option[aria-selected="true"]');
+    selected?.focus({preventScroll:true});
+  }
+}
+function chooseTrainTypeFromDropdown(option){
+  if(!option) return;
+  const trainIdx = Number(option.dataset.trainIdx);
+  const typeName = String(option.dataset.typeName || '').trim();
+  closeTypeDropdowns();
+  updateTrainMeta(trainIdx, 'type', typeName);
+}
+document.addEventListener('pointerdown', event => {
+  if(!event.target.closest('.type-dropdown')) closeTypeDropdowns();
+});
+document.addEventListener('keydown', event => {
+  if(event.key === 'Escape') closeTypeDropdowns();
+});
+document.addEventListener('click', event => {
+  const option = event.target.closest('.type-dropdown-option');
+  if(option) chooseTrainTypeFromDropdown(option);
+});
+
 function updateTrainMeta(cIdx, key, val){
   const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
   if(!tr) return;
