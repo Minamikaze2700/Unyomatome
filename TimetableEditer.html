@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新規路線 - ダイヤ表・ダイヤグラム・種別設定エディタ (v5.8.3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --primary:#009944;
+  --primary-dark:#007a36;
+  --bg:#fff;
+  --sheet:#e8e8e8;
+  --text:#111;
+  --sticky-col1-w:250px;
+  --sticky-col2-w:52px;
+  --sticky-total-w:302px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;max-width:100%;min-height:100%}
+body{
+  font-family:Helvetica,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+}
+button,input,select,textarea{font-family:inherit}
+
+/* 固定ヘッダー群（高さはJSで動的計測してtoolbar/workspaceに反映） */
+.top-fixed-chrome{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:1000;
+  background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+#title{
+  min-height:56px;
+  color:#fff;
+  font-weight:700;
+  display:flex;
+  background:var(--primary);
+  width:100%;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 16px;
+  border-bottom:6px solid #d9d9d9;
+  font-size:1.18rem;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.header-actions{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+.header-btn{
+  appearance:none;border:0;border-radius:999px;background:#fff;
+  color:var(--primary);padding:7px 14px;font:700 12.5px/1 inherit;
+  cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.16);white-space:nowrap;
+}
+.header-btn:hover{filter:brightness(.95)}
+.header-btn.new-btn{background:#fff8d6;color:#222;}
+
+.control-bar{
+  display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;
+  padding:8px 12px;background:#fff;border-bottom:1px solid #ddd;
+}
+.tab-btn{
+  border:2px solid var(--primary);background:#fff;color:var(--primary);
+  padding:6px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.86rem;
+}
+.tab-btn.active{background:var(--primary);color:#fff}
+.ctrl-sep{width:1px;height:24px;background:#ddd;margin:0 2px}
+.ctrl-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1.5px solid #ccc;border-radius:999px;padding:4px 11px;
+  font-size:.83rem;font-weight:700;background:#fafafa;user-select:none;
+}
+.ctrl-chip input[type="color"]{border:0;width:20px;height:20px;background:none;cursor:pointer;padding:0}
+.ctrl-chip input[type="text"].hex-input{
+  border:1px solid #ccc;border-radius:4px;background:#fff;
+  font-family:monospace;font-weight:700;width:76px;padding:2px 5px;font-size:12px;outline:none;
+}
+.ctrl-chip input[type="text"].route-input{border:0;background:transparent;font-weight:700;width:140px;outline:none}
+.ctrl-chip select{border:0;background:transparent;font-weight:700;outline:none;cursor:pointer}
+
+#workspace{
+  margin-top:114px;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+.view-pane{display:none;flex:1 1 auto;min-width:0;min-height:0;flex-direction:column}
+.view-pane.active{display:flex}
+
+.btn-pill{
+  border:2px solid var(--primary);background:#fff;color:var(--primary);
+  padding:5px 13px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.83rem;
+  white-space:nowrap;
+}
+.btn-pill.primary{background:var(--primary);color:#fff}
+.btn-pill:hover{filter:brightness(.95)}
+.mini-btn{
+  border:1px solid #bbb;background:#fff;color:#222;border-radius:5px;
+  padding:2px 6px;font-size:11px;font-weight:700;cursor:pointer;line-height:1.2;
+}
+.mini-btn:hover{background:#f0f0f0}
+.mini-btn.danger{color:#c62828;border-color:#e5b4b4}
+
+/* 1. ダイヤ表ツールバー */
+.timetable-toolbar, .diagram-toolbar{
+  position:sticky;
+  top:var(--chrome-h, 114px);
+  z-index:200;
+  background:#f2f4f3;padding:9px 14px;border-bottom:1px solid #cfd6d2;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.04);
+}
+.inline-count-group{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#fff;border:1.5px solid var(--primary);border-radius:999px;
+  padding:2px 4px 2px 10px;
+}
+.inline-count-group input[type="number"]{
+  width:42px;border:1px solid #ccc;border-radius:6px;padding:2px 4px;
+  text-align:center;font-weight:800;font-size:12px;
+}
+.inline-count-group button{
+  border:0;background:var(--primary);color:#fff;border-radius:999px;
+  padding:4px 10px;font-weight:700;font-size:12px;cursor:pointer;
+}
+
+/* 時刻表スクロール領域＆固定2列の描画境界クリッピング */
+.timetable-scroll-area{
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  padding:14px;
+  background:#f5f5f5;
+  position:relative;
+}
+.timetable-clip-frame{
+  display:inline-block;
+  position:relative;
+  min-width:max-content;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+table.paper-timetable{
+  table-layout:fixed;
+  border-collapse:separate;
+  border-spacing:0;
+  background:#fff;
+  font-size:13px;
+}
+table.paper-timetable th, table.paper-timetable td{
+  border-right:1px solid #999;
+  border-bottom:1px solid #999;
+  padding:0;
+  text-align:center;
+  vertical-align:middle;
+  background-clip:padding-box;
+}
+table.paper-timetable thead tr:first-child th{
+  border-top:1px solid #999;
+}
+table.paper-timetable th.sticky-col, table.paper-timetable td.sticky-col{
+  border-left:1px solid #999;
+}
+
+/* ヘッダ固定 */
+table.paper-timetable thead th{
+  background:#eaeaea;
+  font-weight:800;
+  padding:5px 4px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+/* 1列目（駅名）・2列目（着/発）の完全固定＆3列目以降の背面遮蔽 */
+table.paper-timetable th.sticky-col,
+table.paper-timetable td.sticky-col{
+  position:sticky;
+  left:0;
+  z-index:30;
+  background:#f8f8f8;
+  width:var(--sticky-col1-w);
+  min-width:var(--sticky-col1-w);
+  max-width:var(--sticky-col1-w);
+  padding:4px 6px;
+  text-align:left;
+  font-weight:700;
+  transition:background .15s, box-shadow .15s;
+}
+table.paper-timetable thead th.sticky-col{
+  z-index:45;
+  background:#e0e0e0;
+}
+
+table.paper-timetable th.sticky-col2,
+table.paper-timetable td.sticky-col2{
+  position:sticky;
+  left:var(--sticky-col1-w);
+  z-index:30;
+  background:#fafafa;
+  width:var(--sticky-col2-w);
+  min-width:var(--sticky-col2-w);
+  max-width:var(--sticky-col2-w);
+  font-size:11.5px;
+  font-weight:800;
+  color:#444;
+  border-right:2px solid #555;
+  box-shadow:4px 0 6px -2px rgba(0,0,0,0.16);
+}
+table.paper-timetable thead th.sticky-col2{
+  z-index:45;
+  background:#e0e0e0;
+}
+
+/* 3列目以降のスクロールセルは z-index を低く保ち、2列目の右端より左へ絶対に描画がはみ出さない */
+table.paper-timetable th.train-col-head,
+table.paper-timetable td.tt-cell{
+  position:relative;
+  z-index:1;
+}
+table.paper-timetable thead th.train-col-head{
+  z-index:15;
+}
+
+/* 長押し＋移動（ドラッグ並び替え）用ハンドル＆ハイライト */
+.drag-grip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px 5px;
+  border-radius:4px;
+  background:#e6eae8;
+  color:#444;
+  font-size:12px;
+  font-weight:800;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  line-height:1.1;
+  transition:background .15s, color .15s, transform .15s;
+}
+.drag-grip:hover{
+  background:#d5e6dc;
+  color:var(--primary);
+}
+.drag-grip:active{
+  cursor:grabbing;
+}
+.is-holding .drag-grip{
+  background:var(--primary);
+  color:#fff;
+  transform:scale(1.08);
+}
+td.sticky-col.drag-source-row{
+  background:#e3f5ea !important;
+  box-shadow:inset 0 0 0 2px var(--primary);
+}
+td.sticky-col.drop-target-above{
+  box-shadow:inset 0 4px 0 0 #d32f2f !important;
+  background:#fff6f6 !important;
+}
+td.sticky-col.drop-target-below{
+  box-shadow:inset 0 -4px 0 0 #d32f2f !important;
+  background:#fff6f6 !important;
+}
+th.train-col-head.drag-source-col{
+  background:#e3f5ea !important;
+  box-shadow:inset 0 0 0 2px var(--primary);
+}
+th.train-col-head.drop-target-left{
+  box-shadow:inset 4px 0 0 0 #d32f2f !important;
+  background:#fff6f6 !important;
+}
+th.train-col-head.drop-target-right{
+  box-shadow:inset -4px 0 0 0 #d32f2f !important;
+  background:#fff6f6 !important;
+}
+
+
+/* 境界枠の辺りをクリック・ホバーした時に表示される挿入ボタン */
+.edge-insert-btn{
+  position:absolute;
+  z-index:80;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .14s ease, transform .14s ease, background .14s ease;
+  border:1.5px solid var(--primary);
+  background:#fff;
+  color:var(--primary);
+  border-radius:999px;
+  font-weight:800;
+  font-size:11px;
+  line-height:1;
+  padding:3px 8px;
+  cursor:pointer;
+  box-shadow:0 2px 7px rgba(0,0,0,0.18);
+  white-space:nowrap;
+}
+.edge-insert-btn:hover,
+.edge-insert-btn.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+.edge-insert-btn:hover{
+  background:var(--primary);
+  color:#fff;
+  transform:scale(1.06);
+}
+.edge-insert-btn.row-edge{
+  left:4px;
+  transform:translateY(-50%);
+}
+.edge-insert-btn.row-edge:hover{
+  transform:translateY(-50%) scale(1.06);
+}
+.edge-insert-btn.col-edge{
+  top:14px;
+  writing-mode:vertical-rl;
+  text-orientation:upright;
+  letter-spacing:0.1em;
+  padding:8px 3px;
+  transform:translateX(-50%);
+}
+.edge-insert-btn.col-edge:hover{
+  transform:translateX(-50%) scale(1.06);
+}
+
+/* ⋮⋮ドラッグハンドル：タップ/ドラッグしやすく視認性と掴みやすさを強化 */
+.drag-grip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:4px 7px;
+  min-width:24px;
+  min-height:24px;
+  border-radius:6px;
+  background:#eef2f0;
+  border:1px solid #cfd8d3;
+  color:#333;
+  font-size:13px;
+  font-weight:800;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+  line-height:1;
+  transition:background .12s, color .12s, transform .12s, box-shadow .12s;
+}
+.drag-grip:hover{
+  background:#d8ede1;
+  border-color:var(--primary);
+  color:var(--primary);
+}
+.drag-grip:active,
+.is-holding .drag-grip{
+  cursor:grabbing;
+  background:var(--primary);
+  color:#fff;
+  border-color:var(--primary);
+  transform:scale(1.08);
+  box-shadow:0 2px 6px rgba(0,153,68,0.3);
+}
+
+/* セル長押しによる長方形（列車列単位）選択ハイライト */
+th.train-col-head.rect-col-selected{
+  background:rgba(211, 47, 47, 0.14) !important;
+  box-shadow:inset 0 0 0 2px #d32f2f;
+}
+td.tt-cell.rect-train-selected{
+  background:rgba(211, 47, 47, 0.11) !important;
+  box-shadow:inset 2px 0 0 rgba(211,47,47,0.55), inset -2px 0 0 rgba(211,47,47,0.55);
+}
+td.tt-cell.rect-train-selected.rect-top-edge{
+  box-shadow:inset 2px 0 0 rgba(211,47,47,0.55), inset -2px 0 0 rgba(211,47,47,0.55), inset 0 2.5px 0 #d32f2f;
+}
+td.tt-cell.rect-train-selected.rect-bottom-edge{
+  box-shadow:inset 2px 0 0 rgba(211,47,47,0.55), inset -2px 0 0 rgba(211,47,47,0.55), inset 0 -2.5px 0 #d32f2f;
+}
+#rectSelectOverlay{
+  position:fixed;
+  z-index:9998;
+  pointer-events:none;
+  display:none;
+  border:2px solid #d32f2f;
+  background:rgba(211, 47, 47, 0.12);
+  border-radius:4px;
+}
+
+/* 長押しドラッグ中のフローティングバッジ */
+#dragGhostBadge{
+  position:fixed;
+  z-index:9999;
+  pointer-events:none;
+  background:var(--primary);
+  color:#fff;
+  font-weight:800;
+  font-size:12.5px;
+  padding:6px 12px;
+  border-radius:999px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.28);
+  display:none;
+  white-space:nowrap;
+  transform:translate(12px, 12px);
+}
+
+.station-row-editor{
+  display:flex;align-items:center;gap:4px;flex-wrap:nowrap;
+}
+.station-name-input{
+  flex:1;min-width:85px;border:1px solid #ccc;border-radius:4px;
+  padding:3px 6px;font-size:12.5px;font-weight:700;background:#fff;color:#111;
+}
+.station-name-input:focus{outline:none;border-color:var(--primary);background:#fffdf0;}
+
+.train-col-head{
+  min-width:96px;width:96px;padding:4px !important;
+  transition:box-shadow .15s, background .15s;
+}
+.train-col-head.pattern-selected{
+  box-shadow:inset 0 0 0 2.5px #d32f2f;
+  background:#fff4f4 !important;
+}
+.train-head-top{
+  display:flex;align-items:center;justify-content:space-between;gap:2px;margin-bottom:3px;
+}
+.train-col-head input[type="text"], .train-col-head select{
+  width:100%;border:1px solid #bbb;border-radius:4px;
+  padding:2px 3px;font-size:11px;font-weight:800;text-align:center;margin-bottom:2px;
+}
+.train-head-actions{
+  display:flex;gap:2px;justify-content:center;align-items:center;
+}
+
+/* 始発駅・終着駅行（駅名入力＋時刻入力を縦に並べる） */
+.tt-cell{
+  width:96px;min-width:96px;height:31px;background:#fff;
+}
+.tt-cell.od-cell{
+  height:52px;
+  background:#fcfdfc;
+}
+.od-cell-stack{
+  display:flex;flex-direction:column;height:100%;justify-content:center;padding:2px 3px;gap:2px;
+}
+.od-station-input{
+  width:100%;border:1px solid #ddd;border-radius:3px;background:#f7f9f8;
+  text-align:center;font-size:10.5px;font-weight:700;color:#333;padding:1px 2px;outline:none;
+}
+.od-station-input:focus{border-color:var(--primary);background:#fff;}
+.tt-cell input.time-input{
+  width:100%;height:100%;border:0;background:transparent;
+  text-align:center;font-size:13px;font-weight:800;outline:none;
+  font-variant-numeric:tabular-nums;
+}
+.tt-cell.od-cell input.time-input{
+  height:24px;
+}
+.tt-cell input.time-input:focus{background:#fff8cc;box-shadow:inset 0 0 0 2px var(--primary);}
+.tt-cell.pass-cell{
+  background:#efefef;color:#777;font-weight:800;user-select:none;cursor:not-allowed;
+}
+.row-mode-btn{
+  border:1px solid #bbb;background:#fff;border-radius:4px;
+  padding:1px 4px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.row-mode-btn.both{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* 2. ダイヤグラム表示 */
+.diagram-wrap{flex:1;overflow:auto;padding:16px;background:#fff;display:flex;flex-direction:column;gap:12px;}
+.diagram-legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;font-weight:700;}
+
+/* 3. 種別・停車駅設定 */
+.settings-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+  gap:16px;padding:16px;background:var(--sheet);flex:1;
+}
+.card-box{
+  background:#fff;border-radius:12px;padding:16px;
+  box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:12px;
+}
+.card-box h3{font-size:1.05rem;font-weight:800;border-left:5px solid var(--primary);padding-left:10px;}
+.form-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.form-row input[type="text"], .form-row select{
+  flex:1;min-width:100px;border:1.5px solid #ccc;border-radius:7px;padding:6px 9px;font-size:13px;font-weight:700;
+}
+.item-list{display:flex;flex-direction:column;gap:10px;}
+.item-row{
+  display:flex;gap:8px;background:#f7f7f7;padding:10px 12px;
+  border-radius:8px;flex-wrap:wrap;border:1px solid #e0e0e0;
+}
+.stop-cycle-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1.5px solid #ccc;border-radius:6px;padding:4px 9px;
+  font-size:12px;font-weight:800;cursor:pointer;background:#fff;color:#444;
+  user-select:none;
+}
+.stop-cycle-btn.mode-both{background:#e8f5e9;border-color:#2e7d32;color:#1b5e20;}
+.stop-cycle-btn.mode-up{background:#e3f2fd;border-color:#1565c0;color:#0d47a1;}
+.stop-cycle-btn.mode-down{background:#fff3e0;border-color:#ef6c00;color:#e65100;}
+.stop-cycle-btn.mode-pass{background:#f5f5f5;border-color:#bdbdbd;color:#757575;}
+
+/* モーダル */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;
+  display:none;align-items:center;justify-content:center;padding:16px;
+}
+.modal-backdrop.active{display:flex}
+.modal-card{
+  background:#fff;border-radius:14px;width:min(520px,100%);
+  display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 10px 35px rgba(0,0,0,.3);
+}
+.modal-head{
+  background:var(--primary);color:#fff;padding:12px 16px;
+  font-weight:800;display:flex;justify-content:space-between;align-items:center;
+}
+.modal-body{padding:16px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;}
+.modal-body label{display:flex;flex-direction:column;gap:4px;font-weight:700;}
+.modal-body input, .modal-body select{
+  border:1.5px solid #ccc;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:700;
+}
+</style>
+</head>
+<body>
+
+<div id="dragGhostBadge"></div>
+<div id="rectSelectOverlay"></div>
+
+<div class="top-fixed-chrome" id="topFixedChrome">
+  <h1 id="title">
+    <span id="titleText">新規路線 - ダイヤ・種別エディタ (v5.8.3)</span>
+    <div class="header-actions">
+      <button class="header-btn new-btn" type="button" onclick="createNewRoute()">新規路線作成</button>
+      <input type="file" id="excelFileInput" accept=".xlsx,.xls" style="display:none" onchange="handleExcelFileSelect(event)">
+      <button class="header-btn" type="button" onclick="document.getElementById('excelFileInput').click()">Excel読込 (.xlsx)</button>
+      <button class="header-btn" type="button" onclick="exportToExcel()">Excel出力 (.xlsx)</button>
+    </div>
+  </h1>
+
+  <div class="control-bar" id="controlBar">
+    <button class="tab-btn active" data-tab="timetable" onclick="switchTab('timetable')">1. ダイヤ表（時刻表）</button>
+    <button class="tab-btn" data-tab="diagram" onclick="switchTab('diagram')">2. ダイヤグラム表示</button>
+    <button class="tab-btn" data-tab="types" onclick="switchTab('types')">3. 種別・停車駅設定</button>
+    <div class="ctrl-sep"></div>
+    <label class="ctrl-chip">
+      <span>路線色</span>
+      <input type="text" class="hex-input" id="primaryColorHexInput" value="#009944" maxlength="7" placeholder="#009944" onchange="onPrimaryHexTextChange(this.value)">
+      <input type="color" id="primaryColorPicker" value="#009944" onchange="updateRouteTheme(this.value)">
+    </label>
+    <label class="ctrl-chip">
+      <span>路線名</span>
+      <input type="text" class="route-input" id="routeNameInput" value="" placeholder="路線名を入力" oninput="state.routeName=this.value;updateHeaderTitle()">
+    </label>
+    <label class="ctrl-chip">
+      <input type="checkbox" id="noTrainTypesCheck" onchange="state.noTrainTypes=this.checked;renderTimetable()">
+      <span>種別表示なし</span>
+    </label>
+    <label class="ctrl-chip">
+      <input type="checkbox" id="noTrainNumbersCheck" onchange="state.noTrainNumbers=this.checked;renderTimetable()">
+      <span>列番表示なし</span>
+    </label>
+  </div>
+</div>
+
+<div id="workspace">
+  <!-- 1. ダイヤ表 -->
+  <div id="pane-timetable" class="view-pane active">
+    <div class="timetable-toolbar" id="timetableToolbar">
+      <label class="ctrl-chip">
+        <span>ダイヤ</span>
+        <select id="ttDaySelect" onchange="ttActiveDay=this.value;clearPatternSelection();renderTimetable()">
+          <option value="平日">平日ダイヤ</option>
+          <option value="土休日">土休日ダイヤ</option>
+        </select>
+      </label>
+      <label class="ctrl-chip">
+        <span>方向</span>
+        <select id="ttDirSelect" onchange="ttActiveDir=this.value;clearPatternSelection();renderTimetable()">
+          <option value="下り">下り</option>
+          <option value="上り">上り</option>
+        </select>
+      </label>
+
+      <div class="inline-count-group" title="追加する列車数と位置を指定">
+        <span>列車</span>
+        <input type="number" id="addTrainCountInput" min="1" max="50" value="1">
+        <span>本</span>
+        <select id="addTrainPosSelect" style="border:0;font-weight:700;font-size:12px;background:transparent;">
+          <option value="end">末尾に追加</option>
+          <option value="start">先頭に追加</option>
+        </select>
+        <button type="button" onclick="addMultipleTrains()">＋追加</button>
+      </div>
+
+      <div class="inline-count-group" title="追加する駅数と位置を指定">
+        <span>駅</span>
+        <input type="number" id="addStationCountInput" min="1" max="50" value="1">
+        <span>駅</span>
+        <select id="addStationPosSelect" style="border:0;font-weight:700;font-size:12px;background:transparent;">
+          <option value="end">末尾に追加</option>
+          <option value="start">先頭に追加</option>
+        </select>
+        <button type="button" onclick="addMultipleStations()">＋追加</button>
+      </div>
+
+      <label class="ctrl-chip">
+        <input type="checkbox" id="showOriginRowCheck" onchange="state.showOriginRow=this.checked;renderTimetable()">
+        <span>始発駅欄</span>
+      </label>
+      <label class="ctrl-chip">
+        <input type="checkbox" id="showTerminusRowCheck" onchange="state.showTerminusRow=this.checked;renderTimetable()">
+        <span>終着駅欄</span>
+      </label>
+
+      <button class="btn-pill" type="button" onclick="openPatternModal()">パターンダイヤ複製</button>
+      <span style="font-size:11.5px;color:#555;font-weight:700;">※駅・列車の境界枠付近で「＋駅挿入／＋列車挿入」表示／「⋮⋮」をドラッグで並び替え／セル長押し＋ドラッグで複数選択</span>
+    </div>
+    <div class="timetable-scroll-area" id="timetableScrollArea"></div>
+  </div>
+
+  <!-- 2. ダイヤグラム表示 -->
+  <div id="pane-diagram" class="view-pane">
+    <div class="diagram-toolbar" id="diagramToolbar">
+      <label class="ctrl-chip">
+        <span>ダイヤ</span>
+        <select id="dgDaySelect" onchange="dgActiveDay=this.value;renderDiagram()">
+          <option value="平日">平日ダイヤ</option>
+          <option value="土休日">土休日ダイヤ</option>
+        </select>
+      </label>
+      <label class="ctrl-chip">
+        <span>横幅倍率</span>
+        <input type="range" id="dgZoomRange" min="2" max="10" value="4" oninput="renderDiagram()">
+      </label>
+      <span style="font-size:12px;color:#444;font-weight:700;">※上り・下りの全列車を種別カラーで描画します</span>
+    </div>
+    <div class="diagram-wrap" id="diagramWrap"></div>
+  </div>
+
+  <!-- 3. 種別・停車駅設定 -->
+  <div id="pane-types" class="view-pane">
+    <div class="settings-grid" id="typesSettingsGrid"></div>
+  </div>
+</div>
+
+<!-- パターンダイヤ複製モーダル -->
+<div class="modal-backdrop" id="patternModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span>パターンダイヤ複製</span>
+      <button type="button" style="border:0;background:none;color:#fff;font-size:18px;cursor:pointer;" onclick="closePatternModal()">✖</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px;color:#444;line-height:1.5;">
+        選択した範囲の列車群を、<strong>「選択された最初の列車とその1回目コピーの間隔（分）」</strong>ずつずらしながら指定回数分複製します。
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <label>
+          <span>開始列車（範囲の先頭）</span>
+          <select id="patStartColSelect"></select>
+        </label>
+        <label>
+          <span>終了列車（範囲の末尾）</span>
+          <select id="patEndColSelect"></select>
+        </label>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <label>
+          <span>時間間隔（分）</span>
+          <input type="number" id="patIntervalMinInput" min="1" max="720" value="60">
+        </label>
+        <label>
+          <span>繰り返し回数（コピーセット数）</span>
+          <input type="number" id="patRepeatCountInput" min="1" max="50" value="3">
+        </label>
+      </div>
+      <label>
+        <span>列車番号の増分（数値部分に加算・任意）</span>
+        <input type="number" id="patNoStepInput" value="2">
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+        <button class="btn-pill" type="button" onclick="closePatternModal()">キャンセル</button>
+        <button class="btn-pill primary" type="button" onclick="executePatternCopy()">複製を実行</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   動的レイアウト補正（control-barの高さ変化でtoolbarが隠れないようにする）
+   ========================================================= */
+function syncTopChromeHeight(){
+  const chrome = document.getElementById('topFixedChrome');
+  const ws = document.getElementById('workspace');
+  if(!chrome || !ws) return;
+  const h = chrome.offsetHeight;
+  document.documentElement.style.setProperty('--chrome-h', h + 'px');
+  ws.style.marginTop = h + 'px';
+}
+window.addEventListener('resize', syncTopChromeHeight);
+if(typeof ResizeObserver !== 'undefined'){
+  new ResizeObserver(syncTopChromeHeight).observe(document.getElementById('topFixedChrome'));
+}
+
+/* =========================================================
+   デフォルトデータ（一畑電車北松江線_ダイヤ.xlsx）
+   ========================================================= */
+const EMBEDDED_DEFAULT_DATA = {"routeName": "一畑電車北松江線", "operator": "一畑電車", "primaryColor": "#009944", "noTrainTypes": false, "noTrainNumbers": false, "showOriginRow": false, "showTerminusRow": false, "stations": [{"id": "st_1", "name": "電鉄出雲市", "showBothTimes": false}, {"id": "st_2", "name": "出雲科学館パークタウン前", "showBothTimes": false}, {"id": "st_3", "name": "大津町", "showBothTimes": false}, {"id": "st_4", "name": "武志", "showBothTimes": false}, {"id": "st_5", "name": "川跡", "showBothTimes": true}, {"id": "st_6", "name": "大寺", "showBothTimes": false}, {"id": "st_7", "name": "美談", "showBothTimes": false}, {"id": "st_8", "name": "旅伏", "showBothTimes": false}, {"id": "st_9", "name": "雲州平田", "showBothTimes": false}, {"id": "st_10", "name": "布崎", "showBothTimes": false}, {"id": "st_11", "name": "湖遊館新駅", "showBothTimes": false}, {"id": "st_12", "name": "園", "showBothTimes": false}, {"id": "st_13", "name": "一畑口", "showBothTimes": false}, {"id": "st_14", "name": "伊野灘", "showBothTimes": false}, {"id": "st_15", "name": "津ノ森", "showBothTimes": false}, {"id": "st_16", "name": "高ノ宮", "showBothTimes": false}, {"id": "st_17", "name": "松江フォーゲルパーク", "showBothTimes": false}, {"id": "st_18", "name": "秋鹿町", "showBothTimes": false}, {"id": "st_19", "name": "長江", "showBothTimes": false}, {"id": "st_20", "name": "朝日ヶ丘", "showBothTimes": false}, {"id": "st_21", "name": "松江イングリッシュガーデン前", "showBothTimes": false}, {"id": "st_22", "name": "松江しんじ湖温泉", "showBothTimes": false}], "trainTypes": [{"name": "普通", "shortName": "普", "color": "#29abe2", "stopModes": {"電鉄出雲市": "both", "出雲科学館パークタウン前": "both", "大津町": "both", "武志": "both", "川跡": "both", "大寺": "both", "美談": "both", "旅伏": "both", "雲州平田": "both", "布崎": "both", "湖遊館新駅": "both", "園": "both", "一畑口": "both", "伊野灘": "both", "津ノ森": "both", "高ノ宮": "both", "松江フォーゲルパーク": "both", "秋鹿町": "both", "長江": "both", "朝日ヶ丘": "both", "松江イングリッシュガーデン前": "both", "松江しんじ湖温泉": "both"}}, {"name": "急行", "shortName": "急", "color": "#f7931e", "stopModes": {"電鉄出雲市": "both", "出雲科学館パークタウン前": "pass", "大津町": "both", "武志": "pass", "川跡": "both", "大寺": "pass", "美談": "pass", "旅伏": "pass", "雲州平田": "both", "布崎": "both", "湖遊館新駅": "pass", "園": "pass", "一畑口": "both", "伊野灘": "pass", "津ノ森": "both", "高ノ宮": "pass", "松江フォーゲルパーク": "both", "秋鹿町": "both", "長江": "pass", "朝日ヶ丘": "both", "松江イングリッシュガーデン前": "both", "松江しんじ湖温泉": "both"}}, {"name": "特急", "shortName": "特", "color": "#ed1c24", "stopModes": {"電鉄出雲市": "both", "出雲科学館パークタウン前": "pass", "大津町": "both", "武志": "pass", "川跡": "both", "大寺": "pass", "美談": "pass", "旅伏": "pass", "雲州平田": "both", "布崎": "pass", "湖遊館新駅": "pass", "園": "pass", "一畑口": "both", "伊野灘": "pass", "津ノ森": "pass", "高ノ宮": "pass", "松江フォーゲルパーク": "pass", "秋鹿町": "pass", "長江": "pass", "朝日ヶ丘": "pass", "松江イングリッシュガーデン前": "pass", "松江しんじ湖温泉": "both"}}], "trains": {"平日": {"上り": [{"id": "平日_上り_0_200", "no": "200", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "05:58"}, "旅伏": {"dep": "06:01"}, "美談": {"dep": "06:03"}, "大寺": {"dep": "06:05"}, "川跡": {"arr": "06:07", "dep": "06:08"}, "武志": {"dep": "06:10"}, "大津町": {"dep": "06:13"}, "出雲科学館パークタウン前": {"dep": "06:15"}, "電鉄出雲市": {"arr": "06:17"}}}, {"id": "平日_上り_1_100", "no": "100", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "06:09"}, "旅伏": {"dep": "06:12"}, "美談": {"dep": "06:14"}, "大寺": {"dep": "06:16"}, "川跡": {"arr": "06:18"}}}, {"id": "平日_上り_2_202", "no": "202", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "06:43"}, "旅伏": {"dep": "06:46"}, "美談": {"dep": "06:48"}, "大寺": {"dep": "06:50"}, "川跡": {"arr": "06:52", "dep": "06:53"}, "武志": {"dep": "06:55"}, "大津町": {"dep": "06:59"}, "出雲科学館パークタウン前": {"dep": "07:01"}, "電鉄出雲市": {"arr": "07:03"}}}, {"id": "平日_上り_3_300", "no": "300", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "06:26"}, "松江イングリッシュガーデン前": {"dep": "06:31"}, "朝日ヶ丘": {"dep": "06:34"}, "長江": {"dep": "06:37"}, "秋鹿町": {"dep": "06:40"}, "松江フォーゲルパーク": {"dep": "06:42"}, "高ノ宮": {"dep": "06:44"}, "津ノ森": {"dep": "06:49"}, "伊野灘": {"dep": "06:51"}, "一畑口": {"dep": "06:56"}, "園": {"dep": "06:58"}, "湖遊館新駅": {"dep": "07:00"}, "布崎": {"dep": "07:02"}, "雲州平田": {"dep": "07:11"}, "旅伏": {"dep": "07:14"}, "美談": {"dep": "07:16"}, "大寺": {"dep": "07:18"}, "川跡": {"arr": "07:20", "dep": "07:23"}, "武志": {"dep": "07:24"}, "大津町": {"dep": "07:28"}, "出雲科学館パークタウン前": {"dep": "07:31"}, "電鉄出雲市": {"arr": "07:33"}}}, {"id": "平日_上り_4_302", "no": "302", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "06:44"}, "松江イングリッシュガーデン前": {"dep": "06:49"}, "朝日ヶ丘": {"dep": "06:52"}, "長江": {"dep": "06:55"}, "秋鹿町": {"dep": "06:59"}, "松江フォーゲルパーク": {"dep": "07:02"}, "高ノ宮": {"dep": "07:04"}, "津ノ森": {"dep": "07:06"}, "伊野灘": {"dep": "07:09"}, "一畑口": {"dep": "07:16"}, "園": {"dep": "07:19"}, "湖遊館新駅": {"dep": "07:21"}, "布崎": {"dep": "07:23"}, "雲州平田": {"dep": "07:31"}, "旅伏": {"dep": "07:35"}, "美談": {"dep": "07:37"}, "大寺": {"dep": "07:39"}, "川跡": {"arr": "07:41", "dep": "07:48"}, "武志": {"dep": "07:50"}, "大津町": {"dep": "07:54"}, "出雲科学館パークタウン前": {"dep": "07:56"}, "電鉄出雲市": {"arr": "07:58"}}}, {"id": "平日_上り_5_304", "no": "304", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "07:17"}, "松江イングリッシュガーデン前": {"dep": "07:22"}, "朝日ヶ丘": {"dep": "07:25"}, "長江": {"dep": "07:28"}, "秋鹿町": {"dep": "07:31"}, "松江フォーゲルパーク": {"dep": "07:33"}, "高ノ宮": {"dep": "07:35"}, "津ノ森": {"dep": "07:43"}, "伊野灘": {"dep": "07:45"}, "一畑口": {"dep": "07:50"}, "園": {"dep": "07:52"}, "湖遊館新駅": {"dep": "07:54"}, "布崎": {"dep": "07:56"}, "雲州平田": {"dep": "08:01"}, "旅伏": {"dep": "08:04"}, "美談": {"dep": "08:06"}, "大寺": {"dep": "08:08"}, "川跡": {"arr": "08:11", "dep": "08:14"}, "武志": {"dep": "08:15"}, "大津町": {"dep": "08:19"}, "出雲科学館パークタウン前": {"dep": "08:22"}, "電鉄出雲市": {"arr": "08:24"}}}, {"id": "平日_上り_6_306", "no": "306", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "08:08"}, "松江イングリッシュガーデン前": {"dep": "08:13"}, "朝日ヶ丘": {"dep": "08:16"}, "長江": {"dep": "08:19"}, "秋鹿町": {"dep": "08:24"}, "松江フォーゲルパーク": {"dep": "08:27"}, "高ノ宮": {"dep": "08:29"}, "津ノ森": {"dep": "08:31"}, "伊野灘": {"dep": "08:34"}, "一畑口": {"dep": "08:38"}, "園": {"dep": "08:41"}, "湖遊館新駅": {"dep": "08:42"}, "布崎": {"dep": "08:44"}, "雲州平田": {"dep": "08:49"}, "旅伏": {"dep": "08:52"}, "美談": {"dep": "08:54"}, "大寺": {"dep": "08:56"}, "川跡": {"arr": "08:58", "dep": "09:01"}, "武志": {"dep": "09:03"}, "大津町": {"dep": "09:06"}, "出雲科学館パークタウン前": {"dep": "09:08"}, "電鉄出雲市": {"arr": "09:10"}}}, {"id": "平日_上り_7_308", "no": "308", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "08:57"}, "松江イングリッシュガーデン前": {"dep": "09:02"}, "朝日ヶ丘": {"dep": "09:05"}, "長江": {"dep": "09:08"}, "秋鹿町": {"dep": "09:10"}, "松江フォーゲルパーク": {"dep": "09:13"}, "高ノ宮": {"dep": "09:15"}, "津ノ森": {"dep": "09:17"}, "伊野灘": {"dep": "09:20"}, "一畑口": {"dep": "09:24"}, "園": {"dep": "09:27"}, "湖遊館新駅": {"dep": "09:29"}, "布崎": {"dep": "09:30"}, "雲州平田": {"dep": "09:35"}, "旅伏": {"dep": "09:38"}, "美談": {"dep": "09:40"}, "大寺": {"dep": "09:42"}, "川跡": {"arr": "09:45", "dep": "09:46"}, "武志": {"dep": "09:47"}, "大津町": {"dep": "09:51"}, "出雲科学館パークタウン前": {"dep": "09:53"}, "電鉄出雲市": {"arr": "09:55"}}}, {"id": "平日_上り_8_102", "no": "102", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "09:26"}, "松江イングリッシュガーデン前": {"dep": "09:31"}, "秋鹿町": {"dep": "09:37"}, "松江フォーゲルパーク": {"dep": "09:39"}, "津ノ森": {"dep": "09:43"}, "一畑口": {"dep": "09:48"}, "布崎": {"dep": "09:52"}, "雲州平田": {"dep": "09:56"}, "川跡": {"arr": "10:02"}}}, {"id": "平日_上り_9_310", "no": "310", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "09:42"}, "松江イングリッシュガーデン前": {"dep": "09:47"}, "朝日ヶ丘": {"dep": "09:50"}, "長江": {"dep": "09:53"}, "秋鹿町": {"dep": "09:55"}, "松江フォーゲルパーク": {"dep": "09:58"}, "高ノ宮": {"dep": "10:00"}, "津ノ森": {"dep": "10:02"}, "伊野灘": {"dep": "10:05"}, "一畑口": {"dep": "10:11"}, "園": {"dep": "10:13"}, "湖遊館新駅": {"dep": "10:15"}, "布崎": {"dep": "10:17"}, "雲州平田": {"dep": "10:22"}, "旅伏": {"dep": "10:25"}, "美談": {"dep": "10:27"}, "大寺": {"dep": "10:29"}, "川跡": {"arr": "10:31", "dep": "10:36"}, "武志": {"dep": "10:37"}, "大津町": {"dep": "10:41"}, "出雲科学館パークタウン前": {"dep": "10:43"}, "電鉄出雲市": {"arr": "10:45"}}}, {"id": "平日_上り_10_312", "no": "312", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "10:45"}, "松江イングリッシュガーデン前": {"dep": "10:50"}, "朝日ヶ丘": {"dep": "10:53"}, "長江": {"dep": "10:56"}, "秋鹿町": {"dep": "10:58"}, "松江フォーゲルパーク": {"dep": "11:01"}, "高ノ宮": {"dep": "11:03"}, "津ノ森": {"dep": "11:05"}, "伊野灘": {"dep": "11:08"}, "一畑口": {"dep": "11:12"}, "園": {"dep": "11:15"}, "湖遊館新駅": {"dep": "11:17"}, "布崎": {"dep": "11:18"}, "雲州平田": {"dep": "11:23"}, "旅伏": {"dep": "11:26"}, "美談": {"dep": "11:28"}, "大寺": {"dep": "11:30"}, "川跡": {"arr": "11:33", "dep": "11:36"}, "武志": {"dep": "11:37"}, "大津町": {"dep": "11:41"}, "出雲科学館パークタウン前": {"dep": "11:43"}, "電鉄出雲市": {"arr": "11:45"}}}, {"id": "平日_上り_11_314", "no": "314", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "11:45"}, "松江イングリッシュガーデン前": {"dep": "11:50"}, "朝日ヶ丘": {"dep": "11:53"}, "長江": {"dep": "11:56"}, "秋鹿町": {"dep": "11:58"}, "松江フォーゲルパーク": {"dep": "12:01"}, "高ノ宮": {"dep": "12:03"}, "津ノ森": {"dep": "12:05"}, "伊野灘": {"dep": "12:08"}, "一畑口": {"dep": "12:12"}, "園": {"dep": "12:15"}, "湖遊館新駅": {"dep": "12:17"}, "布崎": {"dep": "12:18"}, "雲州平田": {"dep": "12:23"}, "旅伏": {"dep": "12:26"}, "美談": {"dep": "12:28"}, "大寺": {"dep": "12:30"}, "川跡": {"arr": "12:33", "dep": "12:36"}, "武志": {"dep": "12:37"}, "大津町": {"dep": "12:41"}, "出雲科学館パークタウン前": {"dep": "12:43"}, "電鉄出雲市": {"arr": "12:45"}}}, {"id": "平日_上り_12_316", "no": "316", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "12:45"}, "松江イングリッシュガーデン前": {"dep": "12:50"}, "朝日ヶ丘": {"dep": "12:53"}, "長江": {"dep": "12:56"}, "秋鹿町": {"dep": "12:58"}, "松江フォーゲルパーク": {"dep": "13:01"}, "高ノ宮": {"dep": "13:03"}, "津ノ森": {"dep": "13:05"}, "伊野灘": {"dep": "13:08"}, "一畑口": {"dep": "13:12"}, "園": {"dep": "13:15"}, "湖遊館新駅": {"dep": "13:17"}, "布崎": {"dep": "13:18"}, "雲州平田": {"dep": "13:23"}, "旅伏": {"dep": "13:26"}, "美談": {"dep": "13:28"}, "大寺": {"dep": "13:30"}, "川跡": {"arr": "13:33", "dep": "13:36"}, "武志": {"dep": "13:37"}, "大津町": {"dep": "13:41"}, "出雲科学館パークタウン前": {"dep": "13:43"}, "電鉄出雲市": {"arr": "13:45"}}}, {"id": "平日_上り_13_318", "no": "318", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "13:45"}, "松江イングリッシュガーデン前": {"dep": "13:50"}, "朝日ヶ丘": {"dep": "13:53"}, "長江": {"dep": "13:56"}, "秋鹿町": {"dep": "13:58"}, "松江フォーゲルパーク": {"dep": "14:01"}, "高ノ宮": {"dep": "14:03"}, "津ノ森": {"dep": "14:05"}, "伊野灘": {"dep": "14:08"}, "一畑口": {"dep": "14:12"}, "園": {"dep": "14:15"}, "湖遊館新駅": {"dep": "14:17"}, "布崎": {"dep": "14:18"}, "雲州平田": {"dep": "14:23"}, "旅伏": {"dep": "14:26"}, "美談": {"dep": "14:28"}, "大寺": {"dep": "14:30"}, "川跡": {"arr": "14:33", "dep": "14:36"}, "武志": {"dep": "14:37"}, "大津町": {"dep": "14:41"}, "出雲科学館パークタウン前": {"dep": "14:43"}, "電鉄出雲市": {"arr": "14:45"}}}, {"id": "平日_上り_14_320", "no": "320", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "14:45"}, "松江イングリッシュガーデン前": {"dep": "14:50"}, "朝日ヶ丘": {"dep": "14:53"}, "長江": {"dep": "14:56"}, "秋鹿町": {"dep": "14:58"}, "松江フォーゲルパーク": {"dep": "15:01"}, "高ノ宮": {"dep": "15:03"}, "津ノ森": {"dep": "15:05"}, "伊野灘": {"dep": "15:08"}, "一畑口": {"dep": "15:12"}, "園": {"dep": "15:15"}, "湖遊館新駅": {"dep": "15:17"}, "布崎": {"dep": "15:18"}, "雲州平田": {"dep": "15:23"}, "旅伏": {"dep": "15:26"}, "美談": {"dep": "15:28"}, "大寺": {"dep": "15:30"}, "川跡": {"arr": "15:33", "dep": "15:36"}, "武志": {"dep": "15:37"}, "大津町": {"dep": "15:41"}, "出雲科学館パークタウン前": {"dep": "15:43"}, "電鉄出雲市": {"arr": "15:45"}}}, {"id": "平日_上り_15_322", "no": "322", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "15:45"}, "松江イングリッシュガーデン前": {"dep": "15:50"}, "朝日ヶ丘": {"dep": "15:53"}, "長江": {"dep": "15:56"}, "秋鹿町": {"dep": "15:58"}, "松江フォーゲルパーク": {"dep": "16:01"}, "高ノ宮": {"dep": "16:03"}, "津ノ森": {"dep": "16:05"}, "伊野灘": {"dep": "16:08"}, "一畑口": {"dep": "16:12"}, "園": {"dep": "16:15"}, "湖遊館新駅": {"dep": "16:17"}, "布崎": {"dep": "16:18"}, "雲州平田": {"dep": "16:23"}, "旅伏": {"dep": "16:26"}, "美談": {"dep": "16:28"}, "大寺": {"dep": "16:30"}, "川跡": {"arr": "16:33", "dep": "16:36"}, "武志": {"dep": "16:37"}, "大津町": {"dep": "16:41"}, "出雲科学館パークタウン前": {"dep": "16:43"}, "電鉄出雲市": {"arr": "16:45"}}}, {"id": "平日_上り_16_324", "no": "324", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "16:45"}, "松江イングリッシュガーデン前": {"dep": "16:50"}, "朝日ヶ丘": {"dep": "16:53"}, "長江": {"dep": "16:56"}, "秋鹿町": {"dep": "16:58"}, "松江フォーゲルパーク": {"dep": "17:01"}, "高ノ宮": {"dep": "17:03"}, "津ノ森": {"dep": "17:05"}, "伊野灘": {"dep": "17:08"}, "一畑口": {"dep": "17:12"}, "園": {"dep": "17:15"}, "湖遊館新駅": {"dep": "17:17"}, "布崎": {"dep": "17:18"}, "雲州平田": {"dep": "17:30"}, "旅伏": {"dep": "17:33"}, "美談": {"dep": "17:35"}, "大寺": {"dep": "17:37"}, "川跡": {"arr": "17:39", "dep": "17:41"}, "武志": {"dep": "17:42"}, "大津町": {"dep": "17:46"}, "出雲科学館パークタウン前": {"dep": "17:48"}, "電鉄出雲市": {"arr": "17:50"}}}, {"id": "平日_上り_17_326", "no": "326", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "17:33"}, "松江イングリッシュガーデン前": {"dep": "17:38"}, "朝日ヶ丘": {"dep": "17:41"}, "長江": {"dep": "17:44"}, "秋鹿町": {"dep": "17:46"}, "松江フォーゲルパーク": {"dep": "17:49"}, "高ノ宮": {"dep": "17:51"}, "津ノ森": {"dep": "17:53"}, "伊野灘": {"dep": "17:56"}, "一畑口": {"dep": "18:00"}, "園": {"dep": "18:03"}, "湖遊館新駅": {"dep": "18:05"}, "布崎": {"dep": "18:06"}, "雲州平田": {"dep": "18:11"}, "旅伏": {"dep": "18:14"}, "美談": {"dep": "18:16"}, "大寺": {"dep": "18:18"}, "川跡": {"arr": "18:21", "dep": "18:22"}, "武志": {"dep": "18:23"}, "大津町": {"dep": "18:27"}, "出雲科学館パークタウン前": {"dep": "18:29"}, "電鉄出雲市": {"arr": "18:31"}}}, {"id": "平日_上り_18_328", "no": "328", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "18:01"}, "松江イングリッシュガーデン前": {"dep": "18:06"}, "朝日ヶ丘": {"dep": "18:09"}, "秋鹿町": {"dep": "18:13"}, "津ノ森": {"dep": "18:19"}, "一畑口": {"dep": "18:24"}, "布崎": {"dep": "18:28"}, "雲州平田": {"dep": "18:33"}, "川跡": {"arr": "18:38", "dep": "18:39"}, "大津町": {"dep": "18:42"}, "電鉄出雲市": {"arr": "18:46"}}}, {"id": "平日_上り_19_330", "no": "330", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "18:16"}, "松江イングリッシュガーデン前": {"dep": "18:22"}, "朝日ヶ丘": {"dep": "18:25"}, "長江": {"dep": "18:27"}, "秋鹿町": {"dep": "18:30"}, "松江フォーゲルパーク": {"dep": "18:33"}, "高ノ宮": {"dep": "18:35"}, "津ノ森": {"dep": "18:37"}, "伊野灘": {"dep": "18:40"}, "一畑口": {"dep": "18:44"}, "園": {"dep": "18:47"}, "湖遊館新駅": {"dep": "18:48"}, "布崎": {"dep": "18:50"}, "雲州平田": {"dep": "18:54"}, "旅伏": {"dep": "18:57"}, "美談": {"dep": "19:00"}, "大寺": {"dep": "19:02"}, "川跡": {"arr": "19:04", "dep": "19:05"}, "武志": {"dep": "19:07"}, "大津町": {"dep": "19:10"}, "出雲科学館パークタウン前": {"dep": "19:12"}, "電鉄出雲市": {"arr": "19:14"}}}, {"id": "平日_上り_20_332", "no": "332", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "18:59"}, "松江イングリッシュガーデン前": {"dep": "19:04"}, "朝日ヶ丘": {"dep": "19:07"}, "長江": {"dep": "19:10"}, "秋鹿町": {"dep": "19:12"}, "松江フォーゲルパーク": {"dep": "19:15"}, "高ノ宮": {"dep": "19:17"}, "津ノ森": {"dep": "19:20"}, "伊野灘": {"dep": "19:22"}, "一畑口": {"dep": "19:26"}, "園": {"dep": "19:29"}, "湖遊館新駅": {"dep": "19:31"}, "布崎": {"dep": "19:32"}, "雲州平田": {"dep": "19:37"}, "旅伏": {"dep": "19:40"}, "美談": {"dep": "19:42"}, "大寺": {"dep": "19:45"}, "川跡": {"arr": "19:47", "dep": "19:48"}, "武志": {"dep": "19:49"}, "大津町": {"dep": "19:53"}, "出雲科学館パークタウン前": {"dep": "19:55"}, "電鉄出雲市": {"arr": "19:57"}}}, {"id": "平日_上り_21_334", "no": "334", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "19:41"}, "松江イングリッシュガーデン前": {"dep": "19:46"}, "朝日ヶ丘": {"dep": "19:49"}, "長江": {"dep": "19:52"}, "秋鹿町": {"dep": "19:55"}, "松江フォーゲルパーク": {"dep": "19:57"}, "高ノ宮": {"dep": "19:59"}, "津ノ森": {"dep": "20:02"}, "伊野灘": {"dep": "20:05"}, "一畑口": {"dep": "20:09"}, "園": {"dep": "20:11"}, "湖遊館新駅": {"dep": "20:13"}, "布崎": {"dep": "20:15"}, "雲州平田": {"dep": "20:19"}, "旅伏": {"dep": "20:22"}, "美談": {"dep": "20:24"}, "大寺": {"dep": "20:27"}, "川跡": {"arr": "20:29", "dep": "20:30"}, "武志": {"dep": "20:32"}, "大津町": {"dep": "20:35"}, "出雲科学館パークタウン前": {"dep": "20:37"}, "電鉄出雲市": {"arr": "20:39"}}}, {"id": "平日_上り_22_336", "no": "336", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "20:23"}, "松江イングリッシュガーデン前": {"dep": "20:29"}, "朝日ヶ丘": {"dep": "20:32"}, "長江": {"dep": "20:34"}, "秋鹿町": {"dep": "20:37"}, "松江フォーゲルパーク": {"dep": "20:40"}, "高ノ宮": {"dep": "20:42"}, "津ノ森": {"dep": "20:44"}, "伊野灘": {"dep": "20:47"}, "一畑口": {"dep": "20:51"}, "園": {"dep": "20:54"}, "湖遊館新駅": {"dep": "20:55"}, "布崎": {"dep": "20:57"}, "雲州平田": {"dep": "21:02"}, "旅伏": {"dep": "21:05"}, "美談": {"dep": "21:07"}, "大寺": {"dep": "21:09"}, "川跡": {"arr": "21:11", "dep": "21:13"}, "武志": {"dep": "21:14"}, "大津町": {"dep": "21:18"}, "出雲科学館パークタウン前": {"dep": "21:20"}, "電鉄出雲市": {"arr": "21:22"}}}, {"id": "平日_上り_23_338", "no": "338", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "21:06"}, "松江イングリッシュガーデン前": {"dep": "21:11"}, "朝日ヶ丘": {"dep": "21:14"}, "長江": {"dep": "21:17"}, "秋鹿町": {"dep": "21:19"}, "松江フォーゲルパーク": {"dep": "21:22"}, "高ノ宮": {"dep": "21:24"}, "津ノ森": {"dep": "21:27"}, "伊野灘": {"dep": "21:29"}, "一畑口": {"dep": "21:33"}, "園": {"dep": "21:36"}, "湖遊館新駅": {"dep": "21:38"}, "布崎": {"dep": "21:39"}, "雲州平田": {"dep": "21:44"}, "旅伏": {"dep": "21:47"}, "美談": {"dep": "21:49"}, "大寺": {"dep": "21:52"}, "川跡": {"arr": "21:54", "dep": "21:55"}, "武志": {"dep": "21:56"}, "大津町": {"dep": "22:00"}, "出雲科学館パークタウン前": {"dep": "22:02"}, "電鉄出雲市": {"arr": "22:04"}}}, {"id": "平日_上り_24_340", "no": "340", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "21:48"}, "松江イングリッシュガーデン前": {"dep": "21:54"}, "朝日ヶ丘": {"dep": "21:57"}, "長江": {"dep": "21:59"}, "秋鹿町": {"dep": "22:02"}, "松江フォーゲルパーク": {"dep": "22:05"}, "高ノ宮": {"dep": "22:07"}, "津ノ森": {"dep": "22:09"}, "伊野灘": {"dep": "22:12"}, "一畑口": {"dep": "22:16"}, "園": {"dep": "22:19"}, "湖遊館新駅": {"dep": "22:20"}, "布崎": {"dep": "22:22"}, "雲州平田": {"dep": "22:26"}, "旅伏": {"dep": "22:29"}, "美談": {"dep": "22:32"}, "大寺": {"dep": "22:34"}, "川跡": {"arr": "22:36", "dep": "22:37"}, "武志": {"dep": "22:39"}, "大津町": {"dep": "22:42"}, "出雲科学館パークタウン前": {"dep": "22:44"}, "電鉄出雲市": {"arr": "22:46"}}}, {"id": "平日_上り_25_342", "no": "342", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "22:15"}, "松江イングリッシュガーデン前": {"dep": "22:20"}, "朝日ヶ丘": {"dep": "22:23"}, "長江": {"dep": "22:26"}, "秋鹿町": {"dep": "22:28"}, "松江フォーゲルパーク": {"dep": "22:31"}, "高ノ宮": {"dep": "22:33"}, "津ノ森": {"dep": "22:35"}, "伊野灘": {"dep": "22:38"}, "一畑口": {"dep": "22:42"}, "園": {"dep": "22:45"}, "湖遊館新駅": {"dep": "22:47"}, "布崎": {"dep": "22:48"}, "雲州平田": {"dep": "22:53"}, "旅伏": {"dep": "22:56"}, "美談": {"dep": "22:58"}, "大寺": {"dep": "23:00"}, "川跡": {"arr": "23:03", "dep": "23:05"}, "武志": {"dep": "23:07"}, "大津町": {"dep": "23:10"}, "出雲科学館パークタウン前": {"dep": "23:12"}, "電鉄出雲市": {"arr": "23:14"}}}], "下り": [{"id": "平日_下り_0_201", "no": "201", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "06:00"}, "布崎": {"dep": "06:04"}, "湖遊館新駅": {"dep": "06:05"}, "園": {"dep": "06:07"}, "一畑口": {"dep": "06:11"}, "伊野灘": {"dep": "06:14"}, "津ノ森": {"dep": "06:16"}, "高ノ宮": {"dep": "06:19"}, "松江フォーゲルパーク": {"dep": "06:21"}, "秋鹿町": {"dep": "06:24"}, "長江": {"dep": "06:26"}, "朝日ヶ丘": {"dep": "06:29"}, "松江イングリッシュガーデン前": {"dep": "06:32"}, "松江しんじ湖温泉": {"arr": "06:37"}}}, {"id": "平日_下り_1_301", "no": "301", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "06:09"}, "出雲科学館パークタウン前": {"dep": "06:11"}, "大津町": {"dep": "06:14"}, "武志": {"dep": "06:17"}, "川跡": {"arr": "06:18", "dep": "06:20"}, "大寺": {"dep": "06:22"}, "美談": {"dep": "06:24"}, "旅伏": {"dep": "06:27"}, "雲州平田": {"dep": "06:30"}, "布崎": {"dep": "06:34"}, "湖遊館新駅": {"dep": "06:36"}, "園": {"dep": "06:37"}, "一畑口": {"dep": "06:41"}, "伊野灘": {"dep": "06:44"}, "津ノ森": {"dep": "06:50"}, "高ノ宮": {"dep": "06:52"}, "松江フォーゲルパーク": {"dep": "06:54"}, "秋鹿町": {"dep": "06:57"}, "長江": {"dep": "07:00"}, "朝日ヶ丘": {"dep": "07:02"}, "松江イングリッシュガーデン前": {"dep": "07:05"}, "松江しんじ湖温泉": {"arr": "07:10"}}}, {"id": "平日_下り_2_303", "no": "303", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "06:44"}, "出雲科学館パークタウン前": {"dep": "06:46"}, "大津町": {"dep": "06:48"}, "武志": {"dep": "06:51"}, "川跡": {"arr": "06:52", "dep": "06:55"}, "大寺": {"dep": "06:57"}, "美談": {"dep": "06:59"}, "旅伏": {"dep": "07:02"}, "雲州平田": {"dep": "07:06"}, "布崎": {"dep": "07:10"}, "湖遊館新駅": {"dep": "07:12"}, "園": {"dep": "07:13"}, "一畑口": {"dep": "07:17"}, "伊野灘": {"dep": "07:20"}, "津ノ森": {"dep": "07:23"}, "高ノ宮": {"dep": "07:25"}, "松江フォーゲルパーク": {"dep": "07:27"}, "秋鹿町": {"dep": "07:30"}, "長江": {"dep": "07:33"}, "朝日ヶ丘": {"dep": "07:35"}, "松江イングリッシュガーデン前": {"dep": "07:38"}, "松江しんじ湖温泉": {"arr": "07:44"}}}, {"id": "平日_下り_3_305", "no": "305", "type": "特急", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "07:15"}, "大津町": {"dep": "07:18"}, "川跡": {"arr": "07:21", "dep": "07:22"}, "雲州平田": {"dep": "07:28"}, "一畑口": {"dep": "07:37"}, "松江しんじ湖温泉": {"arr": "07:56"}}}, {"id": "平日_下り_4_203", "no": "203", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "07:39"}, "布崎": {"dep": "07:43"}, "湖遊館新駅": {"dep": "07:44"}, "園": {"dep": "07:46"}, "一畑口": {"dep": "07:51"}, "伊野灘": {"dep": "07:53"}, "津ノ森": {"dep": "07:56"}, "高ノ宮": {"dep": "07:59"}, "松江フォーゲルパーク": {"dep": "08:01"}, "秋鹿町": {"dep": "08:03"}, "長江": {"dep": "08:06"}, "朝日ヶ丘": {"dep": "08:09"}, "松江イングリッシュガーデン前": {"dep": "08:13"}, "松江しんじ湖温泉": {"arr": "08:18"}}}, {"id": "平日_下り_5_307", "no": "307", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "07:38"}, "出雲科学館パークタウン前": {"dep": "07:40"}, "大津町": {"dep": "07:42"}, "武志": {"dep": "07:45"}, "川跡": {"arr": "07:46", "dep": "07:48"}, "大寺": {"dep": "07:50"}, "美談": {"dep": "07:52"}, "旅伏": {"dep": "07:55"}, "雲州平田": {"dep": "08:01"}, "布崎": {"dep": "08:05"}, "湖遊館新駅": {"dep": "08:06"}, "園": {"dep": "08:08"}, "一畑口": {"dep": "08:12"}, "伊野灘": {"dep": "08:15"}, "津ノ森": {"dep": "08:17"}, "高ノ宮": {"dep": "08:20"}, "松江フォーゲルパーク": {"dep": "08:22"}, "秋鹿町": {"dep": "08:25"}, "長江": {"dep": "08:27"}, "朝日ヶ丘": {"dep": "08:30"}, "松江イングリッシュガーデン前": {"dep": "08:33"}, "松江しんじ湖温泉": {"arr": "08:38"}}}, {"id": "平日_下り_6_309", "no": "309", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "08:03"}, "出雲科学館パークタウン前": {"dep": "08:05"}, "大津町": {"dep": "08:07"}, "武志": {"dep": "08:10"}, "川跡": {"arr": "08:11", "dep": "08:14"}, "大寺": {"dep": "08:16"}, "美談": {"dep": "08:18"}, "旅伏": {"dep": "08:21"}, "雲州平田": {"dep": "08:25"}, "布崎": {"dep": "08:29"}, "湖遊館新駅": {"dep": "08:30"}, "園": {"dep": "08:32"}, "一畑口": {"dep": "08:39"}, "伊野灘": {"dep": "08:42"}, "津ノ森": {"dep": "08:45"}, "高ノ宮": {"dep": "08:47"}, "松江フォーゲルパーク": {"dep": "08:50"}, "秋鹿町": {"dep": "08:52"}, "長江": {"dep": "08:55"}, "朝日ヶ丘": {"dep": "08:58"}, "松江イングリッシュガーデン前": {"dep": "09:02"}, "松江しんじ湖温泉": {"arr": "09:07"}}}, {"id": "平日_下り_7_311", "no": "311", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "08:52"}, "出雲科学館パークタウン前": {"dep": "08:54"}, "大津町": {"dep": "08:56"}, "武志": {"dep": "08:59"}, "川跡": {"arr": "09:00", "dep": "09:01"}, "大寺": {"dep": "09:04"}, "美談": {"dep": "09:06"}, "旅伏": {"dep": "09:09"}, "雲州平田": {"dep": "09:12"}, "布崎": {"dep": "09:16"}, "湖遊館新駅": {"dep": "09:17"}, "園": {"dep": "09:19"}, "一畑口": {"dep": "09:23"}, "伊野灘": {"dep": "09:26"}, "津ノ森": {"dep": "09:30"}, "高ノ宮": {"dep": "09:32"}, "松江フォーゲルパーク": {"dep": "09:34"}, "秋鹿町": {"dep": "09:38"}, "長江": {"dep": "09:40"}, "朝日ヶ丘": {"dep": "09:43"}, "松江イングリッシュガーデン前": {"dep": "09:47"}, "松江しんじ湖温泉": {"arr": "09:52"}}}, {"id": "平日_下り_8_313", "no": "313", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "09:36"}, "出雲科学館パークタウン前": {"dep": "09:38"}, "大津町": {"dep": "09:40"}, "武志": {"dep": "09:43"}, "川跡": {"arr": "09:44", "dep": "09:46"}, "大寺": {"dep": "09:48"}, "美談": {"dep": "09:50"}, "旅伏": {"dep": "09:53"}, "雲州平田": {"dep": "09:57"}, "布崎": {"dep": "10:01"}, "湖遊館新駅": {"dep": "10:02"}, "園": {"dep": "10:04"}, "一畑口": {"dep": "10:08"}, "伊野灘": {"dep": "10:11"}, "津ノ森": {"dep": "10:14"}, "高ノ宮": {"dep": "10:16"}, "松江フォーゲルパーク": {"dep": "10:19"}, "秋鹿町": {"dep": "10:21"}, "長江": {"dep": "10:24"}, "朝日ヶ丘": {"dep": "10:26"}, "松江イングリッシュガーデン前": {"dep": "10:29"}, "松江しんじ湖温泉": {"arr": "10:35"}}}, {"id": "平日_下り_9_501", "no": "501", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "10:25"}, "出雲科学館パークタウン前": {"dep": "10:27"}, "大津町": {"dep": "10:29"}, "武志": {"dep": "10:32"}, "川跡": {"arr": "10:33"}}}, {"id": "平日_下り_10_101", "no": "101", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "10:37"}, "大寺": {"dep": "10:39"}, "美談": {"dep": "10:41"}, "旅伏": {"dep": "10:44"}, "雲州平田": {"dep": "10:47"}, "布崎": {"dep": "10:51"}, "湖遊館新駅": {"dep": "10:53"}, "園": {"dep": "10:54"}, "一畑口": {"dep": "10:58"}, "伊野灘": {"dep": "11:01"}, "津ノ森": {"dep": "11:05"}, "高ノ宮": {"dep": "11:07"}, "松江フォーゲルパーク": {"dep": "11:10"}, "秋鹿町": {"dep": "11:12"}, "長江": {"dep": "11:15"}, "朝日ヶ丘": {"dep": "11:17"}, "松江イングリッシュガーデン前": {"dep": "11:20"}, "松江しんじ湖温泉": {"arr": "11:26"}}}, {"id": "平日_下り_11_315", "no": "315", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "11:25"}, "出雲科学館パークタウン前": {"dep": "11:27"}, "大津町": {"dep": "11:29"}, "武志": {"dep": "11:32"}, "川跡": {"arr": "11:33", "dep": "11:37"}, "大寺": {"dep": "11:39"}, "美談": {"dep": "11:41"}, "旅伏": {"dep": "11:44"}, "雲州平田": {"dep": "11:47"}, "布崎": {"dep": "11:51"}, "湖遊館新駅": {"dep": "11:53"}, "園": {"dep": "11:54"}, "一畑口": {"dep": "11:58"}, "伊野灘": {"dep": "12:01"}, "津ノ森": {"dep": "12:05"}, "高ノ宮": {"dep": "12:07"}, "松江フォーゲルパーク": {"dep": "12:10"}, "秋鹿町": {"dep": "12:12"}, "長江": {"dep": "12:15"}, "朝日ヶ丘": {"dep": "12:17"}, "松江イングリッシュガーデン前": {"dep": "12:20"}, "松江しんじ湖温泉": {"arr": "12:26"}}}, {"id": "平日_下り_12_317", "no": "317", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "12:25"}, "出雲科学館パークタウン前": {"dep": "12:27"}, "大津町": {"dep": "12:29"}, "武志": {"dep": "12:32"}, "川跡": {"arr": "12:33", "dep": "12:37"}, "大寺": {"dep": "12:39"}, "美談": {"dep": "12:41"}, "旅伏": {"dep": "12:44"}, "雲州平田": {"dep": "12:47"}, "布崎": {"dep": "12:51"}, "湖遊館新駅": {"dep": "12:53"}, "園": {"dep": "12:54"}, "一畑口": {"dep": "12:58"}, "伊野灘": {"dep": "13:01"}, "津ノ森": {"dep": "13:05"}, "高ノ宮": {"dep": "13:07"}, "松江フォーゲルパーク": {"dep": "13:10"}, "秋鹿町": {"dep": "13:12"}, "長江": {"dep": "13:15"}, "朝日ヶ丘": {"dep": "13:17"}, "松江イングリッシュガーデン前": {"dep": "13:20"}, "松江しんじ湖温泉": {"arr": "13:26"}}}, {"id": "平日_下り_13_319", "no": "319", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "13:25"}, "出雲科学館パークタウン前": {"dep": "13:27"}, "大津町": {"dep": "13:29"}, "武志": {"dep": "13:32"}, "川跡": {"arr": "13:33", "dep": "13:37"}, "大寺": {"dep": "13:39"}, "美談": {"dep": "13:41"}, "旅伏": {"dep": "13:44"}, "雲州平田": {"dep": "13:47"}, "布崎": {"dep": "13:51"}, "湖遊館新駅": {"dep": "13:53"}, "園": {"dep": "13:54"}, "一畑口": {"dep": "13:58"}, "伊野灘": {"dep": "14:01"}, "津ノ森": {"dep": "14:05"}, "高ノ宮": {"dep": "14:07"}, "松江フォーゲルパーク": {"dep": "14:10"}, "秋鹿町": {"dep": "14:12"}, "長江": {"dep": "14:15"}, "朝日ヶ丘": {"dep": "14:17"}, "松江イングリッシュガーデン前": {"dep": "14:20"}, "松江しんじ湖温泉": {"arr": "14:26"}}}, {"id": "平日_下り_14_103", "no": "103", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "14:16"}, "雲州平田": {"dep": "14:23"}, "布崎": {"dep": "14:27"}, "一畑口": {"dep": "14:31"}, "津ノ森": {"dep": "14:36"}, "松江フォーゲルパーク": {"dep": "14:40"}, "秋鹿町": {"dep": "14:42"}, "朝日ヶ丘": {"dep": "14:42"}, "松江イングリッシュガーデン前": {"dep": "14:50"}, "松江しんじ湖温泉": {"arr": "14:55"}}}, {"id": "平日_下り_15_321", "no": "321", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "14:25"}, "出雲科学館パークタウン前": {"dep": "14:27"}, "大津町": {"dep": "14:29"}, "武志": {"dep": "14:32"}, "川跡": {"arr": "14:33", "dep": "14:37"}, "大寺": {"dep": "14:39"}, "美談": {"dep": "14:41"}, "旅伏": {"dep": "14:44"}, "雲州平田": {"dep": "14:47"}, "布崎": {"dep": "14:51"}, "湖遊館新駅": {"dep": "14:53"}, "園": {"dep": "14:54"}, "一畑口": {"dep": "14:58"}, "伊野灘": {"dep": "15:01"}, "津ノ森": {"dep": "15:05"}, "高ノ宮": {"dep": "15:07"}, "松江フォーゲルパーク": {"dep": "15:10"}, "秋鹿町": {"dep": "15:12"}, "長江": {"dep": "15:15"}, "朝日ヶ丘": {"dep": "15:17"}, "松江イングリッシュガーデン前": {"dep": "15:20"}, "松江しんじ湖温泉": {"arr": "15:26"}}}, {"id": "平日_下り_16_503", "no": "503", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "15:25"}, "出雲科学館パークタウン前": {"dep": "15:27"}, "大津町": {"dep": "15:29"}, "武志": {"dep": "15:32"}, "川跡": {"arr": "15:33"}}}, {"id": "平日_下り_17_105", "no": "105", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "15:37"}, "大寺": {"dep": "15:39"}, "美談": {"dep": "15:41"}, "旅伏": {"dep": "15:44"}, "雲州平田": {"dep": "15:47"}, "布崎": {"dep": "15:51"}, "湖遊館新駅": {"dep": "15:53"}, "園": {"dep": "15:54"}, "一畑口": {"dep": "15:58"}, "伊野灘": {"dep": "16:01"}, "津ノ森": {"dep": "16:05"}, "高ノ宮": {"dep": "16:07"}, "松江フォーゲルパーク": {"dep": "16:10"}, "秋鹿町": {"dep": "16:12"}, "長江": {"dep": "16:15"}, "朝日ヶ丘": {"dep": "16:17"}, "松江イングリッシュガーデン前": {"dep": "16:20"}, "松江しんじ湖温泉": {"arr": "16:26"}}}, {"id": "平日_下り_18_323", "no": "323", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "16:25"}, "出雲科学館パークタウン前": {"dep": "16:27"}, "大津町": {"dep": "16:29"}, "武志": {"dep": "16:32"}, "川跡": {"arr": "16:33", "dep": "16:37"}, "大寺": {"dep": "16:39"}, "美談": {"dep": "16:41"}, "旅伏": {"dep": "16:44"}, "雲州平田": {"dep": "16:47"}, "布崎": {"dep": "16:51"}, "湖遊館新駅": {"dep": "16:53"}, "園": {"dep": "16:54"}, "一畑口": {"dep": "16:58"}, "伊野灘": {"dep": "17:01"}, "津ノ森": {"dep": "17:05"}, "高ノ宮": {"dep": "17:07"}, "松江フォーゲルパーク": {"dep": "17:10"}, "秋鹿町": {"dep": "17:12"}, "長江": {"dep": "17:15"}, "朝日ヶ丘": {"dep": "17:17"}, "松江イングリッシュガーデン前": {"dep": "17:20"}, "松江しんじ湖温泉": {"arr": "17:26"}}}, {"id": "平日_下り_19_325", "no": "325", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "17:30"}, "出雲科学館パークタウン前": {"dep": "17:32"}, "大津町": {"dep": "17:34"}, "武志": {"dep": "17:37"}, "川跡": {"arr": "17:38", "dep": "17:40"}, "大寺": {"dep": "17:42"}, "美談": {"dep": "17:45"}, "旅伏": {"dep": "17:47"}, "雲州平田": {"dep": "17:50"}, "布崎": {"dep": "17:54"}, "湖遊館新駅": {"dep": "17:56"}, "園": {"dep": "17:57"}, "一畑口": {"dep": "18:01"}, "伊野灘": {"dep": "18:04"}, "津ノ森": {"dep": "18:07"}, "高ノ宮": {"dep": "18:09"}, "松江フォーゲルパーク": {"dep": "18:11"}, "秋鹿町": {"dep": "18:14"}, "長江": {"dep": "18:17"}, "朝日ヶ丘": {"dep": "18:19"}, "松江イングリッシュガーデン前": {"dep": "18:22"}, "松江しんじ湖温泉": {"arr": "18:27"}}}, {"id": "平日_下り_20_327", "no": "327", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "18:11"}, "出雲科学館パークタウン前": {"dep": "18:13"}, "大津町": {"dep": "18:15"}, "武志": {"dep": "18:18"}, "川跡": {"arr": "18:19", "dep": "18:21"}, "大寺": {"dep": "18:23"}, "美談": {"dep": "18:26"}, "旅伏": {"dep": "18:28"}, "雲州平田": {"dep": "18:32"}, "布崎": {"dep": "18:36"}, "湖遊館新駅": {"dep": "18:38"}, "園": {"dep": "18:40"}, "一畑口": {"dep": "18:43"}, "伊野灘": {"dep": "18:46"}, "津ノ森": {"dep": "18:49"}, "高ノ宮": {"dep": "18:52"}, "松江フォーゲルパーク": {"dep": "18:54"}, "秋鹿町": {"dep": "18:56"}, "長江": {"dep": "18:59"}, "朝日ヶ丘": {"dep": "19:02"}, "松江イングリッシュガーデン前": {"dep": "19:05"}, "松江しんじ湖温泉": {"arr": "19:10"}}}, {"id": "平日_下り_21_205", "no": "205", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "18:38"}, "大津町": {"dep": "18:43"}, "川跡": {"arr": "18:47", "dep": "18:47"}, "雲州平田": {"dep": "18:53"}}}, {"id": "平日_下り_22_329", "no": "329", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "18:55"}, "出雲科学館パークタウン前": {"dep": "18:57"}, "大津町": {"dep": "18:59"}, "武志": {"dep": "19:02"}, "川跡": {"arr": "19:03", "dep": "19:04"}, "大寺": {"dep": "19:07"}, "美談": {"dep": "19:09"}, "旅伏": {"dep": "19:12"}, "雲州平田": {"dep": "19:15"}, "布崎": {"dep": "19:19"}, "湖遊館新駅": {"dep": "19:20"}, "園": {"dep": "19:22"}, "一畑口": {"dep": "19:26"}, "伊野灘": {"dep": "19:29"}, "津ノ森": {"dep": "19:31"}, "高ノ宮": {"dep": "19:34"}, "松江フォーゲルパーク": {"dep": "19:36"}, "秋鹿町": {"dep": "19:39"}, "長江": {"dep": "19:41"}, "朝日ヶ丘": {"dep": "19:44"}, "松江イングリッシュガーデン前": {"dep": "19:47"}, "松江しんじ湖温泉": {"arr": "19:52"}}}, {"id": "平日_下り_23_107", "no": "107", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "19:30"}, "雲州平田": {"dep": "19:36"}}}, {"id": "平日_下り_24_331", "no": "331", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "19:37"}, "出雲科学館パークタウン前": {"dep": "19:39"}, "大津町": {"dep": "19:41"}, "武志": {"dep": "19:44"}, "川跡": {"arr": "19:45", "dep": "19:47"}, "大寺": {"dep": "19:49"}, "美談": {"dep": "19:52"}, "旅伏": {"dep": "19:54"}, "雲州平田": {"dep": "19:57"}, "布崎": {"dep": "20:01"}, "湖遊館新駅": {"dep": "20:03"}, "園": {"dep": "20:05"}, "一畑口": {"dep": "20:08"}, "伊野灘": {"dep": "20:11"}, "津ノ森": {"dep": "20:14"}, "高ノ宮": {"dep": "20:16"}, "松江フォーゲルパーク": {"dep": "20:19"}, "秋鹿町": {"dep": "20:21"}, "長江": {"dep": "20:24"}, "朝日ヶ丘": {"dep": "20:26"}, "松江イングリッシュガーデン前": {"dep": "20:29"}, "松江しんじ湖温泉": {"arr": "20:35"}}}, {"id": "平日_下り_25_333", "no": "333", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "20:19"}, "出雲科学館パークタウン前": {"dep": "20:21"}, "大津町": {"dep": "20:23"}, "武志": {"dep": "20:26"}, "川跡": {"arr": "20:27", "dep": "20:29"}, "大寺": {"dep": "20:32"}, "美談": {"dep": "20:34"}, "旅伏": {"dep": "20:36"}, "雲州平田": {"dep": "20:39"}, "布崎": {"dep": "20:43"}, "湖遊館新駅": {"dep": "20:45"}, "園": {"dep": "20:47"}, "一畑口": {"dep": "20:50"}, "伊野灘": {"dep": "20:53"}, "津ノ森": {"dep": "20:56"}, "高ノ宮": {"dep": "20:59"}, "松江フォーゲルパーク": {"dep": "21:01"}, "秋鹿町": {"dep": "21:03"}, "長江": {"dep": "21:06"}, "朝日ヶ丘": {"dep": "21:09"}, "松江イングリッシュガーデン前": {"dep": "21:12"}, "松江しんじ湖温泉": {"arr": "21:17"}}}, {"id": "平日_下り_26_335", "no": "335", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "21:02"}, "出雲科学館パークタウン前": {"dep": "21:04"}, "大津町": {"dep": "21:06"}, "武志": {"dep": "21:09"}, "川跡": {"arr": "21:10", "dep": "21:12"}, "大寺": {"dep": "21:14"}, "美談": {"dep": "21:17"}, "旅伏": {"dep": "21:19"}, "雲州平田": {"dep": "21:22"}, "布崎": {"dep": "21:26"}, "湖遊館新駅": {"dep": "21:28"}, "園": {"dep": "21:29"}, "一畑口": {"dep": "21:33"}, "伊野灘": {"dep": "21:36"}, "津ノ森": {"dep": "21:39"}, "高ノ宮": {"dep": "21:41"}, "松江フォーゲルパーク": {"dep": "21:43"}, "秋鹿町": {"dep": "21:46"}, "長江": {"dep": "21:49"}, "朝日ヶ丘": {"dep": "21:51"}, "松江イングリッシュガーデン前": {"dep": "21:54"}, "松江しんじ湖温泉": {"arr": "21:59"}}}, {"id": "平日_下り_27_337", "no": "337", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "21:44"}, "出雲科学館パークタウン前": {"dep": "21:46"}, "大津町": {"dep": "21:48"}, "武志": {"dep": "21:51"}, "川跡": {"arr": "21:52", "dep": "21:54"}, "大寺": {"dep": "21:56"}, "美談": {"dep": "21:59"}, "旅伏": {"dep": "22:01"}, "雲州平田": {"dep": "22:04"}, "布崎": {"dep": "22:08"}, "湖遊館新駅": {"dep": "22:10"}, "園": {"dep": "22:12"}, "一畑口": {"dep": "22:15"}, "伊野灘": {"dep": "22:18"}, "津ノ森": {"dep": "22:21"}, "高ノ宮": {"dep": "22:23"}, "松江フォーゲルパーク": {"dep": "22:26"}, "秋鹿町": {"dep": "22:28"}, "長江": {"dep": "22:31"}, "朝日ヶ丘": {"dep": "22:33"}, "松江イングリッシュガーデン前": {"dep": "22:36"}, "松江しんじ湖温泉": {"arr": "22:42"}}}, {"id": "平日_下り_28_207", "no": "207", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "22:27"}, "出雲科学館パークタウン前": {"dep": "22:29"}, "大津町": {"dep": "22:31"}, "武志": {"dep": "22:34"}, "川跡": {"arr": "22:35", "dep": "22:37"}, "大寺": {"dep": "22:39"}, "美談": {"dep": "22:41"}, "旅伏": {"dep": "22:44"}, "雲州平田": {"dep": "22:46"}}}, {"id": "平日_下り_29_209", "no": "209", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "22:55"}, "出雲科学館パークタウン前": {"dep": "22:57"}, "大津町": {"dep": "22:59"}, "武志": {"dep": "23:02"}, "川跡": {"arr": "23:03", "dep": "23:05"}, "大寺": {"dep": "23:08"}, "美談": {"dep": "23:10"}, "旅伏": {"dep": "23:12"}, "雲州平田": {"dep": "23:15"}}}]}, "土休日": {"上り": [{"id": "土休日_上り_0_200", "no": "200", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "06:26"}, "旅伏": {"dep": "06:29"}, "美談": {"dep": "06:31"}, "大寺": {"dep": "06:33"}, "川跡": {"arr": "06:35", "dep": "06:36"}, "武志": {"dep": "06:38"}, "大津町": {"dep": "06:42"}, "出雲科学館パークタウン前": {"dep": "06:44"}, "電鉄出雲市": {"arr": "06:46"}}}, {"id": "土休日_上り_1_300", "no": "300", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "06:26"}, "松江イングリッシュガーデン前": {"dep": "06:31"}, "朝日ヶ丘": {"dep": "06:34"}, "長江": {"dep": "06:37"}, "秋鹿町": {"dep": "06:39"}, "松江フォーゲルパーク": {"dep": "06:42"}, "高ノ宮": {"dep": "06:44"}, "津ノ森": {"dep": "06:46"}, "伊野灘": {"dep": "06:49"}, "一畑口": {"dep": "06:57"}, "園": {"dep": "06:59"}, "湖遊館新駅": {"dep": "07:01"}, "布崎": {"dep": "07:03"}, "雲州平田": {"dep": "07:07"}, "旅伏": {"dep": "07:10"}, "美談": {"dep": "07:12"}, "大寺": {"dep": "07:15"}, "川跡": {"arr": "07:17", "dep": "07:18"}, "武志": {"dep": "07:20"}, "大津町": {"dep": "07:23"}, "出雲科学館パークタウン前": {"dep": "07:25"}, "電鉄出雲市": {"arr": "07:27"}}}, {"id": "土休日_上り_2_302", "no": "302", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "06:59"}, "松江イングリッシュガーデン前": {"dep": "07:04"}, "朝日ヶ丘": {"dep": "07:07"}, "長江": {"dep": "07:10"}, "秋鹿町": {"dep": "07:12"}, "松江フォーゲルパーク": {"dep": "07:15"}, "高ノ宮": {"dep": "07:17"}, "津ノ森": {"dep": "07:19"}, "伊野灘": {"dep": "07:22"}, "一畑口": {"dep": "07:26"}, "園": {"dep": "07:29"}, "湖遊館新駅": {"dep": "07:31"}, "布崎": {"dep": "07:32"}, "雲州平田": {"dep": "07:41"}, "旅伏": {"dep": "07:44"}, "美談": {"dep": "07:46"}, "大寺": {"dep": "07:48"}, "川跡": {"arr": "07:50", "dep": "07:51"}, "武志": {"dep": "07:53"}, "大津町": {"dep": "07:57"}, "出雲科学館パークタウン前": {"dep": "07:59"}, "電鉄出雲市": {"arr": "08:01"}}}, {"id": "土休日_上り_3_304", "no": "304", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "07:47"}, "松江イングリッシュガーデン前": {"dep": "07:52"}, "朝日ヶ丘": {"dep": "07:55"}, "長江": {"dep": "07:58"}, "秋鹿町": {"dep": "08:00"}, "松江フォーゲルパーク": {"dep": "08:03"}, "高ノ宮": {"dep": "08:05"}, "津ノ森": {"dep": "08:07"}, "伊野灘": {"dep": "08:10"}, "一畑口": {"dep": "08:14"}, "園": {"dep": "08:17"}, "湖遊館新駅": {"dep": "08:19"}, "布崎": {"dep": "08:20"}, "雲州平田": {"dep": "08:25"}, "旅伏": {"dep": "08:28"}, "美談": {"dep": "08:30"}, "大寺": {"dep": "08:32"}, "川跡": {"arr": "08:35", "dep": "08:36"}, "武志": {"dep": "08:37"}, "大津町": {"dep": "08:41"}, "出雲科学館パークタウン前": {"dep": "08:43"}, "電鉄出雲市": {"arr": "08:45"}}}, {"id": "土休日_上り_4_700", "no": "700", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "08:34"}, "松江イングリッシュガーデン前": {"dep": "08:39"}, "朝日ヶ丘": {"dep": "08:42"}, "長江": {"dep": "08:45"}, "秋鹿町": {"dep": "08:47"}, "松江フォーゲルパーク": {"dep": "08:50"}, "高ノ宮": {"dep": "08:52"}, "津ノ森": {"dep": "08:54"}, "伊野灘": {"dep": "08:57"}, "一畑口": {"dep": "09:01"}, "園": {"dep": "09:04"}, "湖遊館新駅": {"dep": "09:06"}, "布崎": {"dep": "09:07"}, "雲州平田": {"dep": "09:12"}, "旅伏": {"dep": "09:15"}, "美談": {"dep": "09:17"}, "大寺": {"dep": "09:19"}, "川跡": {"arr": "09:22"}}}, {"id": "土休日_上り_5_502", "no": "502", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "09:24"}, "武志": {"dep": "09:25"}, "大津町": {"dep": "09:29"}, "出雲科学館パークタウン前": {"dep": "09:31"}, "電鉄出雲市": {"arr": "09:33"}}}, {"id": "土休日_上り_6_100", "no": "100", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "09:02"}, "松江イングリッシュガーデン前": {"dep": "09:07"}, "秋鹿町": {"dep": "09:13"}, "松江フォーゲルパーク": {"dep": "09:16"}, "津ノ森": {"dep": "09:19"}, "一畑口": {"dep": "09:24"}, "布崎": {"dep": "09:28"}, "雲州平田": {"dep": "09:36"}, "川跡": {"arr": "09:41"}}}, {"id": "土休日_上り_7_506", "no": "506", "type": "特急", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "09:48"}, "大津町": {"dep": "09:51"}, "電鉄出雲市": {"arr": "09:54"}}}, {"id": "土休日_上り_8_702", "no": "702", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "09:45"}, "松江イングリッシュガーデン前": {"dep": "09:50"}, "朝日ヶ丘": {"dep": "09:53"}, "長江": {"dep": "09:56"}, "秋鹿町": {"dep": "09:59"}, "松江フォーゲルパーク": {"dep": "10:02"}, "高ノ宮": {"dep": "10:04"}, "津ノ森": {"dep": "10:06"}, "伊野灘": {"dep": "10:09"}, "一畑口": {"dep": "10:13"}, "園": {"dep": "10:16"}, "湖遊館新駅": {"dep": "10:18"}, "布崎": {"dep": "10:19"}, "雲州平田": {"dep": "10:24"}, "旅伏": {"dep": "10:27"}, "美談": {"dep": "10:29"}, "大寺": {"dep": "10:31"}, "川跡": {"arr": "10:34"}}}, {"id": "土休日_上り_9_508", "no": "508", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "10:36"}, "武志": {"dep": "10:37"}, "大津町": {"dep": "10:41"}, "出雲科学館パークタウン前": {"dep": "10:43"}, "電鉄出雲市": {"arr": "10:45"}}}, {"id": "土休日_上り_10_704", "no": "704", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "10:45"}, "松江イングリッシュガーデン前": {"dep": "10:50"}, "朝日ヶ丘": {"dep": "10:53"}, "長江": {"dep": "10:56"}, "秋鹿町": {"dep": "10:58"}, "松江フォーゲルパーク": {"dep": "11:01"}, "高ノ宮": {"dep": "11:03"}, "津ノ森": {"dep": "11:05"}, "伊野灘": {"dep": "11:08"}, "一畑口": {"dep": "11:12"}, "園": {"dep": "11:15"}, "湖遊館新駅": {"dep": "11:17"}, "布崎": {"dep": "11:18"}, "雲州平田": {"dep": "11:23"}, "旅伏": {"dep": "11:26"}, "美談": {"dep": "11:28"}, "大寺": {"dep": "11:30"}, "川跡": {"arr": "11:33"}}}, {"id": "土休日_上り_11_512", "no": "512", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "11:36"}, "武志": {"dep": "11:37"}, "大津町": {"dep": "11:41"}, "出雲科学館パークタウン前": {"dep": "11:43"}, "電鉄出雲市": {"arr": "11:45"}}}, {"id": "土休日_上り_12_706", "no": "706", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "11:45"}, "松江イングリッシュガーデン前": {"dep": "11:50"}, "朝日ヶ丘": {"dep": "11:53"}, "長江": {"dep": "11:56"}, "秋鹿町": {"dep": "11:58"}, "松江フォーゲルパーク": {"dep": "12:01"}, "高ノ宮": {"dep": "12:03"}, "津ノ森": {"dep": "12:05"}, "伊野灘": {"dep": "12:08"}, "一畑口": {"dep": "12:12"}, "園": {"dep": "12:15"}, "湖遊館新駅": {"dep": "12:17"}, "布崎": {"dep": "12:18"}, "雲州平田": {"dep": "12:23"}, "旅伏": {"dep": "12:26"}, "美談": {"dep": "12:28"}, "大寺": {"dep": "12:30"}, "川跡": {"arr": "12:33"}}}, {"id": "土休日_上り_13_516", "no": "516", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "12:36"}, "武志": {"dep": "12:37"}, "大津町": {"dep": "12:41"}, "出雲科学館パークタウン前": {"dep": "12:43"}, "電鉄出雲市": {"arr": "12:45"}}}, {"id": "土休日_上り_14_708", "no": "708", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "12:45"}, "松江イングリッシュガーデン前": {"dep": "12:50"}, "朝日ヶ丘": {"dep": "12:53"}, "長江": {"dep": "12:56"}, "秋鹿町": {"dep": "12:58"}, "松江フォーゲルパーク": {"dep": "13:01"}, "高ノ宮": {"dep": "13:03"}, "津ノ森": {"dep": "13:05"}, "伊野灘": {"dep": "13:08"}, "一畑口": {"dep": "13:12"}, "園": {"dep": "13:15"}, "湖遊館新駅": {"dep": "13:17"}, "布崎": {"dep": "13:18"}, "雲州平田": {"dep": "13:23"}, "旅伏": {"dep": "13:26"}, "美談": {"dep": "13:28"}, "大寺": {"dep": "13:30"}, "川跡": {"arr": "13:33"}}}, {"id": "土休日_上り_15_520", "no": "520", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "13:36"}, "武志": {"dep": "13:37"}, "大津町": {"dep": "13:41"}, "出雲科学館パークタウン前": {"dep": "13:43"}, "電鉄出雲市": {"arr": "13:45"}}}, {"id": "土休日_上り_16_710", "no": "710", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "13:45"}, "松江イングリッシュガーデン前": {"dep": "13:50"}, "朝日ヶ丘": {"dep": "13:53"}, "長江": {"dep": "13:56"}, "秋鹿町": {"dep": "13:58"}, "松江フォーゲルパーク": {"dep": "14:01"}, "高ノ宮": {"dep": "14:03"}, "津ノ森": {"dep": "14:05"}, "伊野灘": {"dep": "14:08"}, "一畑口": {"dep": "14:12"}, "園": {"dep": "14:15"}, "湖遊館新駅": {"dep": "14:17"}, "布崎": {"dep": "14:18"}, "雲州平田": {"dep": "14:23"}, "旅伏": {"dep": "14:26"}, "美談": {"dep": "14:28"}, "大寺": {"dep": "14:30"}, "川跡": {"arr": "14:33"}}}, {"id": "土休日_上り_17_524", "no": "524", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "14:36"}, "武志": {"dep": "14:37"}, "大津町": {"dep": "14:41"}, "出雲科学館パークタウン前": {"dep": "14:43"}, "電鉄出雲市": {"arr": "14:45"}}}, {"id": "土休日_上り_18_712", "no": "712", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "14:45"}, "松江イングリッシュガーデン前": {"dep": "14:50"}, "朝日ヶ丘": {"dep": "14:53"}, "長江": {"dep": "14:56"}, "秋鹿町": {"dep": "14:58"}, "松江フォーゲルパーク": {"dep": "15:01"}, "高ノ宮": {"dep": "15:03"}, "津ノ森": {"dep": "15:05"}, "伊野灘": {"dep": "15:08"}, "一畑口": {"dep": "15:12"}, "園": {"dep": "15:15"}, "湖遊館新駅": {"dep": "15:17"}, "布崎": {"dep": "15:18"}, "雲州平田": {"dep": "15:23"}, "旅伏": {"dep": "15:26"}, "美談": {"dep": "15:28"}, "大寺": {"dep": "15:30"}, "川跡": {"arr": "15:33"}}}, {"id": "土休日_上り_19_528", "no": "528", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "15:36"}, "武志": {"dep": "15:37"}, "大津町": {"dep": "15:41"}, "出雲科学館パークタウン前": {"dep": "15:43"}, "電鉄出雲市": {"arr": "15:45"}}}, {"id": "土休日_上り_20_714", "no": "714", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "15:45"}, "松江イングリッシュガーデン前": {"dep": "15:50"}, "朝日ヶ丘": {"dep": "15:53"}, "長江": {"dep": "15:56"}, "秋鹿町": {"dep": "15:58"}, "松江フォーゲルパーク": {"dep": "16:01"}, "高ノ宮": {"dep": "16:03"}, "津ノ森": {"dep": "16:05"}, "伊野灘": {"dep": "16:08"}, "一畑口": {"dep": "16:12"}, "園": {"dep": "16:15"}, "湖遊館新駅": {"dep": "16:17"}, "布崎": {"dep": "16:18"}, "雲州平田": {"dep": "16:23"}, "旅伏": {"dep": "16:26"}, "美談": {"dep": "16:28"}, "大寺": {"dep": "16:30"}, "川跡": {"arr": "16:33"}}}, {"id": "土休日_上り_21_532", "no": "532", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "16:36"}, "武志": {"dep": "16:37"}, "大津町": {"dep": "16:41"}, "出雲科学館パークタウン前": {"dep": "16:43"}, "電鉄出雲市": {"arr": "16:45"}}}, {"id": "土休日_上り_22_306", "no": "306", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "16:31"}, "松江イングリッシュガーデン前": {"dep": "16:36"}, "朝日ヶ丘": {"dep": "16:39"}, "長江": {"dep": "16:42"}, "秋鹿町": {"dep": "16:44"}, "松江フォーゲルパーク": {"dep": "16:47"}, "高ノ宮": {"dep": "16:49"}, "津ノ森": {"dep": "16:51"}, "伊野灘": {"dep": "16:54"}, "一畑口": {"dep": "16:59"}, "園": {"dep": "17:01"}, "湖遊館新駅": {"dep": "17:03"}, "布崎": {"dep": "17:05"}, "雲州平田": {"dep": "17:10"}, "旅伏": {"dep": "17:13"}, "美談": {"dep": "17:15"}, "大寺": {"dep": "17:17"}, "川跡": {"arr": "17:19", "dep": "17:23"}, "武志": {"dep": "17:24"}, "大津町": {"dep": "17:28"}, "出雲科学館パークタウン前": {"dep": "17:30"}, "電鉄出雲市": {"arr": "17:32"}}}, {"id": "土休日_上り_23_308", "no": "308", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "17:29"}, "松江イングリッシュガーデン前": {"dep": "17:34"}, "朝日ヶ丘": {"dep": "17:37"}, "長江": {"dep": "17:40"}, "秋鹿町": {"dep": "17:42"}, "松江フォーゲルパーク": {"dep": "17:45"}, "高ノ宮": {"dep": "17:47"}, "津ノ森": {"dep": "17:49"}, "伊野灘": {"dep": "17:52"}, "一畑口": {"dep": "17:56"}, "園": {"dep": "17:59"}, "湖遊館新駅": {"dep": "18:01"}, "布崎": {"dep": "18:02"}, "雲州平田": {"dep": "18:07"}, "旅伏": {"dep": "18:10"}, "美談": {"dep": "18:12"}, "大寺": {"dep": "18:14"}, "川跡": {"arr": "18:17", "dep": "18:18"}, "武志": {"dep": "18:19"}, "大津町": {"dep": "18:23"}, "出雲科学館パークタウン前": {"dep": "18:25"}, "電鉄出雲市": {"arr": "18:27"}}}, {"id": "土休日_上り_24_310", "no": "310", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "18:24"}, "松江イングリッシュガーデン前": {"dep": "18:29"}, "朝日ヶ丘": {"dep": "18:32"}, "長江": {"dep": "18:35"}, "秋鹿町": {"dep": "18:37"}, "松江フォーゲルパーク": {"dep": "18:40"}, "高ノ宮": {"dep": "18:42"}, "津ノ森": {"dep": "18:44"}, "伊野灘": {"dep": "18:47"}, "一畑口": {"dep": "18:51"}, "園": {"dep": "18:54"}, "湖遊館新駅": {"dep": "18:56"}, "布崎": {"dep": "18:57"}, "雲州平田": {"dep": "19:02"}, "旅伏": {"dep": "19:05"}, "美談": {"dep": "19:07"}, "大寺": {"dep": "19:09"}, "川跡": {"arr": "19:12", "dep": "19:13"}, "武志": {"dep": "19:14"}, "大津町": {"dep": "19:18"}, "出雲科学館パークタウン前": {"dep": "19:20"}, "電鉄出雲市": {"arr": "19:22"}}}, {"id": "土休日_上り_25_312", "no": "312", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "19:19"}, "松江イングリッシュガーデン前": {"dep": "19:24"}, "朝日ヶ丘": {"dep": "19:27"}, "長江": {"dep": "19:30"}, "秋鹿町": {"dep": "19:32"}, "松江フォーゲルパーク": {"dep": "19:35"}, "高ノ宮": {"dep": "19:37"}, "津ノ森": {"dep": "19:39"}, "伊野灘": {"dep": "19:42"}, "一畑口": {"dep": "19:46"}, "園": {"dep": "19:49"}, "湖遊館新駅": {"dep": "19:51"}, "布崎": {"dep": "19:52"}, "雲州平田": {"dep": "19:57"}, "旅伏": {"dep": "20:00"}, "美談": {"dep": "20:02"}, "大寺": {"dep": "20:04"}, "川跡": {"arr": "20:07", "dep": "20:08"}, "武志": {"dep": "20:09"}, "大津町": {"dep": "20:13"}, "出雲科学館パークタウン前": {"dep": "20:15"}, "電鉄出雲市": {"arr": "20:17"}}}, {"id": "土休日_上り_26_314", "no": "314", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "20:14"}, "松江イングリッシュガーデン前": {"dep": "20:19"}, "朝日ヶ丘": {"dep": "20:22"}, "長江": {"dep": "20:25"}, "秋鹿町": {"dep": "20:27"}, "松江フォーゲルパーク": {"dep": "20:30"}, "高ノ宮": {"dep": "20:32"}, "津ノ森": {"dep": "20:34"}, "伊野灘": {"dep": "20:37"}, "一畑口": {"dep": "20:41"}, "園": {"dep": "20:44"}, "湖遊館新駅": {"dep": "20:46"}, "布崎": {"dep": "20:47"}, "雲州平田": {"dep": "20:52"}, "旅伏": {"dep": "20:55"}, "美談": {"dep": "20:57"}, "大寺": {"dep": "20:59"}, "川跡": {"arr": "21:02", "dep": "21:03"}, "武志": {"dep": "21:04"}, "大津町": {"dep": "21:08"}, "出雲科学館パークタウン前": {"dep": "21:10"}, "電鉄出雲市": {"arr": "21:12"}}}, {"id": "土休日_上り_27_316", "no": "316", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"松江しんじ湖温泉": {"dep": "21:09"}, "松江イングリッシュガーデン前": {"dep": "21:14"}, "朝日ヶ丘": {"dep": "21:17"}, "長江": {"dep": "21:20"}, "秋鹿町": {"dep": "21:22"}, "松江フォーゲルパーク": {"dep": "21:25"}, "高ノ宮": {"dep": "21:27"}, "津ノ森": {"dep": "21:29"}, "伊野灘": {"dep": "21:32"}, "一畑口": {"dep": "21:36"}, "園": {"dep": "21:39"}, "湖遊館新駅": {"dep": "21:41"}, "布崎": {"dep": "21:42"}, "雲州平田": {"dep": "21:47"}, "旅伏": {"dep": "21:50"}, "美談": {"dep": "21:52"}, "大寺": {"dep": "21:54"}, "川跡": {"arr": "21:57", "dep": "21:58"}, "武志": {"dep": "21:59"}, "大津町": {"dep": "22:03"}, "出雲科学館パークタウン前": {"dep": "22:05"}, "電鉄出雲市": {"arr": "22:07"}}}], "下り": [{"id": "土休日_下り_0_201", "no": "201", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"雲州平田": {"dep": "06:16"}, "布崎": {"dep": "06:20"}, "湖遊館新駅": {"dep": "06:21"}, "園": {"dep": "06:23"}, "一畑口": {"dep": "06:27"}, "伊野灘": {"dep": "06:30"}, "津ノ森": {"dep": "06:32"}, "高ノ宮": {"dep": "06:35"}, "松江フォーゲルパーク": {"dep": "06:37"}, "秋鹿町": {"dep": "06:40"}, "長江": {"dep": "06:42"}, "朝日ヶ丘": {"dep": "06:45"}, "松江イングリッシュガーデン前": {"dep": "06:48"}, "松江しんじ湖温泉": {"arr": "06:53"}}}, {"id": "土休日_下り_1_301", "no": "301", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "06:27"}, "出雲科学館パークタウン前": {"dep": "06:29"}, "大津町": {"dep": "06:31"}, "武志": {"dep": "06:34"}, "川跡": {"arr": "06:35", "dep": "06:36"}, "大寺": {"dep": "06:39"}, "美談": {"dep": "06:41"}, "旅伏": {"dep": "06:44"}, "雲州平田": {"dep": "06:47"}, "布崎": {"dep": "06:51"}, "湖遊館新駅": {"dep": "06:52"}, "園": {"dep": "06:54"}, "一畑口": {"dep": "07:00"}, "伊野灘": {"dep": "07:02"}, "津ノ森": {"dep": "07:05"}, "高ノ宮": {"dep": "07:08"}, "松江フォーゲルパーク": {"dep": "07:10"}, "秋鹿町": {"dep": "07:12"}, "長江": {"dep": "07:15"}, "朝日ヶ丘": {"dep": "07:18"}, "松江イングリッシュガーデン前": {"dep": "07:21"}, "松江しんじ湖温泉": {"arr": "07:26"}}}, {"id": "土休日_下り_2_303", "no": "303", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "07:08"}, "出雲科学館パークタウン前": {"dep": "07:10"}, "大津町": {"dep": "07:12"}, "武志": {"dep": "07:15"}, "川跡": {"arr": "07:16", "dep": "07:19"}, "大寺": {"dep": "07:21"}, "美談": {"dep": "07:23"}, "旅伏": {"dep": "07:26"}, "雲州平田": {"dep": "07:36"}, "布崎": {"dep": "07:40"}, "湖遊館新駅": {"dep": "07:42"}, "園": {"dep": "07:44"}, "一畑口": {"dep": "07:47"}, "伊野灘": {"dep": "07:50"}, "津ノ森": {"dep": "07:53"}, "高ノ宮": {"dep": "07:56"}, "松江フォーゲルパーク": {"dep": "07:58"}, "秋鹿町": {"dep": "08:00"}, "長江": {"dep": "08:03"}, "朝日ヶ丘": {"dep": "08:06"}, "松江イングリッシュガーデン前": {"dep": "08:09"}, "松江しんじ湖温泉": {"arr": "08:14"}}}, {"id": "土休日_下り_3_305", "no": "305", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "07:42"}, "出雲科学館パークタウン前": {"dep": "07:44"}, "大津町": {"dep": "07:46"}, "武志": {"dep": "07:49"}, "川跡": {"arr": "07:50", "dep": "07:52"}, "大寺": {"dep": "07:55"}, "美談": {"dep": "07:57"}, "旅伏": {"dep": "08:00"}, "雲州平田": {"dep": "08:03"}, "布崎": {"dep": "08:07"}, "湖遊館新駅": {"dep": "08:08"}, "園": {"dep": "08:10"}, "一畑口": {"dep": "08:18"}, "伊野灘": {"dep": "08:20"}, "津ノ森": {"dep": "08:23"}, "高ノ宮": {"dep": "08:26"}, "松江フォーゲルパーク": {"dep": "08:28"}, "秋鹿町": {"dep": "08:30"}, "長江": {"dep": "08:33"}, "朝日ヶ丘": {"dep": "08:36"}, "松江イングリッシュガーデン前": {"dep": "08:39"}, "松江しんじ湖温泉": {"arr": "08:44"}}}, {"id": "土休日_下り_4_307", "no": "307", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "08:26"}, "出雲科学館パークタウン前": {"dep": "08:28"}, "大津町": {"dep": "08:30"}, "武志": {"dep": "08:33"}, "川跡": {"arr": "08:34", "dep": "08:39"}, "大寺": {"dep": "08:41"}, "美談": {"dep": "08:43"}, "旅伏": {"dep": "08:46"}, "雲州平田": {"dep": "08:49"}, "布崎": {"dep": "08:53"}, "湖遊館新駅": {"dep": "08:55"}, "園": {"dep": "08:56"}, "一畑口": {"dep": "09:00"}, "伊野灘": {"dep": "09:03"}, "津ノ森": {"dep": "09:06"}, "高ノ宮": {"dep": "09:08"}, "松江フォーゲルパーク": {"dep": "09:11"}, "秋鹿町": {"dep": "09:13"}, "長江": {"dep": "09:16"}, "朝日ヶ丘": {"dep": "09:18"}, "松江イングリッシュガーデン前": {"dep": "09:21"}, "松江しんじ湖温泉": {"arr": "09:27"}}}, {"id": "土休日_下り_5_503", "no": "503", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "09:13"}, "出雲科学館パークタウン前": {"dep": "09:15"}, "大津町": {"dep": "09:17"}, "武志": {"dep": "09:20"}, "川跡": {"arr": "09:21"}}}, {"id": "土休日_下り_6_701", "no": "701", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "09:26"}, "大寺": {"dep": "09:28"}, "美談": {"dep": "09:30"}, "旅伏": {"dep": "09:33"}, "雲州平田": {"dep": "09:36"}, "布崎": {"dep": "09:40"}, "湖遊館新駅": {"dep": "09:42"}, "園": {"dep": "09:43"}, "一畑口": {"dep": "09:47"}, "伊野灘": {"dep": "09:50"}, "津ノ森": {"dep": "09:53"}, "高ノ宮": {"dep": "09:55"}, "松江フォーゲルパーク": {"dep": "09:57"}, "秋鹿町": {"dep": "10:00"}, "長江": {"dep": "10:02"}, "朝日ヶ丘": {"dep": "10:05"}, "松江イングリッシュガーデン前": {"dep": "10:08"}, "松江しんじ湖温泉": {"arr": "10:13"}}}, {"id": "土休日_下り_7_505", "no": "505", "type": "特急", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "09:37"}, "大津町": {"dep": "09:40"}, "川跡": {"arr": "09:43"}}}, {"id": "土休日_下り_8_509", "no": "509", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "10:25"}, "出雲科学館パークタウン前": {"dep": "10:27"}, "大津町": {"dep": "10:29"}, "武志": {"dep": "10:32"}, "川跡": {"arr": "10:33"}}}, {"id": "土休日_下り_9_703", "no": "703", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "10:38"}, "大寺": {"dep": "10:40"}, "美談": {"dep": "10:42"}, "旅伏": {"dep": "10:45"}, "雲州平田": {"dep": "10:48"}, "布崎": {"dep": "10:52"}, "湖遊館新駅": {"dep": "10:54"}, "園": {"dep": "10:55"}, "一畑口": {"dep": "10:59"}, "伊野灘": {"dep": "11:02"}, "津ノ森": {"dep": "11:05"}, "高ノ宮": {"dep": "11:07"}, "松江フォーゲルパーク": {"dep": "11:10"}, "秋鹿町": {"dep": "11:12"}, "長江": {"dep": "11:15"}, "朝日ヶ丘": {"dep": "11:17"}, "松江イングリッシュガーデン前": {"dep": "11:20"}, "松江しんじ湖温泉": {"arr": "11:26"}}}, {"id": "土休日_下り_10_513", "no": "513", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "11:25"}, "出雲科学館パークタウン前": {"dep": "11:27"}, "大津町": {"dep": "11:29"}, "武志": {"dep": "11:32"}, "川跡": {"arr": "11:33"}}}, {"id": "土休日_下り_11_705", "no": "705", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "11:37"}, "大寺": {"dep": "11:39"}, "美談": {"dep": "11:41"}, "旅伏": {"dep": "11:44"}, "雲州平田": {"dep": "11:47"}, "布崎": {"dep": "11:51"}, "湖遊館新駅": {"dep": "11:53"}, "園": {"dep": "11:54"}, "一畑口": {"dep": "11:58"}, "伊野灘": {"dep": "12:01"}, "津ノ森": {"dep": "12:05"}, "高ノ宮": {"dep": "12:07"}, "松江フォーゲルパーク": {"dep": "12:10"}, "秋鹿町": {"dep": "12:12"}, "長江": {"dep": "12:15"}, "朝日ヶ丘": {"dep": "12:17"}, "松江イングリッシュガーデン前": {"dep": "12:20"}, "松江しんじ湖温泉": {"arr": "12:26"}}}, {"id": "土休日_下り_12_517", "no": "517", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "12:25"}, "出雲科学館パークタウン前": {"dep": "12:27"}, "大津町": {"dep": "12:29"}, "武志": {"dep": "12:32"}, "川跡": {"arr": "12:33"}}}, {"id": "土休日_下り_13_707", "no": "707", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "12:37"}, "大寺": {"dep": "12:39"}, "美談": {"dep": "12:41"}, "旅伏": {"dep": "12:44"}, "雲州平田": {"dep": "12:47"}, "布崎": {"dep": "12:51"}, "湖遊館新駅": {"dep": "12:53"}, "園": {"dep": "12:54"}, "一畑口": {"dep": "12:58"}, "伊野灘": {"dep": "13:01"}, "津ノ森": {"dep": "13:05"}, "高ノ宮": {"dep": "13:07"}, "松江フォーゲルパーク": {"dep": "13:10"}, "秋鹿町": {"dep": "13:12"}, "長江": {"dep": "13:15"}, "朝日ヶ丘": {"dep": "13:17"}, "松江イングリッシュガーデン前": {"dep": "13:20"}, "松江しんじ湖温泉": {"arr": "13:26"}}}, {"id": "土休日_下り_14_521", "no": "521", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "13:25"}, "出雲科学館パークタウン前": {"dep": "13:27"}, "大津町": {"dep": "13:29"}, "武志": {"dep": "13:32"}, "川跡": {"arr": "13:33"}}}, {"id": "土休日_下り_15_709", "no": "709", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "13:37"}, "大寺": {"dep": "13:39"}, "美談": {"dep": "13:41"}, "旅伏": {"dep": "13:44"}, "雲州平田": {"dep": "13:47"}, "布崎": {"dep": "13:51"}, "湖遊館新駅": {"dep": "13:53"}, "園": {"dep": "13:54"}, "一畑口": {"dep": "13:58"}, "伊野灘": {"dep": "14:01"}, "津ノ森": {"dep": "14:05"}, "高ノ宮": {"dep": "14:07"}, "松江フォーゲルパーク": {"dep": "14:10"}, "秋鹿町": {"dep": "14:12"}, "長江": {"dep": "14:15"}, "朝日ヶ丘": {"dep": "14:17"}, "松江イングリッシュガーデン前": {"dep": "14:20"}, "松江しんじ湖温泉": {"arr": "14:26"}}}, {"id": "土休日_下り_16_101", "no": "101", "type": "急行", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "14:16"}, "雲州平田": {"dep": "14:23"}, "布崎": {"dep": "14:27"}, "一畑口": {"dep": "14:31"}, "津ノ森": {"dep": "14:36"}, "松江フォーゲルパーク": {"dep": "14:40"}, "秋鹿町": {"dep": "14:42"}, "松江イングリッシュガーデン前": {"dep": "14:50"}, "松江しんじ湖温泉": {"arr": "14:55"}}}, {"id": "土休日_下り_17_525", "no": "525", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "14:25"}, "出雲科学館パークタウン前": {"dep": "14:27"}, "大津町": {"dep": "14:29"}, "武志": {"dep": "14:32"}, "川跡": {"arr": "14:33"}}}, {"id": "土休日_下り_18_711", "no": "711", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "14:37"}, "大寺": {"dep": "14:39"}, "美談": {"dep": "14:41"}, "旅伏": {"dep": "14:44"}, "雲州平田": {"dep": "14:47"}, "布崎": {"dep": "14:51"}, "湖遊館新駅": {"dep": "14:53"}, "園": {"dep": "14:54"}, "一畑口": {"dep": "14:58"}, "伊野灘": {"dep": "15:01"}, "津ノ森": {"dep": "15:05"}, "高ノ宮": {"dep": "15:07"}, "松江フォーゲルパーク": {"dep": "15:10"}, "秋鹿町": {"dep": "15:12"}, "長江": {"dep": "15:15"}, "朝日ヶ丘": {"dep": "15:17"}, "松江イングリッシュガーデン前": {"dep": "15:20"}, "松江しんじ湖温泉": {"arr": "15:26"}}}, {"id": "土休日_下り_19_529", "no": "529", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "15:25"}, "出雲科学館パークタウン前": {"dep": "15:27"}, "大津町": {"dep": "15:29"}, "武志": {"dep": "15:32"}, "川跡": {"arr": "15:33"}}}, {"id": "土休日_下り_20_713", "no": "713", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "15:37"}, "大寺": {"dep": "15:39"}, "美談": {"dep": "15:41"}, "旅伏": {"dep": "15:44"}, "雲州平田": {"dep": "15:47"}, "布崎": {"dep": "15:51"}, "湖遊館新駅": {"dep": "15:53"}, "園": {"dep": "15:54"}, "一畑口": {"dep": "15:58"}, "伊野灘": {"dep": "16:01"}, "津ノ森": {"dep": "16:05"}, "高ノ宮": {"dep": "16:07"}, "松江フォーゲルパーク": {"dep": "16:10"}, "秋鹿町": {"dep": "16:12"}, "長江": {"dep": "16:15"}, "朝日ヶ丘": {"dep": "16:17"}, "松江イングリッシュガーデン前": {"dep": "16:20"}, "松江しんじ湖温泉": {"arr": "16:26"}}}, {"id": "土休日_下り_21_533", "no": "533", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "16:25"}, "出雲科学館パークタウン前": {"dep": "16:27"}, "大津町": {"dep": "16:29"}, "武志": {"dep": "16:32"}, "川跡": {"arr": "16:33"}}}, {"id": "土休日_下り_22_715", "no": "715", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"川跡": {"dep": "16:37"}, "大寺": {"dep": "16:39"}, "美談": {"dep": "16:41"}, "旅伏": {"dep": "16:44"}, "雲州平田": {"dep": "16:47"}, "布崎": {"dep": "16:51"}, "湖遊館新駅": {"dep": "16:53"}, "園": {"dep": "16:54"}, "一畑口": {"dep": "16:58"}, "伊野灘": {"dep": "17:01"}, "津ノ森": {"dep": "17:04"}, "高ノ宮": {"dep": "17:06"}, "松江フォーゲルパーク": {"dep": "17:08"}, "秋鹿町": {"dep": "17:11"}, "長江": {"dep": "17:13"}, "朝日ヶ丘": {"dep": "17:16"}, "松江イングリッシュガーデン前": {"dep": "17:19"}, "松江しんじ湖温泉": {"arr": "17:24"}}}, {"id": "土休日_下り_23_309", "no": "309", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "17:13"}, "出雲科学館パークタウン前": {"dep": "17:15"}, "大津町": {"dep": "17:17"}, "武志": {"dep": "17:20"}, "川跡": {"arr": "17:21", "dep": "17:22"}, "大寺": {"dep": "17:25"}, "美談": {"dep": "17:27"}, "旅伏": {"dep": "17:30"}, "雲州平田": {"dep": "17:33"}, "布崎": {"dep": "17:37"}, "湖遊館新駅": {"dep": "17:38"}, "園": {"dep": "17:40"}, "一畑口": {"dep": "17:44"}, "伊野灘": {"dep": "17:47"}, "津ノ森": {"dep": "17:49"}, "高ノ宮": {"dep": "17:52"}, "松江フォーゲルパーク": {"dep": "17:54"}, "秋鹿町": {"dep": "17:57"}, "長江": {"dep": "17:59"}, "朝日ヶ丘": {"dep": "18:02"}, "松江イングリッシュガーデン前": {"dep": "18:05"}, "松江しんじ湖温泉": {"arr": "18:10"}}}, {"id": "土休日_下り_24_311", "no": "311", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "18:08"}, "出雲科学館パークタウン前": {"dep": "18:10"}, "大津町": {"dep": "18:12"}, "武志": {"dep": "18:15"}, "川跡": {"arr": "18:16", "dep": "18:17"}, "大寺": {"dep": "18:20"}, "美談": {"dep": "18:22"}, "旅伏": {"dep": "18:25"}, "雲州平田": {"dep": "18:28"}, "布崎": {"dep": "18:32"}, "湖遊館新駅": {"dep": "18:33"}, "園": {"dep": "18:35"}, "一畑口": {"dep": "18:39"}, "伊野灘": {"dep": "18:42"}, "津ノ森": {"dep": "18:44"}, "高ノ宮": {"dep": "18:47"}, "松江フォーゲルパーク": {"dep": "18:49"}, "秋鹿町": {"dep": "18:52"}, "長江": {"dep": "18:54"}, "朝日ヶ丘": {"dep": "18:57"}, "松江イングリッシュガーデン前": {"dep": "19:00"}, "松江しんじ湖温泉": {"arr": "19:05"}}}, {"id": "土休日_下り_25_313", "no": "313", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "19:03"}, "出雲科学館パークタウン前": {"dep": "19:05"}, "大津町": {"dep": "19:07"}, "武志": {"dep": "19:10"}, "川跡": {"arr": "19:11", "dep": "19:12"}, "大寺": {"dep": "19:15"}, "美談": {"dep": "19:17"}, "旅伏": {"dep": "19:20"}, "雲州平田": {"dep": "19:23"}, "布崎": {"dep": "19:27"}, "湖遊館新駅": {"dep": "19:28"}, "園": {"dep": "19:30"}, "一畑口": {"dep": "19:34"}, "伊野灘": {"dep": "19:37"}, "津ノ森": {"dep": "19:39"}, "高ノ宮": {"dep": "19:42"}, "松江フォーゲルパーク": {"dep": "19:44"}, "秋鹿町": {"dep": "19:47"}, "長江": {"dep": "19:49"}, "朝日ヶ丘": {"dep": "19:52"}, "松江イングリッシュガーデン前": {"dep": "19:55"}, "松江しんじ湖温泉": {"arr": "20:00"}}}, {"id": "土休日_下り_26_315", "no": "315", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "19:58"}, "出雲科学館パークタウン前": {"dep": "20:00"}, "大津町": {"dep": "20:02"}, "武志": {"dep": "20:05"}, "川跡": {"arr": "20:06", "dep": "20:07"}, "大寺": {"dep": "20:10"}, "美談": {"dep": "20:12"}, "旅伏": {"dep": "20:15"}, "雲州平田": {"dep": "20:18"}, "布崎": {"dep": "20:22"}, "湖遊館新駅": {"dep": "20:23"}, "園": {"dep": "20:25"}, "一畑口": {"dep": "20:29"}, "伊野灘": {"dep": "20:32"}, "津ノ森": {"dep": "20:34"}, "高ノ宮": {"dep": "20:37"}, "松江フォーゲルパーク": {"dep": "20:39"}, "秋鹿町": {"dep": "20:42"}, "長江": {"dep": "20:44"}, "朝日ヶ丘": {"dep": "20:47"}, "松江イングリッシュガーデン前": {"dep": "20:50"}, "松江しんじ湖温泉": {"arr": "20:55"}}}, {"id": "土休日_下り_27_317", "no": "317", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "20:53"}, "出雲科学館パークタウン前": {"dep": "20:55"}, "大津町": {"dep": "20:57"}, "武志": {"dep": "21:00"}, "川跡": {"arr": "21:01", "dep": "21:02"}, "大寺": {"dep": "21:05"}, "美談": {"dep": "21:07"}, "旅伏": {"dep": "21:10"}, "雲州平田": {"dep": "21:13"}, "布崎": {"dep": "21:17"}, "湖遊館新駅": {"dep": "21:18"}, "園": {"dep": "21:20"}, "一畑口": {"dep": "21:24"}, "伊野灘": {"dep": "21:27"}, "津ノ森": {"dep": "21:29"}, "高ノ宮": {"dep": "21:32"}, "松江フォーゲルパーク": {"dep": "21:34"}, "秋鹿町": {"dep": "21:37"}, "長江": {"dep": "21:39"}, "朝日ヶ丘": {"dep": "21:42"}, "松江イングリッシュガーデン前": {"dep": "21:45"}, "松江しんじ湖温泉": {"arr": "21:50"}}}, {"id": "土休日_下り_28_203", "no": "203", "type": "普通", "cars": 2, "originStation": "", "originTime": "", "terminusStation": "", "terminusTime": "", "times": {"電鉄出雲市": {"dep": "21:48"}, "出雲科学館パークタウン前": {"dep": "21:50"}, "大津町": {"dep": "21:52"}, "武志": {"dep": "21:55"}, "川跡": {"arr": "21:56", "dep": "21:57"}, "大寺": {"dep": "22:00"}, "美談": {"dep": "22:02"}, "旅伏": {"dep": "22:05"}, "雲州平田": {"dep": "22:07"}}}]}}};
+
+function cloneEmbeddedDefault(){
+  const copy = JSON.parse(JSON.stringify(EMBEDDED_DEFAULT_DATA));
+  copy.trainTypes.forEach(tp => {
+    tp.textColor = contrastTextColor(tp.color);
+  });
+  return copy;
+}
+
+let state = cloneEmbeddedDefault();
+let ttActiveDay = '平日';
+let ttActiveDir = '下り';
+let dgActiveDay = '平日';
+let patternSelectedCols = new Set();
+
+function esc(v){
+  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function normalizeHex(hex, fallback='#009944'){
+  let s = String(hex || '').trim();
+  if(!s.startsWith('#')) s = '#' + s;
+  if(/^#[0-9a-fA-F]{3}$/.test(s)){
+    s = '#' + s[1]+s[1] + s[2]+s[2] + s[3]+s[3];
+  }
+  return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toLowerCase() : fallback;
+}
+function lightenHex(hex, ratio=0.82){
+  const h = normalizeHex(hex, '#888888');
+  const n = parseInt(h.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) * (1 - ratio) + 255 * ratio);
+  const g = Math.round(((n >> 8) & 255) * (1 - ratio) + 255 * ratio);
+  const b = Math.round((n & 255) * (1 - ratio) + 255 * ratio);
+  return `#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}`;
+}
+function darkenHex(hex, factor=0.8){
+  const h = normalizeHex(hex, '#009944');
+  const n = parseInt(h.slice(1), 16);
+  const r = Math.round(((n >> 16) & 255) * factor);
+  const g = Math.round(((n >> 8) & 255) * factor);
+  const b = Math.round((n & 255) * factor);
+  return `#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('')}`;
+}
+function contrastTextColor(bg){
+  const h = normalizeHex(bg, '#000000');
+  const n = parseInt(h.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  const srgb = [r, g, b].map(v => v / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  const lum = 0.2126 * srgb[0] + 0.7152 * srgb[1] + 0.0722 * srgb[2];
+  return lum > 0.45 ? '#111111' : '#ffffff';
+}
+
+function updateRouteTheme(color){
+  const hex = normalizeHex(color, state.primaryColor);
+  state.primaryColor = hex;
+  document.documentElement.style.setProperty('--primary', hex);
+  document.documentElement.style.setProperty('--primary-dark', darkenHex(hex));
+  const hexIn = document.getElementById('primaryColorHexInput');
+  const picIn = document.getElementById('primaryColorPicker');
+  if(hexIn) hexIn.value = hex;
+  if(picIn) picIn.value = hex;
+}
+function onPrimaryHexTextChange(val){
+  const hex = normalizeHex(val, null);
+  if(hex) updateRouteTheme(hex);
+  else document.getElementById('primaryColorHexInput').value = state.primaryColor;
+}
+function updateHeaderTitle(){
+  const routeLabel = (typeof state !== 'undefined' && state.routeName && state.routeName.trim()) ? state.routeName.trim() : '新規路線';
+  const titleEl = document.getElementById('titleText');
+  if(titleEl) titleEl.textContent = `${routeLabel} - ダイヤ・種別エディタ`;
+  document.title = `${routeLabel} - ダイヤ表・ダイヤグラム・種別設定エディタ`;
+}
+
+function updateDirectionLabels(){
+  const sel = document.getElementById('ttDirSelect');
+  if(!sel) return;
+  const named = state.stations.map(s => s.name).filter(Boolean);
+  if(named.length >= 2){
+    const first = named[0];
+    const last = named[named.length - 1];
+    sel.options[0].textContent = `下り（${first}→${last}）`;
+    sel.options[1].textContent = `上り（${last}→${first}）`;
+  } else {
+    sel.options[0].textContent = '下り（上から下へ進行）';
+    sel.options[1].textContent = '上り（上から下へ進行・下り反転）';
+  }
+}
+
+function createNewRoute(){
+  if(!confirm('現在の編集内容をすべてリセットして新規路線を作成しますか？')) return;
+  state = {
+    routeName: '新規路線',
+    operator: '',
+    primaryColor: '#009944',
+    noTrainTypes: false,
+    noTrainNumbers: false,
+    showOriginRow: false,
+    showTerminusRow: false,
+    stations: [
+      { id: 'st_' + Date.now() + '_1', name: '', showBothTimes: false },
+      { id: 'st_' + Date.now() + '_2', name: '', showBothTimes: false }
+    ],
+    trainTypes: [
+      { name: '普通', shortName: '普', color: '#0088cc', textColor: '#ffffff', stopModes: {} }
+    ],
+    trains: {
+      '平日': { '下り': [], '上り': [] },
+      '土休日': { '下り': [], '上り': [] }
+    }
+  };
+  ttActiveDay = '平日';
+  ttActiveDir = '下り';
+  dgActiveDay = '平日';
+  clearPatternSelection();
+  updateRouteTheme('#009944');
+  document.getElementById('routeNameInput').value = state.routeName;
+  document.getElementById('noTrainTypesCheck').checked = false;
+  document.getElementById('noTrainNumbersCheck').checked = false;
+  document.getElementById('showOriginRowCheck').checked = false;
+  document.getElementById('showTerminusRowCheck').checked = false;
+  document.getElementById('ttDaySelect').value = '平日';
+  document.getElementById('ttDirSelect').value = '下り';
+  updateDirectionLabels();
+  updateHeaderTitle();
+  renderTimetable();
+  if(document.getElementById('pane-diagram').classList.contains('active')) renderDiagram();
+  if(document.getElementById('pane-types').classList.contains('active')) renderTypesSettings();
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.view-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById(`pane-${tab}`).classList.add('active');
+  window.scrollTo(0, 0);
+  syncTopChromeHeight();
+  if(tab === 'timetable') renderTimetable();
+  if(tab === 'diagram') renderDiagram();
+  if(tab === 'types') renderTypesSettings();
+}
+
+/* =========================================================
+   停車判定（上下・上りのみ・下りのみ・通過）
+   ========================================================= */
+function getStationStopMode(tp, stationName){
+  if(!tp || !stationName) return 'both';
+  return tp.stopModes?.[stationName] || 'both';
+}
+function isStationStopForTypeAndDir(typeName, stationName, dir){
+  if(state.noTrainTypes || !stationName) return true;
+  const tp = state.trainTypes.find(t => t.name === typeName);
+  if(!tp) return true;
+  const mode = getStationStopMode(tp, stationName);
+  if(mode === 'both') return true;
+  if(mode === 'up') return dir === '上り';
+  if(mode === 'down') return dir === '下り';
+  return false;
+}
+
+/* =========================================================
+   長押し＋移動（ドラッグ並び替え）・境界挿入ボタン・セル長押し長方形選択
+   ========================================================= */
+const longPressDrag = {
+  timer: null,
+  active: false,
+  kind: null, // 'station' | 'train'
+  sourceIndex: -1,
+  targetIndex: -1,
+  insertAfter: false,
+  handleEl: null,
+  label: ''
+};
+
+// セル長押し＋ドラッグによる長方形（列車単位）選択状態
+const cellRectSelection = {
+  timer: null,
+  active: false,
+  startCol: -1,
+  currentCol: -1,
+  startX: 0,
+  startY: 0,
+  boxEl: null
+};
+
+// 境界枠付近の挿入ボタン要素（テーブル枠外クリッピング回避のため body 直下に配置）
+let rowEdgeInsertBtn = null;
+let colEdgeInsertBtn = null;
+let pendingRowInsert = null; // { insertPos }
+let pendingColInsert = null; // { colIdx }
+let hideEdgeBtnTimer = null;
+
+function ensureEdgeInsertButtons(){
+  if(!rowEdgeInsertBtn){
+    rowEdgeInsertBtn = document.createElement('button');
+    rowEdgeInsertBtn.type = 'button';
+    rowEdgeInsertBtn.className = 'edge-insert-btn row-edge';
+    rowEdgeInsertBtn.textContent = '＋ ここに駅を挿入';
+    rowEdgeInsertBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if(pendingRowInsert){
+        state.stations.splice(pendingRowInsert.insertPos, 0, createEmptyStation());
+        hideEdgeInsertButtons();
+        renderTimetable();
+      }
+    });
+    document.body.appendChild(rowEdgeInsertBtn);
+  }
+  if(!colEdgeInsertBtn){
+    colEdgeInsertBtn = document.createElement('button');
+    colEdgeInsertBtn.type = 'button';
+    colEdgeInsertBtn.className = 'edge-insert-btn col-edge';
+    colEdgeInsertBtn.textContent = '＋ 列車挿入';
+    colEdgeInsertBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if(pendingColInsert){
+        const list = state.trains[ttActiveDay][ttActiveDir];
+        list.splice(pendingColInsert.colIdx, 0, createEmptyTrain());
+        clearPatternSelection();
+        hideEdgeInsertButtons();
+        renderTimetable();
+      }
+    });
+    document.body.appendChild(colEdgeInsertBtn);
+  }
+}
+
+function hideEdgeInsertButtons(){
+  if(rowEdgeInsertBtn) rowEdgeInsertBtn.classList.remove('visible');
+  if(colEdgeInsertBtn) colEdgeInsertBtn.classList.remove('visible');
+  pendingRowInsert = null;
+  pendingColInsert = null;
+}
+
+function scheduleHideEdgeInsertButtons(){
+  clearTimeout(hideEdgeBtnTimer);
+  hideEdgeBtnTimer = setTimeout(() => {
+    const overRowBtn = rowEdgeInsertBtn && rowEdgeInsertBtn.matches(':hover');
+    const overColBtn = colEdgeInsertBtn && colEdgeInsertBtn.matches(':hover');
+    if(!overRowBtn && !overColBtn){
+      hideEdgeInsertButtons();
+    }
+  }, 160);
+}
+
+function showRowEdgeInsertAt(clientY, tdEl){
+  ensureEdgeInsertButtons();
+  clearTimeout(hideEdgeBtnTimer);
+  const rect = tdEl.getBoundingClientRect();
+  const dispStIdx = Number(tdEl.dataset.dispStIdx);
+  if(Number.isNaN(dispStIdx)) return;
+
+  const isBottomHalf = clientY >= (rect.top + rect.bottom) / 2;
+  const edgeY = isBottomHalf ? rect.bottom : rect.top;
+  const targetDispIdx = isBottomHalf ? dispStIdx + 1 : dispStIdx;
+  const insertPos = ttActiveDir === '下り' ? targetDispIdx : Math.max(0, state.stations.length - targetDispIdx);
+
+  pendingRowInsert = { insertPos };
+  rowEdgeInsertBtn.textContent = '＋ 駅挿入';
+  rowEdgeInsertBtn.style.left = Math.max(8, rect.left + 8) + 'px';
+  rowEdgeInsertBtn.style.top = edgeY + 'px';
+  rowEdgeInsertBtn.classList.add('visible');
+  if(colEdgeInsertBtn) colEdgeInsertBtn.classList.remove('visible');
+}
+
+function showColEdgeInsertAt(clientX, thEl){
+  ensureEdgeInsertButtons();
+  clearTimeout(hideEdgeBtnTimer);
+  const rect = thEl.getBoundingClientRect();
+  const cIdx = Number(thEl.dataset.trainIdx);
+  if(Number.isNaN(cIdx)) return;
+
+  const isRightHalf = clientX >= (rect.left + rect.right) / 2;
+  const edgeX = isRightHalf ? rect.right : rect.left;
+  const insertIdx = isRightHalf ? cIdx + 1 : cIdx;
+
+  pendingColInsert = { colIdx: insertIdx };
+  colEdgeInsertBtn.textContent = '＋列車挿入';
+  colEdgeInsertBtn.style.left = edgeX + 'px';
+  colEdgeInsertBtn.style.top = Math.max(12, rect.top + 10) + 'px';
+  colEdgeInsertBtn.classList.add('visible');
+  if(rowEdgeInsertBtn) rowEdgeInsertBtn.classList.remove('visible');
+}
+
+function attachTableBoundaryListeners(){
+  const table = document.getElementById('paperTimetable');
+  if(!table) return;
+  ensureEdgeInsertButtons();
+
+  table.addEventListener('pointermove', (ev) => {
+    if(longPressDrag.active || cellRectSelection.active) return;
+    const th = ev.target.closest('th.train-col-head[data-train-idx]');
+    if(th){
+      const r = th.getBoundingClientRect();
+      const nearLeft = Math.abs(ev.clientX - r.left) <= 16;
+      const nearRight = Math.abs(r.right - ev.clientX) <= 16;
+      const nearTop = (ev.clientY - r.top) <= 16;
+      if(nearLeft || nearRight || nearTop){
+        showColEdgeInsertAt(ev.clientX, th);
+        return;
+      }
+    }
+
+    const td = ev.target.closest('td.sticky-col[data-disp-st-idx]');
+    if(td){
+      const r = td.getBoundingClientRect();
+      const nearTop = Math.abs(ev.clientY - r.top) <= 10;
+      const nearBottom = Math.abs(r.bottom - ev.clientY) <= 10;
+      const nearLeft = (ev.clientX - r.left) <= 14;
+      if(nearTop || nearBottom || nearLeft){
+        showRowEdgeInsertAt(ev.clientY, td);
+        return;
+      }
+    }
+
+    scheduleHideEdgeInsertButtons();
+  });
+
+  table.addEventListener('pointerdown', (ev) => {
+    if(longPressDrag.active || cellRectSelection.active) return;
+    // 境界枠付近をクリックした場合（入力欄やボタン以外）
+    if(ev.target.closest('input, select, button, .drag-grip')) return;
+
+    const th = ev.target.closest('th.train-col-head[data-train-idx]');
+    if(th){
+      const r = th.getBoundingClientRect();
+      if(Math.abs(ev.clientX - r.left) <= 18 || Math.abs(r.right - ev.clientX) <= 18){
+        showColEdgeInsertAt(ev.clientX, th);
+        return;
+      }
+    }
+
+    const td = ev.target.closest('td.sticky-col[data-disp-st-idx]');
+    if(td){
+      const r = td.getBoundingClientRect();
+      if(Math.abs(ev.clientY - r.top) <= 12 || Math.abs(r.bottom - ev.clientY) <= 12){
+        showRowEdgeInsertAt(ev.clientY, td);
+        return;
+      }
+    }
+  });
+
+  table.addEventListener('pointerleave', () => {
+    scheduleHideEdgeInsertButtons();
+  });
+}
+
+/* ドラッグ並び替え：掴んだ瞬間に即ドラッグ開始可能にしつつ、長押しホールド表示も対応 */
+function startLongPressDrag(ev, kind, index, labelText){
+  if(ev.button !== undefined && ev.button !== 0) return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  cancelLongPressDrag();
+  cancelCellRectSelection();
+  hideEdgeInsertButtons();
+
+  const handleEl = ev.currentTarget;
+  longPressDrag.kind = kind;
+  longPressDrag.sourceIndex = index;
+  longPressDrag.targetIndex = index;
+  longPressDrag.handleEl = handleEl;
+  longPressDrag.label = labelText;
+
+  const startX = ev.clientX;
+  const startY = ev.clientY;
+  handleEl.classList.add('is-holding');
+
+  const activateDragNow = (curX, curY) => {
+    if(longPressDrag.active) return;
+    longPressDrag.active = true;
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'grabbing';
+
+    const ghost = document.getElementById('dragGhostBadge');
+    ghost.textContent = (kind === 'station' ? '駅移動: ' : '列車移動: ') + (labelText || '(無題)');
+    ghost.style.left = curX + 'px';
+    ghost.style.top = curY + 'px';
+    ghost.style.display = 'block';
+
+    if(kind === 'station'){
+      const td = document.querySelector(`td.sticky-col[data-disp-st-idx="${index}"]`);
+      if(td) td.classList.add('drag-source-row');
+    } else {
+      const th = document.querySelector(`th.train-col-head[data-train-idx="${index}"]`);
+      if(th) th.classList.add('drag-source-col');
+    }
+  };
+
+  // 長押し（180ms）で自動起動
+  longPressDrag.timer = setTimeout(() => {
+    activateDragNow(startX, startY);
+  }, 180);
+
+  const onMove = (moveEv) => {
+    // 3px以上動かしたら即座にドラッグへ移行（掴みづらさ解消）
+    if(!longPressDrag.active && Math.hypot(moveEv.clientX - startX, moveEv.clientY - startY) >= 3){
+      clearTimeout(longPressDrag.timer);
+      longPressDrag.timer = null;
+      activateDragNow(moveEv.clientX, moveEv.clientY);
+    }
+    if(!longPressDrag.active) return;
+
+    moveEv.preventDefault();
+    const ghost = document.getElementById('dragGhostBadge');
+    ghost.style.left = moveEv.clientX + 'px';
+    ghost.style.top = moveEv.clientY + 'px';
+
+    if(longPressDrag.kind === 'station'){
+      updateStationDropPreview(moveEv.clientY);
+    } else {
+      updateTrainDropPreview(moveEv.clientX);
+    }
+  };
+
+  const onUp = () => {
+    cleanup();
+    if(longPressDrag.active){
+      commitLongPressDrag();
+    }
+    cancelLongPressDrag();
+  };
+
+  const cleanup = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+  };
+
+  window.addEventListener('pointermove', onMove, { passive: false });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+}
+
+/* 時刻表セルの長押しで触れた列車全体を選択 */
+function selectWholeTrainByCol(colIdx){
+  if(colIdx < 0) return;
+  patternSelectedCols = new Set([colIdx]);
+  renderTimetable();
+}
+
+function startCellLongPressSelect(ev, colIdx){
+  if(ev.button !== undefined && ev.button !== 0) return;
+  if(longPressDrag.active) return;
+  cancelCellRectSelection();
+
+  const startX = ev.clientX;
+  const startY = ev.clientY;
+  const originTarget = ev.target;
+  cellRectSelection.startCol = colIdx;
+  cellRectSelection.currentCol = colIdx;
+  cellRectSelection.startX = startX;
+  cellRectSelection.startY = startY;
+
+  // セルを押してドラッグすると、横方向に触れた列車列をまとめて選択
+  const activateTrainSelect = () => {
+    if(cellRectSelection.active) return;
+    cellRectSelection.active = true;
+    document.body.style.userSelect = 'none';
+    document.body.style.touchAction = 'none';
+    if(originTarget && originTarget.classList?.contains('time-input')){
+      originTarget.readOnly = true;
+      originTarget.blur();
+      setTimeout(() => { originTarget.readOnly = false; }, 150);
+    } else if(document.activeElement && document.activeElement.classList?.contains('time-input')){
+      document.activeElement.blur();
+    }
+    selectWholeTrainByCol(colIdx);
+  };
+
+  const onMove = (moveEv) => {
+    const dist = Math.hypot(moveEv.clientX - startX, moveEv.clientY - startY);
+    if(!cellRectSelection.active && dist > 8) activateTrainSelect();
+    if(cellRectSelection.active){
+      updateRectSelectionFromCoords(startX, startY, moveEv.clientX, moveEv.clientY);
+      moveEv.preventDefault();
+    }
+  };
+
+  const onUp = () => {
+    cleanup();
+    if(cellRectSelection.active) applyRectTrainSelection();
+    cancelCellRectSelection();
+  };
+
+  const cleanup = () => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+  };
+
+  window.addEventListener('pointermove', onMove, { passive: false });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+}
+
+function updateRectSelectionFromCoords(x1, y1, x2, y2){
+  if(!cellRectSelection.boxEl){
+    cellRectSelection.boxEl = document.getElementById('rectSelectOverlay');
+  }
+  const box = cellRectSelection.boxEl;
+  const left = Math.min(x1, x2);
+  const top = Math.min(y1, y2);
+  const w = Math.max(8, Math.abs(x2 - x1));
+  const h = Math.max(8, Math.abs(y2 - y1));
+  if(box){
+    box.style.left = left + 'px';
+    box.style.top = top + 'px';
+    box.style.width = w + 'px';
+    box.style.height = h + 'px';
+    box.style.display = 'block';
+  }
+
+  // 横方向に交差するセル・ヘッダー列を特定し、複数選択範囲をプレビュー強調
+  const headers = Array.from(document.querySelectorAll('th.train-col-head[data-train-idx]'));
+  const minX = Math.min(x1, x2);
+  const maxX = Math.max(x1, x2);
+  const hitColsSet = new Set();
+
+  headers.forEach(th => {
+    const r = th.getBoundingClientRect();
+    const overlapsX = (r.right >= minX) && (r.left <= maxX);
+    if(overlapsX) hitColsSet.add(Number(th.dataset.trainIdx));
+  });
+
+  // ドラッグ途中のポインタ位置直下のセル列も確実に含める
+  const hitEl = document.elementFromPoint(x2, y2);
+  const hitCell = hitEl?.closest?.('[data-col], [data-train-idx]');
+  if(hitCell){
+    const cVal = Number(hitCell.dataset.col ?? hitCell.dataset.trainIdx);
+    if(!Number.isNaN(cVal) && cellRectSelection.startCol >= 0){
+      const lo = Math.min(cellRectSelection.startCol, cVal);
+      const hi = Math.max(cellRectSelection.startCol, cVal);
+      for(let c = lo; c <= hi; c++) hitColsSet.add(c);
+    }
+  }
+
+  if(hitColsSet.size === 0 && cellRectSelection.startCol >= 0){
+    hitColsSet.add(cellRectSelection.startCol);
+  }
+
+  const hitCols = [...hitColsSet].sort((a, b) => a - b);
+  cellRectSelection.currentCol = hitCols.length ? hitCols[hitCols.length - 1] : cellRectSelection.startCol;
+
+  document.querySelectorAll('th.train-col-head[data-train-idx]').forEach(th => {
+    th.classList.toggle('rect-col-selected', hitColsSet.has(Number(th.dataset.trainIdx)));
+  });
+  document.querySelectorAll('td.tt-cell[data-col]').forEach(td => {
+    td.classList.toggle('rect-train-selected', hitColsSet.has(Number(td.dataset.col)));
+  });
+}
+
+function applyRectTrainSelection(){
+  const headers = Array.from(document.querySelectorAll('th.train-col-head[data-train-idx]'));
+  const selectedIndices = [];
+  headers.forEach(th => {
+    if(th.classList.contains('rect-col-selected')){
+      selectedIndices.push(Number(th.dataset.trainIdx));
+    }
+  });
+  const finalCols = selectedIndices.length ? selectedIndices : [cellRectSelection.startCol];
+  patternSelectedCols = new Set(finalCols.filter(c => c >= 0));
+  renderTimetable();
+}
+
+function cancelCellRectSelection(){
+  if(cellRectSelection.timer){
+    clearTimeout(cellRectSelection.timer);
+    cellRectSelection.timer = null;
+  }
+  cellRectSelection.active = false;
+  cellRectSelection.startCol = -1;
+  cellRectSelection.currentCol = -1;
+  if(cellRectSelection.boxEl){
+    cellRectSelection.boxEl.style.display = 'none';
+  }
+  document.querySelectorAll('.rect-col-selected,.rect-train-selected').forEach(el => {
+    el.classList.remove('rect-col-selected', 'rect-train-selected');
+  });
+  if(!longPressDrag.active){
+    document.body.style.userSelect = '';
+    document.body.style.touchAction = '';
+  }
+}
+
+function updateStationDropPreview(clientY){
+  const cells = Array.from(document.querySelectorAll('td.sticky-col[data-disp-st-idx]'));
+  cells.forEach(c => c.classList.remove('drop-target-above', 'drop-target-below'));
+  if(!cells.length) return;
+
+  let bestCell = cells[0];
+  let bestDist = Infinity;
+  cells.forEach(c => {
+    const r = c.getBoundingClientRect();
+    const midY = (r.top + r.bottom) / 2;
+    const d = Math.abs(clientY - midY);
+    if(d < bestDist){
+      bestDist = d;
+      bestCell = c;
+    }
+  });
+
+  const rect = bestCell.getBoundingClientRect();
+  const after = clientY > (rect.top + rect.bottom) / 2;
+  const idx = Number(bestCell.dataset.dispStIdx);
+  longPressDrag.targetIndex = idx;
+  longPressDrag.insertAfter = after;
+
+  if(idx !== longPressDrag.sourceIndex){
+    bestCell.classList.add(after ? 'drop-target-below' : 'drop-target-above');
+  }
+}
+
+function updateTrainDropPreview(clientX){
+  const headers = Array.from(document.querySelectorAll('th.train-col-head[data-train-idx]'));
+  headers.forEach(h => h.classList.remove('drop-target-left', 'drop-target-right'));
+  if(!headers.length) return;
+
+  let bestHead = headers[0];
+  let bestDist = Infinity;
+  headers.forEach(h => {
+    const r = h.getBoundingClientRect();
+    const midX = (r.left + r.right) / 2;
+    const d = Math.abs(clientX - midX);
+    if(d < bestDist){
+      bestDist = d;
+      bestHead = h;
+    }
+  });
+
+  const rect = bestHead.getBoundingClientRect();
+  const after = clientX > (rect.left + rect.right) / 2;
+  const idx = Number(bestHead.dataset.trainIdx);
+  longPressDrag.targetIndex = idx;
+  longPressDrag.insertAfter = after;
+
+  if(idx !== longPressDrag.sourceIndex){
+    bestHead.classList.add(after ? 'drop-target-right' : 'drop-target-left');
+  }
+}
+
+function commitLongPressDrag(){
+  const { kind, sourceIndex, targetIndex, insertAfter } = longPressDrag;
+  if(sourceIndex < 0 || targetIndex < 0) return;
+
+  if(kind === 'station'){
+    const dispList = getDisplayStations(ttActiveDir);
+    let dest = targetIndex + (insertAfter ? 1 : 0);
+    if(sourceIndex < dest) dest -= 1;
+    if(dest !== sourceIndex && dest >= 0 && dest < dispList.length){
+      const [moved] = dispList.splice(sourceIndex, 1);
+      dispList.splice(dest, 0, moved);
+      state.stations = ttActiveDir === '上り' ? dispList.reverse() : dispList;
+      updateDirectionLabels();
+    }
+  } else if(kind === 'train'){
+    const list = state.trains[ttActiveDay][ttActiveDir];
+    let dest = targetIndex + (insertAfter ? 1 : 0);
+    if(sourceIndex < dest) dest -= 1;
+    if(dest !== sourceIndex && dest >= 0 && dest < list.length){
+      const [moved] = list.splice(sourceIndex, 1);
+      list.splice(dest, 0, moved);
+      clearPatternSelection();
+    }
+  }
+  renderTimetable();
+}
+
+function cancelLongPressDrag(){
+  if(longPressDrag.timer){
+    clearTimeout(longPressDrag.timer);
+    longPressDrag.timer = null;
+  }
+  if(longPressDrag.handleEl){
+    longPressDrag.handleEl.classList.remove('is-holding');
+  }
+  document.querySelectorAll('.drag-source-row,.drop-target-above,.drop-target-below,.drag-source-col,.drop-target-left,.drop-target-right')
+    .forEach(el => el.classList.remove('drag-source-row','drop-target-above','drop-target-below','drag-source-col','drop-target-left','drop-target-right'));
+  const ghost = document.getElementById('dragGhostBadge');
+  if(ghost) ghost.style.display = 'none';
+  document.body.style.userSelect = '';
+  document.body.style.cursor = '';
+  longPressDrag.active = false;
+  longPressDrag.kind = null;
+  longPressDrag.sourceIndex = -1;
+  longPressDrag.targetIndex = -1;
+  longPressDrag.handleEl = null;
+}
+
+/* =========================================================
+   1. ダイヤ表レンダリング＆操作
+   ========================================================= */
+function getDisplayStations(dir){
+  const list = [...state.stations];
+  return dir === '上り' ? list.reverse() : list;
+}
+
+function buildGridRows(dir){
+  const rows = [];
+  const orderedStations = getDisplayStations(dir);
+  const total = orderedStations.length;
+  orderedStations.forEach((st, idx) => {
+    const isTop = idx === 0;
+    const isBottom = idx === total - 1;
+    if(isTop){
+      rows.push({ station: st, dispStIdx: idx, kind: 'dep', rawLabel: '発', canToggleBoth: false, rowSpan: 1, isSecondOfPair: false });
+    } else if(isBottom){
+      rows.push({ station: st, dispStIdx: idx, kind: 'arr', rawLabel: '着', canToggleBoth: false, rowSpan: 1, isSecondOfPair: false });
+    } else if(st.showBothTimes){
+      rows.push({ station: st, dispStIdx: idx, kind: 'arr', rawLabel: '着', canToggleBoth: true, rowSpan: 2, isSecondOfPair: false });
+      rows.push({ station: st, dispStIdx: idx, kind: 'dep', rawLabel: '発', canToggleBoth: true, rowSpan: 0, isSecondOfPair: true });
+    } else {
+      rows.push({ station: st, dispStIdx: idx, kind: 'dep', rawLabel: '発', canToggleBoth: true, rowSpan: 1, isSecondOfPair: false });
+    }
+  });
+
+  let prevRawLabel = null;
+  rows.forEach(r => {
+    if(r.rawLabel === prevRawLabel){
+      r.dispLabel = '〃';
+    } else {
+      r.dispLabel = r.rawLabel;
+      prevRawLabel = r.rawLabel;
+    }
+  });
+  return rows;
+}
+
+function getTypeColor(typeName){
+  if(state.noTrainTypes) return '#111111';
+  const tp = state.trainTypes.find(t => t.name === typeName);
+  return tp?.color || '#111111';
+}
+
+function renderTimetable(){
+  const area = document.getElementById('timetableScrollArea');
+  const trains = state.trains[ttActiveDay][ttActiveDir] || [];
+  const gridRows = buildGridRows(ttActiveDir);
+
+  let thead = `<thead><tr>
+    <th class="sticky-col">駅名（上→下）</th>
+    <th class="sticky-col2">着/発</th>`;
+
+  trains.forEach((tr, cIdx) => {
+    const tColor = getTypeColor(tr.type);
+    const lightBg = lightenHex(tColor, 0.84);
+    const isSelected = patternSelectedCols.has(cIdx);
+    const gripLabel = esc(tr.no || ((cIdx + 1) + '本目'));
+    const typeOptions = state.trainTypes.map(tp =>
+      `<option value="${esc(tp.name)}" style="background:${esc(tp.color)};color:${contrastTextColor(tp.color)};" ${tr.type === tp.name ? 'selected' : ''}>${esc(tp.name)}</option>`
+    ).join('');
+
+    thead += `<th class="train-col-head ${isSelected ? 'pattern-selected rect-col-selected' : ''}" data-train-idx="${cIdx}">
+      <div class="train-head-top">
+        <span class="drag-grip" title="ドラッグで列を並び替え" data-drag-kind="train" data-drag-idx="${cIdx}" data-drag-label="${gripLabel}">⋮⋮</span>
+
+        <div class="train-head-actions">
+          <button class="mini-btn danger" type="button" title="列車削除" onclick="removeTrainColumn(${cIdx})">×</button>
+        </div>
+      </div>
+      ${!state.noTrainNumbers ? `<input type="text" value="${esc(tr.no)}" placeholder="列番" onchange="updateTrainMeta(${cIdx}, 'no', this.value)">` : ''}
+      ${!state.noTrainTypes ? `<select
+        data-type-color="${esc(tColor)}"
+        data-light-bg="${esc(lightBg)}"
+        style="background:${esc(lightBg)};color:#111;border-color:${esc(tColor)};"
+        onfocus="this.style.background=this.dataset.typeColor;this.style.color='${contrastTextColor(tColor)}';"
+        onblur="this.style.background=this.dataset.lightBg;this.style.color='#111';"
+        onchange="updateTrainMeta(${cIdx}, 'type', this.value)">${typeOptions}</select>` : ''}
+    </th>`;
+  });
+  thead += `</tr></thead>`;
+
+  let tbody = `<tbody>`;
+  let navRowIdx = 0;
+
+  if(state.showOriginRow){
+    const rIdx = navRowIdx++;
+    tbody += `<tr>
+      <td class="sticky-col" style="background:#eef5f0;font-size:12px;">始発駅（他線・駅名＋発時刻）</td>
+      <td class="sticky-col2" style="background:#eef5f0;">始発</td>`;
+    trains.forEach((tr, cIdx) => {
+      tbody += `<td class="tt-cell od-cell" data-col="${cIdx}">
+        <div class="od-cell-stack">
+          <input type="text" class="od-station-input" value="${esc(tr.originStation || '')}" placeholder="始発駅名"
+            onchange="updateTrainOD(${cIdx}, 'originStation', this.value)">
+          <input type="text" class="time-input" value="${esc(tr.originTime || '')}" placeholder="発時刻"
+            style="color:${esc(getTypeColor(tr.type))};"
+            data-nav-row="${rIdx}" data-col="${cIdx}"
+            onchange="setTrainODTime(${cIdx}, 'originTime', this)"
+            onkeydown="handleTimetableKeydown(event, ${rIdx}, ${cIdx})">
+        </div>
+      </td>`;
+    });
+    tbody += `</tr>`;
+  }
+
+  gridRows.forEach((row) => {
+    const rIdx = navRowIdx++;
+    const st = row.station;
+    const stName = st.name;
+
+    tbody += `<tr>`;
+    if(!row.isSecondOfPair){
+      const spanAttr = row.rowSpan > 1 ? ` rowspan="${row.rowSpan}"` : '';
+      const toggleBtn = row.canToggleBoth
+        ? `<button type="button" class="row-mode-btn ${st.showBothTimes ? 'both' : ''}" data-st-id="${esc(st.id)}" onclick="toggleStationBothTimes(this.dataset.stId)">${st.showBothTimes ? '着発' : '発のみ'}</button>`
+        : '';
+      const delBtn = `<button type="button" class="mini-btn danger" title="駅を削除" data-st-id="${esc(st.id)}" onclick="removeStationById(this.dataset.stId)">×</button>`;
+
+      tbody += `<td class="sticky-col"${spanAttr} data-disp-st-idx="${row.dispStIdx}">
+        <div class="station-row-editor">
+          <span class="drag-grip" title="ドラッグで行を並び替え" data-drag-kind="station" data-drag-idx="${row.dispStIdx}" data-drag-label="${esc(stName || '駅')}">⋮⋮</span>
+          <input type="text" class="station-name-input" value="${esc(stName)}" placeholder="駅名"
+            data-st-id="${esc(st.id)}" onchange="renameStationById(this.dataset.stId, this.value)">
+          ${toggleBtn}
+          ${delBtn}
+        </div>
+      </td>`;
+    }
+
+    tbody += `<td class="sticky-col2">${row.dispLabel}</td>`;
+
+    trains.forEach((tr, cIdx) => {
+      const tColor = getTypeColor(tr.type);
+      const selCls = patternSelectedCols.has(cIdx) ? ' rect-train-selected' : '';
+      if(!isStationStopForTypeAndDir(tr.type, stName, ttActiveDir)){
+        tbody += `<td class="tt-cell pass-cell${selCls}" data-nav-row="${rIdx}" data-col="${cIdx}" data-pass="1" onpointerdown="startCellLongPressSelect(event, ${cIdx})">レ</td>`;
+      } else {
+        const val = (stName && tr.times?.[stName]?.[row.kind]) || '';
+        tbody += `<td class="tt-cell${selCls}" data-nav-row="${rIdx}" data-col="${cIdx}" onpointerdown="startCellLongPressSelect(event, ${cIdx})">
+          <input type="text" class="time-input" value="${esc(val)}"
+            style="color:${esc(tColor)};"
+            data-nav-row="${rIdx}" data-col="${cIdx}"
+            data-st-id="${esc(st.id)}" data-time-kind="${row.kind}"
+            onchange="setCellTime(${cIdx}, this.dataset.stId, this.dataset.timeKind, this)"
+            onkeydown="handleTimetableKeydown(event, ${rIdx}, ${cIdx})">
+        </td>`;
+      }
+    });
+    tbody += `</tr>`;
+  });
+
+  if(state.showTerminusRow){
+    const rIdx = navRowIdx++;
+    tbody += `<tr>
+      <td class="sticky-col" style="background:#eef5f0;font-size:12px;">終着駅（他線・駅名＋着時刻）</td>
+      <td class="sticky-col2" style="background:#eef5f0;">終着</td>`;
+    trains.forEach((tr, cIdx) => {
+      tbody += `<td class="tt-cell od-cell" data-col="${cIdx}">
+        <div class="od-cell-stack">
+          <input type="text" class="od-station-input" value="${esc(tr.terminusStation || '')}" placeholder="終着駅名"
+            onchange="updateTrainOD(${cIdx}, 'terminusStation', this.value)">
+          <input type="text" class="time-input" value="${esc(tr.terminusTime || '')}" placeholder="着時刻"
+            style="color:${esc(getTypeColor(tr.type))};"
+            data-nav-row="${rIdx}" data-col="${cIdx}"
+            onchange="setTrainODTime(${cIdx}, 'terminusTime', this)"
+            onkeydown="handleTimetableKeydown(event, ${rIdx}, ${cIdx})">
+        </div>
+      </td>`;
+    });
+    tbody += `</tr>`;
+  }
+
+  tbody += `</tbody>`;
+  area.innerHTML = `<div class="timetable-clip-frame"><table class="paper-timetable" id="paperTimetable">${thead}${tbody}</table></div>`;
+  area.querySelectorAll('.drag-grip[data-drag-kind]').forEach(grip => {
+    grip.addEventListener('pointerdown', (ev) => {
+      startLongPressDrag(ev, grip.dataset.dragKind, Number(grip.dataset.dragIdx), grip.dataset.dragLabel || '');
+    });
+  });
+  attachTableBoundaryListeners();
+}
+
+/* 駅の追加・任意位置挿入（入力欄は空にする） */
+function createEmptyStation(){
+  return { id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: '', showBothTimes: false };
+}
+function addMultipleStations(){
+  const count = Math.max(1, Math.min(50, Number(document.getElementById('addStationCountInput')?.value) || 1));
+  const pos = document.getElementById('addStationPosSelect')?.value || 'end';
+  const newItems = Array.from({ length: count }, () => createEmptyStation());
+  if(pos === 'start') state.stations.unshift(...newItems);
+  else state.stations.push(...newItems);
+  renderTimetable();
+}
+function insertStationAfterDisplayIdx(targetId){
+  const origIdx = state.stations.findIndex(s => s.id === targetId);
+  if(origIdx === -1) return;
+  const insertPos = ttActiveDir === '下り' ? origIdx + 1 : origIdx;
+  state.stations.splice(insertPos, 0, createEmptyStation());
+  renderTimetable();
+}
+function removeStationById(id){
+  const target = state.stations.find(s => s.id === id);
+  const removedName = target?.name ? String(target.name).trim() : '';
+
+  if(state.stations.length <= 1){
+    state.stations = [createEmptyStation()];
+  } else {
+    state.stations = state.stations.filter(s => s.id !== id);
+  }
+
+  if(removedName){
+    const stillExists = state.stations.some(s => String(s.name || '').trim() === removedName);
+    if(!stillExists){
+      state.trainTypes.forEach(tp => {
+        if(tp.stopModes && Object.prototype.hasOwnProperty.call(tp.stopModes, removedName)){
+          delete tp.stopModes[removedName];
+        }
+      });
+      Object.values(state.trains).forEach(days => {
+        Object.values(days).forEach(list => {
+          list.forEach(tr => {
+            if(tr.times && Object.prototype.hasOwnProperty.call(tr.times, removedName)){
+              delete tr.times[removedName];
+            }
+          });
+        });
+      });
+    }
+  }
+
+  updateDirectionLabels();
+  renderTimetable();
+  if(document.getElementById('pane-diagram')?.classList.contains('active')) renderDiagram();
+  if(document.getElementById('pane-types')?.classList.contains('active')) renderTypesSettings();
+}
+function renameStationById(id, newName){
+  const trimmed = String(newName || '').trim();
+  const st = state.stations.find(s => s.id === id);
+  if(!st) return;
+  const oldName = st.name;
+  if(oldName === trimmed) return;
+  st.name = trimmed;
+
+  if(oldName && trimmed){
+    state.trainTypes.forEach(tp => {
+      if(tp.stopModes && tp.stopModes[oldName] !== undefined){
+        tp.stopModes[trimmed] = tp.stopModes[oldName];
+        delete tp.stopModes[oldName];
+      }
+    });
+    Object.values(state.trains).forEach(days => {
+      Object.values(days).forEach(list => {
+        list.forEach(tr => {
+          if(tr.times && tr.times[oldName]){
+            tr.times[trimmed] = tr.times[oldName];
+            delete tr.times[oldName];
+          }
+        });
+      });
+    });
+  }
+  updateDirectionLabels();
+  renderTimetable();
+}
+function toggleStationBothTimes(id){
+  const st = state.stations.find(s => s.id === id);
+  if(st) st.showBothTimes = !st.showBothTimes;
+  renderTimetable();
+}
+
+/* 列車の追加・任意位置挿入（入力欄は空にする） */
+function createEmptyTrain(){
+  const defaultType = state.trainTypes[0]?.name || '普通';
+  return {
+    id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    no: '',
+    type: defaultType,
+    cars: 2,
+    originStation: '',
+    originTime: '',
+    terminusStation: '',
+    terminusTime: '',
+    times: {}
+  };
+}
+function addMultipleTrains(){
+  const count = Math.max(1, Math.min(50, Number(document.getElementById('addTrainCountInput')?.value) || 1));
+  const pos = document.getElementById('addTrainPosSelect')?.value || 'end';
+  const list = state.trains[ttActiveDay][ttActiveDir];
+  const newTrains = Array.from({ length: count }, () => createEmptyTrain());
+  if(pos === 'start') list.unshift(...newTrains);
+  else list.push(...newTrains);
+  clearPatternSelection();
+  renderTimetable();
+}
+function insertTrainAt(index){
+  const list = state.trains[ttActiveDay][ttActiveDir];
+  list.splice(index, 0, createEmptyTrain());
+  clearPatternSelection();
+  renderTimetable();
+}
+function removeTrainColumn(cIdx){
+  const list = state.trains[ttActiveDay]?.[ttActiveDir];
+  if(!Array.isArray(list) || cIdx < 0 || cIdx >= list.length) return;
+  list.splice(cIdx, 1);
+  clearPatternSelection();
+  renderTimetable();
+  if(document.getElementById('pane-diagram')?.classList.contains('active')) renderDiagram();
+}
+function updateTrainMeta(cIdx, key, val){
+  const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
+  if(!tr) return;
+  tr[key] = val.trim();
+  if(key === 'no' && tr.no) tr.id = tr.no;
+  renderTimetable();
+}
+function updateTrainOD(cIdx, field, val){
+  const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
+  if(tr) tr[field] = val.trim();
+}
+function setTrainODTime(cIdx, field, inputEl){
+  const formatted = normalizeTimeInput(inputEl.value);
+  inputEl.value = formatted;
+  const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
+  if(tr) tr[field] = formatted;
+}
+
+function normalizeTimeInput(raw){
+  if(raw instanceof Date && !isNaN(raw.getTime())){
+    const h = raw.getHours(), m = raw.getMinutes();
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  }
+  if(typeof raw === 'number' && raw > 0 && raw < 1){
+    const totalMin = Math.round(raw * 24 * 60);
+    const h = Math.floor(totalMin / 60) % 24, m = totalMin % 60;
+    return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  }
+  const s = String(raw || '').trim().replace(/[：]/g, ':');
+  if(!s) return '';
+  if(/^\d{1,2}:\d{2}(:\d{2})?$/.test(s)){
+    const [h, m] = s.split(':').map(Number);
+    if(h >= 0 && h <= 27 && m >= 0 && m <= 59) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  }
+  if(/^\d{3,4}$/.test(s)){
+    const padded = s.padStart(4, '0');
+    const h = Number(padded.slice(0, 2)), m = Number(padded.slice(2, 4));
+    if(h >= 0 && h <= 27 && m >= 0 && m <= 59) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+  }
+  return s;
+}
+function setCellTime(cIdx, stationId, kind, inputEl){
+  const st = state.stations.find(s => s.id === stationId);
+  if(!st) return;
+  if(!st.name){
+    alert('先に左列に駅名を入力してください。');
+    inputEl.value = '';
+    return;
+  }
+  const formatted = normalizeTimeInput(inputEl.value);
+  inputEl.value = formatted;
+  const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
+  if(!tr) return;
+  tr.times = tr.times || {};
+  tr.times[st.name] = tr.times[st.name] || {};
+  if(formatted) tr.times[st.name][kind] = formatted;
+  else {
+    delete tr.times[st.name][kind];
+    if(!Object.keys(tr.times[st.name]).length) delete tr.times[st.name];
+  }
+}
+
+/* =========================================================
+   キーボード移動＆選択セルが上に見切れたら自動でページスクロール
+   ========================================================= */
+function ensureCellVisibleInViewport(el){
+  if(!el) return;
+  const chrome = document.getElementById('topFixedChrome');
+  const toolbar = document.getElementById('timetableToolbar');
+  const thead = document.querySelector('#paperTimetable thead');
+  const topObstacleHeight = (chrome?.offsetHeight || 0) + (toolbar?.offsetHeight || 0) + (thead?.offsetHeight || 36);
+
+  const rect = el.getBoundingClientRect();
+  if(rect.top < topObstacleHeight + 8){
+    const diff = (topObstacleHeight + 14) - rect.top;
+    window.scrollBy({ top: -diff, behavior: 'smooth' });
+  } else if(rect.bottom > window.innerHeight - 12){
+    const diff = rect.bottom - (window.innerHeight - 18);
+    window.scrollBy({ top: diff, behavior: 'smooth' });
+  }
+
+  const scrollArea = document.getElementById('timetableScrollArea');
+  if(scrollArea){
+    const stickyW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-total-w')) || 302;
+    const areaRect = scrollArea.getBoundingClientRect();
+    if(rect.left < areaRect.left + stickyW + 6){
+      scrollArea.scrollLeft -= (areaRect.left + stickyW + 12) - rect.left;
+    } else if(rect.right > areaRect.right - 10){
+      scrollArea.scrollLeft += rect.right - (areaRect.right - 16);
+    }
+  }
+}
+
+function handleTimetableKeydown(ev, row, col){
+  const dirMap = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [1, 0] };
+  const delta = dirMap[ev.key];
+  if(!delta) return;
+  if(ev.key === 'ArrowLeft' && ev.target.selectionStart > 0) return;
+  if(ev.key === 'ArrowRight' && ev.target.selectionStart < ev.target.value.length) return;
+  ev.preventDefault();
+  const table = document.getElementById('paperTimetable');
+  if(!table) return;
+  const maxRow = table.querySelectorAll('tbody tr').length - 1;
+  const maxCol = state.trains[ttActiveDay][ttActiveDir].length - 1;
+  let r = row + delta[0], c = col + delta[1];
+  while(r >= 0 && r <= maxRow && c >= 0 && c <= maxCol){
+    const nextInput = table.querySelector(`input.time-input[data-nav-row="${r}"][data-col="${c}"]`);
+    if(nextInput){
+      nextInput.focus();
+      nextInput.select();
+      ensureCellVisibleInViewport(nextInput);
+      return;
+    }
+    r += delta[0]; c += delta[1];
+  }
+}
+
+/* =========================================================
+   パターンダイヤ複製
+   ========================================================= */
+function togglePatternCol(cIdx, checked){
+  if(checked) patternSelectedCols.add(cIdx);
+  else patternSelectedCols.delete(cIdx);
+  renderTimetable();
+}
+function clearPatternSelection(){
+  patternSelectedCols.clear();
+}
+function shiftTimeByMinutes(tStr, addMin){
+  if(!tStr || !/^\d{1,2}:\d{2}$/.test(tStr)) return tStr;
+  const [h, m] = tStr.split(':').map(Number);
+  let total = h * 60 + m + addMin;
+  while(total < 0) total += 24 * 60;
+  const nh = Math.floor(total / 60) % 24;
+  const nm = total % 60;
+  return `${String(nh).padStart(2,'0')}:${String(nm).padStart(2,'0')}`;
+}
+function incrementTrainNo(noStr, step){
+  if(!noStr || !step) return noStr;
+  return String(noStr).replace(/(\d+)([^\d]*)$/, (_, num, tail) => {
+    const next = Math.max(0, Number(num) + step);
+    return String(next).padStart(num.length, '0') + tail;
+  });
+}
+function openPatternModal(){
+  const list = state.trains[ttActiveDay][ttActiveDir];
+  if(list.length === 0){
+    alert('複製元の列車がありません。先に列車を追加してください。');
+    return;
+  }
+  const startSel = document.getElementById('patStartColSelect');
+  const endSel = document.getElementById('patEndColSelect');
+  const opts = list.map((tr, idx) => `<option value="${idx}">${idx + 1}本目 (${esc(tr.no || '列番なし')} / ${esc(tr.type)})</option>`).join('');
+  startSel.innerHTML = opts;
+  endSel.innerHTML = opts;
+
+  if(patternSelectedCols.size > 0){
+    const sorted = [...patternSelectedCols].sort((a, b) => a - b);
+    startSel.value = sorted[0];
+    endSel.value = sorted[sorted.length - 1];
+  } else {
+    startSel.value = 0;
+    endSel.value = list.length - 1;
+  }
+  document.getElementById('patternModal').classList.add('active');
+}
+function closePatternModal(){
+  document.getElementById('patternModal').classList.remove('active');
+}
+function executePatternCopy(){
+  const list = state.trains[ttActiveDay][ttActiveDir];
+  let sIdx = Number(document.getElementById('patStartColSelect').value);
+  let eIdx = Number(document.getElementById('patEndColSelect').value);
+  if(sIdx > eIdx) [sIdx, eIdx] = [eIdx, sIdx];
+
+  const intervalMin = Number(document.getElementById('patIntervalMinInput').value) || 0;
+  const repeatCount = Math.max(1, Math.min(50, Number(document.getElementById('patRepeatCountInput').value) || 1));
+  const noStep = Number(document.getElementById('patNoStepInput').value) || 0;
+
+  const templateSlice = list.slice(sIdx, eIdx + 1);
+  const generated = [];
+  for(let r = 1; r <= repeatCount; r++){
+    const offsetMin = intervalMin * r;
+    const offsetNo = noStep * r;
+    templateSlice.forEach(src => {
+      const clonedTimes = {};
+      Object.entries(src.times || {}).forEach(([stName, tm]) => {
+        clonedTimes[stName] = {};
+        if(tm.arr) clonedTimes[stName].arr = shiftTimeByMinutes(tm.arr, offsetMin);
+        if(tm.dep) clonedTimes[stName].dep = shiftTimeByMinutes(tm.dep, offsetMin);
+      });
+      generated.push({
+        id: 'pat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        no: incrementTrainNo(src.no, offsetNo),
+        type: src.type,
+        cars: src.cars || 2,
+        originStation: src.originStation || '',
+        originTime: shiftTimeByMinutes(src.originTime || '', offsetMin),
+        terminusStation: src.terminusStation || '',
+        terminusTime: shiftTimeByMinutes(src.terminusTime || '', offsetMin),
+        times: clonedTimes
+      });
+    });
+  }
+  list.splice(eIdx + 1, 0, ...generated);
+  clearPatternSelection();
+  closePatternModal();
+  renderTimetable();
+}
+
+/* =========================================================
+   2. ダイヤグラム表示
+   ========================================================= */
+function parseMinForDiagram(tStr){
+  if(!tStr) return NaN;
+  const [h, m] = String(tStr).split(':').map(Number);
+  if(!Number.isFinite(h) || !Number.isFinite(m)) return NaN;
+  return h < 3 ? (h + 24) * 60 + m : h * 60 + m;
+}
+function renderDiagram(){
+  const wrap = document.getElementById('diagramWrap');
+  const stations = state.stations.filter(s => s.name);
+  if(stations.length < 2){
+    wrap.innerHTML = '<p style="font-weight:700;color:#555;">駅名が入力された駅が2つ以上必要です。</p>';
+    return;
+  }
+  const allTrains = [
+    ...(state.trains[dgActiveDay]['下り'] || []).map(t => ({ ...t, dir: '下り' })),
+    ...(state.trains[dgActiveDay]['上り'] || []).map(t => ({ ...t, dir: '上り' }))
+  ];
+  let minT = Infinity, maxT = -Infinity;
+  allTrains.forEach(tr => Object.values(tr.times || {}).forEach(tm => [tm.arr, tm.dep].forEach(v => {
+    const m = parseMinForDiagram(v);
+    if(Number.isFinite(m)){ minT = Math.min(minT, m); maxT = Math.max(maxT, m); }
+  })));
+  if(!Number.isFinite(minT)){ minT = 6 * 60; maxT = 10 * 60; }
+  const startHour = Math.max(3, Math.floor(minT / 60));
+  const endHour = Math.min(27, Math.ceil((maxT + 15) / 60));
+  const startMin = startHour * 60, endMin = Math.max(startMin + 60, endHour * 60);
+  const pxPerMin = Number(document.getElementById('dgZoomRange')?.value || 4);
+  const rowH = 44, leftPad = 195, topPad = 36;
+  const width = leftPad + (endMin - startMin) * pxPerMin + 60;
+  const height = topPad + (stations.length - 1) * rowH + 50;
+
+  let svg = `<svg width="${width}" height="${height}" style="background:#fff;border:1px solid #ccc;">`;
+  for(let m = startMin; m <= endMin; m += 10){
+    const x = leftPad + (m - startMin) * pxPerMin;
+    const isHour = m % 60 === 0, isHalf = m % 30 === 0;
+    svg += `<line x1="${x}" y1="${topPad}" x2="${x}" y2="${topPad + (stations.length - 1) * rowH}" stroke="${isHour ? '#666' : (isHalf ? '#bbb' : '#e5e5e5')}" stroke-width="${isHour ? 1.5 : 1}"/>`;
+    if(isHour){
+      const dispH = (m / 60) >= 24 ? (m / 60) - 24 : (m / 60);
+      svg += `<text x="${x}" y="${topPad - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#222">${dispH}:00</text>`;
+    }
+  }
+  const stY = {};
+  stations.forEach((st, idx) => {
+    const y = topPad + idx * rowH;
+    stY[st.name] = y;
+    svg += `<line x1="${leftPad}" y1="${y}" x2="${width - 30}" y2="${y}" stroke="#999" stroke-width="1.1"/>`;
+    svg += `<text x="${leftPad - 10}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#111">${esc(st.name)}</text>`;
+  });
+  allTrains.forEach(tr => {
+    const color = getTypeColor(tr.type);
+    const ordered = tr.dir === '上り' ? [...stations].reverse() : stations;
+    const pts = [];
+    ordered.forEach(st => {
+      const tm = tr.times?.[st.name];
+      if(!tm) return;
+      const y = stY[st.name];
+      const arrM = parseMinForDiagram(tm.arr), depM = parseMinForDiagram(tm.dep);
+      if(Number.isFinite(arrM)) pts.push({ x: leftPad + (arrM - startMin) * pxPerMin, y });
+      if(Number.isFinite(depM)) pts.push({ x: leftPad + (depM - startMin) * pxPerMin, y });
+    });
+    if(pts.length >= 2){
+      const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      svg += `<path d="${d}" fill="none" stroke="${esc(color)}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      if(!state.noTrainNumbers && tr.no){
+        svg += `<text x="${pts[0].x + 4}" y="${pts[0].y - 5}" font-size="10.5" font-weight="800" fill="${esc(color)}">${esc(tr.no)}</text>`;
+      }
+    }
+  });
+  svg += `</svg>`;
+  const legend = state.trainTypes.map(tp => `<span style="display:inline-flex;align-items:center;gap:5px;"><span style="width:18px;height:4px;background:${esc(tp.color)};display:inline-block;"></span>${esc(tp.name)}</span>`).join('');
+  wrap.innerHTML = `<div class="diagram-legend">${legend}</div><div>${svg}</div>`;
+}
+
+/* =========================================================
+   3. 種別・停車駅設定（4段階クリックサイクル＋16進数カラー）
+   ========================================================= */
+const STOP_CYCLE_ORDER = ['both', 'up', 'down', 'pass'];
+const STOP_MODE_META = {
+  both: { label: '上下停車', cls: 'mode-both' },
+  up:   { label: '上りのみ', cls: 'mode-up' },
+  down: { label: '下りのみ', cls: 'mode-down' },
+  pass: { label: '通過',     cls: 'mode-pass' }
+};
+
+function renderTypesSettings(){
+  const grid = document.getElementById('typesSettingsGrid');
+  const allStationNames = state.stations.map(s => s.name).filter(Boolean);
+  let html = `<div class="card-box" style="grid-column:1/-1;">
+    <h3>列車種別・停車駅設定</h3>
+    <div class="form-row">
+      <button class="btn-pill primary" type="button" onclick="addTrainType()">＋ 新規種別を追加</button>
+      <span style="font-size:12px;color:#555;font-weight:700;">※駅ボタンをクリックするごとに「上下停車 → 上りのみ → 下りのみ → 通過」が切り替わります</span>
+    </div>
+    <div class="item-list">`;
+
+  state.trainTypes.forEach((tp, idx) => {
+    const btns = allStationNames.map(stName => {
+      const mode = getStationStopMode(tp, stName);
+      const meta = STOP_MODE_META[mode];
+      return `<button type="button" class="stop-cycle-btn ${meta.cls}" data-type-idx="${idx}" data-st-name="${esc(stName)}" onclick="cycleTypeStopMode(Number(this.dataset.typeIdx), this.dataset.stName)">
+        <span>${esc(stName)}</span>
+        <span style="font-size:10.5px;opacity:0.85;">[${meta.label}]</span>
+      </button>`;
+    }).join('');
+
+    html += `<div class="item-row" style="flex-direction:column;align-items:stretch;">
+      <div class="form-row">
+        <input type="text" value="${esc(tp.name)}" style="max-width:140px;" placeholder="種別名" onchange="renameTrainType(${idx}, this.value)">
+        <input type="text" value="${esc(tp.shortName)}" style="max-width:80px;" placeholder="略称" oninput="state.trainTypes[${idx}].shortName=this.value">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;">
+          <span>色(16進)</span>
+          <input type="text" value="${esc(tp.color)}" maxlength="7" style="width:78px;font-family:monospace;" onchange="updateTypeColorHex(${idx}, this.value)">
+          <input type="color" value="${esc(tp.color)}" onchange="updateTypeColorHex(${idx}, this.value)">
+        </label>
+        <button class="mini-btn" type="button" onclick="setAllStationsStopMode(${idx}, 'both')">全駅上下停車</button>
+        <button class="mini-btn" type="button" onclick="setAllStationsStopMode(${idx}, 'pass')">全駅通過</button>
+        ${state.trainTypes.length > 1 ? `<button class="mini-btn danger" type="button" onclick="removeTrainType(${idx})">削除</button>` : ''}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${btns || '<span style="font-size:12px;color:#888;">駅名を入力するとここに表示されます</span>'}</div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  grid.innerHTML = html;
+}
+
+function addTrainType(){
+  const n = state.trainTypes.length + 1;
+  const stopModes = {};
+  state.stations.forEach(s => { if(s.name) stopModes[s.name] = 'both'; });
+  state.trainTypes.push({ name: `種別${n}`, shortName: `種${n}`, color: '#e83e8c', textColor: '#ffffff', stopModes });
+  renderTypesSettings();
+}
+function removeTrainType(idx){
+  state.trainTypes.splice(idx, 1);
+  renderTypesSettings();
+}
+function renameTrainType(idx, newName){
+  const trimmed = newName.trim();
+  if(!trimmed) return;
+  const oldName = state.trainTypes[idx].name;
+  state.trainTypes[idx].name = trimmed;
+  Object.values(state.trains).forEach(days => Object.values(days).forEach(list => list.forEach(tr => { if(tr.type === oldName) tr.type = trimmed; })));
+  renderTypesSettings();
+}
+function updateTypeColorHex(idx, val){
+  const hex = normalizeHex(val, state.trainTypes[idx].color);
+  state.trainTypes[idx].color = hex;
+  state.trainTypes[idx].textColor = contrastTextColor(hex);
+  renderTypesSettings();
+}
+function cycleTypeStopMode(idx, stName){
+  const tp = state.trainTypes[idx];
+  tp.stopModes = tp.stopModes || {};
+  const cur = getStationStopMode(tp, stName);
+  const next = STOP_CYCLE_ORDER[(STOP_CYCLE_ORDER.indexOf(cur) + 1) % STOP_CYCLE_ORDER.length];
+  tp.stopModes[stName] = next;
+  renderTypesSettings();
+}
+function setAllStationsStopMode(idx, mode){
+  const tp = state.trainTypes[idx];
+  tp.stopModes = {};
+  state.stations.forEach(s => { if(s.name) tp.stopModes[s.name] = mode; });
+  renderTypesSettings();
+}
+
+/* =========================================================
+   Excel（.xlsx）書き出し＆読み込み
+   ========================================================= */
+function buildDaySheetRows(dayName, dirName){
+  const gridRows = buildGridRows(dirName);
+  const trains = state.trains[dayName][dirName] || [];
+  const header1 = ['駅名', '着/発'];
+  const header2 = ['列番', '種別'];
+  trains.forEach(tr => {
+    header1.push(state.noTrainNumbers ? '' : (tr.no || ''));
+    header2.push(state.noTrainTypes ? '' : (tr.type || ''));
+  });
+  const rows = [
+    [`${state.routeName} - ${dirName}${dayName}`],
+    header1,
+    header2
+  ];
+  if(state.showOriginRow){
+    const rSt = ['始発駅', '駅名'];
+    const rTm = ['始発駅', '発'];
+    trains.forEach(tr => { rSt.push(tr.originStation || ''); rTm.push(tr.originTime || ''); });
+    rows.push(rSt, rTm);
+  }
+  gridRows.forEach(row => {
+    const stName = row.station.name;
+    const line = [stName, row.rawLabel];
+    trains.forEach(tr => {
+      if(!isStationStopForTypeAndDir(tr.type, stName, dirName)){
+        line.push('レ');
+      } else {
+        line.push((stName && tr.times?.[stName]?.[row.kind]) || '');
+      }
+    });
+    rows.push(line);
+  });
+  if(state.showTerminusRow){
+    const rSt = ['終着駅', '駅名'];
+    const rTm = ['終着駅', '着'];
+    trains.forEach(tr => { rSt.push(tr.terminusStation || ''); rTm.push(tr.terminusTime || ''); });
+    rows.push(rSt, rTm);
+  }
+  return rows;
+}
+
+function exportToExcel(){
+  if(typeof XLSX === 'undefined'){
+    alert('Excel出力ライブラリの読み込みに失敗しました。');
+    return;
+  }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDaySheetRows('平日', '上り')), '上り平日');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDaySheetRows('平日', '下り')), '下り平日');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDaySheetRows('土休日', '上り')), '上り休日');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(buildDaySheetRows('土休日', '下り')), '下り休日');
+
+  const typeRows = [['種別名', '略称', 'カラー', '上下停車駅', '上りのみ停車駅', '下りのみ停車駅']];
+  state.trainTypes.forEach(tp => {
+    const bothList = [], upList = [], downList = [];
+    state.stations.forEach(s => {
+      if(!s.name) return;
+      const m = getStationStopMode(tp, s.name);
+      if(m === 'both') bothList.push(s.name);
+      else if(m === 'up') upList.push(s.name);
+      else if(m === 'down') downList.push(s.name);
+    });
+    typeRows.push([tp.name, tp.shortName, tp.color, bothList.join('・'), upList.join('・'), downList.join('・')]);
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(typeRows), '種別設定');
+
+  XLSX.writeFile(wb, `${state.routeName || 'timetable'}_ダイヤ.xlsx`);
+}
+
+function resolveSheetDayDir(sheetName){
+  const s = String(sheetName || '').trim();
+  const dir = s.includes('上り') ? '上り' : (s.includes('下り') ? '下り' : null);
+  const day = (s.includes('休日') || s.includes('土休')) ? '土休日' : (s.includes('平日') ? '平日' : null);
+  return (day && dir) ? { day, dir } : null;
+}
+
+function handleExcelFileSelect(ev){
+  const file = ev.target.files?.[0];
+  if(!file) return;
+  if(typeof XLSX === 'undefined'){
+    alert('Excel読み込みライブラリの読み込みに失敗しました。');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      const data = new Uint8Array(e.target.result);
+      const wb = XLSX.read(data, { type: 'array', cellDates: true });
+
+      const newTrains = {
+        '平日': { '上り': [], '下り': [] },
+        '土休日': { '上り': [], '下り': [] }
+      };
+      const discoveredStations = [];
+      const addDiscoveredStation = (name) => {
+        const clean = String(name || '').trim();
+        if(clean && clean !== '始発駅' && clean !== '終着駅' && !discoveredStations.includes(clean)){
+          discoveredStations.push(clean);
+        }
+      };
+
+      const typeSheet = wb.Sheets['種別設定'];
+      const rawTypeSpecs = [];
+      if(typeSheet){
+        const tRows = XLSX.utils.sheet_to_json(typeSheet, { header: 1 });
+        for(let i = 1; i < tRows.length; i++){
+          const r = tRows[i];
+          if(!r || !r[0]) continue;
+          rawTypeSpecs.push({
+            name: String(r[0]).trim(),
+            shortName: String(r[1] || r[0]).trim(),
+            color: normalizeHex(r[2], '#009944'),
+            col3: String(r[3] || '').trim(),
+            col4: String(r[4] || '').trim(),
+            col5: String(r[5] || '').trim()
+          });
+        }
+      }
+
+      let hasOrigin = false, hasTerminus = false;
+
+      wb.SheetNames.forEach(sheetName => {
+        const target = resolveSheetDayDir(sheetName);
+        if(!target) return;
+        const ws = wb.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+        if(!rows || rows.length < 3) return;
+
+        const titleCell = String(rows[0]?.[0] || '');
+        if(titleCell.includes(' - ')){
+          const rName = titleCell.split(' - ')[0].trim();
+          if(rName) state.routeName = rName;
+        }
+
+        let headerRowIdx = rows.findIndex(r => Array.isArray(r) && String(r[0] || '').trim() === '駅名');
+        if(headerRowIdx === -1) headerRowIdx = 1;
+        const noRow = rows[headerRowIdx] || [];
+        const typeRow = rows[headerRowIdx + 1] || [];
+        const dataRows = rows.slice(headerRowIdx + 2);
+
+        const colCount = Math.max(noRow.length, typeRow.length);
+        const trainList = [];
+        for(let c = 2; c < colCount; c++){
+          const tNo = String(noRow[c] || '').trim();
+          const tTypeRaw = String(typeRow[c] || '').trim();
+          const tType = tTypeRaw || (rawTypeSpecs[0]?.name || '普通');
+          trainList.push({
+            id: (tNo || `TR_${target.dir}_${c}`) + '_' + c,
+            no: tNo,
+            type: tType,
+            cars: 2,
+            originStation: '',
+            originTime: '',
+            terminusStation: '',
+            terminusTime: '',
+            times: {}
+          });
+        }
+
+        const sheetStationOrder = [];
+        dataRows.forEach(r => {
+          if(!r || !r[0]) return;
+          const stName = String(r[0]).trim();
+          const kindLabel = String(r[1] || '').trim();
+          if(!stName) return;
+
+          if(stName === '始発駅'){
+            hasOrigin = true;
+            for(let c = 2; c < colCount; c++){
+              const tr = trainList[c - 2];
+              if(!tr || r[c] == null) continue;
+              if(kindLabel === '駅名') tr.originStation = String(r[c]).trim();
+              else tr.originTime = normalizeTimeInput(r[c]);
+            }
+            return;
+          }
+          if(stName === '終着駅'){
+            hasTerminus = true;
+            for(let c = 2; c < colCount; c++){
+              const tr = trainList[c - 2];
+              if(!tr || r[c] == null) continue;
+              if(kindLabel === '駅名') tr.terminusStation = String(r[c]).trim();
+              else tr.terminusTime = normalizeTimeInput(r[c]);
+            }
+            return;
+          }
+
+          if(!sheetStationOrder.includes(stName)) sheetStationOrder.push(stName);
+          const kind = kindLabel === '着' ? 'arr' : 'dep';
+          for(let c = 2; c < colCount; c++){
+            const tr = trainList[c - 2];
+            if(!tr) continue;
+            const rawVal = r[c];
+            if(rawVal === undefined || rawVal === null || String(rawVal).trim() === '') continue;
+            const strVal = String(rawVal).trim();
+            if(strVal === 'レ') continue;
+            const norm = normalizeTimeInput(rawVal);
+            if(norm){
+              tr.times[stName] = tr.times[stName] || {};
+              tr.times[stName][kind] = norm;
+            }
+          }
+        });
+
+        if(target.dir === '下り' && sheetStationOrder.length >= 2){
+          sheetStationOrder.forEach(addDiscoveredStation);
+        } else if(discoveredStations.length === 0 && sheetStationOrder.length >= 2){
+          const ordered = target.dir === '上り' ? [...sheetStationOrder].reverse() : sheetStationOrder;
+          ordered.forEach(addDiscoveredStation);
+        }
+
+        newTrains[target.day][target.dir] = trainList;
+      });
+
+      if(discoveredStations.length >= 2){
+        state.stations = discoveredStations.map((name, idx) => {
+          const hasBoth = (newTrains['平日']['下り'] || []).some(tr => tr.times?.[name]?.arr && tr.times?.[name]?.dep);
+          return { id: 'st_' + idx + '_' + Date.now(), name, showBothTimes: hasBoth };
+        });
+      }
+
+      if(rawTypeSpecs.length > 0){
+        state.trainTypes = rawTypeSpecs.map(spec => {
+          const stopModes = {};
+          state.stations.forEach(s => { if(s.name) stopModes[s.name] = 'pass'; });
+          if(spec.col3 === '全駅停車'){
+            state.stations.forEach(s => { if(s.name) stopModes[s.name] = 'both'; });
+            if(spec.col4 && spec.col4 !== '全駅'){
+              state.stations.forEach(s => { if(s.name) stopModes[s.name] = 'pass'; });
+              spec.col4.split('・').map(x => x.trim()).filter(Boolean).forEach(sn => { stopModes[sn] = 'both'; });
+            }
+          } else if(spec.col3 === '指定停車'){
+            spec.col4.split('・').map(x => x.trim()).filter(Boolean).forEach(sn => { stopModes[sn] = 'both'; });
+          } else {
+            spec.col3.split('・').map(x => x.trim()).filter(Boolean).forEach(sn => { stopModes[sn] = 'both'; });
+            spec.col4.split('・').map(x => x.trim()).filter(Boolean).forEach(sn => { stopModes[sn] = 'up'; });
+            spec.col5.split('・').map(x => x.trim()).filter(Boolean).forEach(sn => { stopModes[sn] = 'down'; });
+          }
+          return {
+            name: spec.name,
+            shortName: spec.shortName,
+            color: spec.color,
+            textColor: contrastTextColor(spec.color),
+            stopModes
+          };
+        });
+      }
+
+      state.showOriginRow = hasOrigin;
+      state.showTerminusRow = hasTerminus;
+      document.getElementById('showOriginRowCheck').checked = hasOrigin;
+      document.getElementById('showTerminusRowCheck').checked = hasTerminus;
+
+      state.trains = newTrains;
+      clearPatternSelection();
+      document.getElementById('routeNameInput').value = state.routeName;
+      updateDirectionLabels();
+      updateHeaderTitle();
+      renderTimetable();
+      if(document.getElementById('pane-diagram').classList.contains('active')) renderDiagram();
+      if(document.getElementById('pane-types').classList.contains('active')) renderTypesSettings();
+      alert('Excelファイルを読み込みました。');
+    } catch(err){
+      alert('Excel読み込みエラー: ' + err.message);
+    } finally {
+      ev.target.value = '';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+const rInput = document.getElementById('routeNameInput');
+if(rInput) rInput.value = state.routeName || '';
+updateRouteTheme(state.primaryColor);
+updateDirectionLabels();
+updateHeaderTitle();
+renderTimetable();
+syncTopChromeHeight();
+</script>
+</body>
+</html>
