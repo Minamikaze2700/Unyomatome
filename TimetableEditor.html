@@ -20,8 +20,10 @@
   --sticky-total-w:302px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;max-width:100%;min-height:100%}
+html,body{width:100%;max-width:100%;height:100%;min-height:100%;overflow:hidden}
 body{
+  height:100vh;
+  overflow:hidden;
   font-family:Helvetica,"Helvetica Neue","Noto Sans JP",Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
@@ -89,14 +91,19 @@ button,input,select,textarea{font-family:inherit}
 
 #workspace{
   margin-top:114px;
-  flex:1 1 auto;
+  height:calc(100vh - var(--chrome-h,114px));
+  max-height:calc(100vh - var(--chrome-h,114px));
+  flex:0 0 auto;
   min-width:0;
   min-height:0;
+  overflow:hidden;
   display:flex;
   flex-direction:column;
 }
 .view-pane{display:none;flex:1 1 auto;min-width:0;min-height:0;flex-direction:column}
 .view-pane.active{display:flex}
+#pane-types{overflow-y:auto;overscroll-behavior:contain;}
+#pane-timetable{overflow:hidden;}
 
 .btn-pill{
   border:2px solid var(--primary);background:#fff;color:var(--primary);
@@ -121,6 +128,9 @@ button,input,select,textarea{font-family:inherit}
   display:flex;flex-wrap:wrap;gap:8px;align-items:center;
   box-shadow:0 2px 5px rgba(0,0,0,.04);
 }
+/* 時刻表タブはworkspace自体が固定ヘッダーの直下に配置されるため、
+   toolbarにchrome高を再度加算せず、先頭行として通常配置する。 */
+#pane-timetable > .timetable-toolbar{position:relative;top:auto;flex:0 0 auto;width:100%;z-index:20;}
 .inline-count-group{
   display:inline-flex;align-items:center;gap:4px;
   background:#fff;border:1.5px solid var(--primary);border-radius:999px;
@@ -143,6 +153,7 @@ button,input,select,textarea{font-family:inherit}
   flex:1 1 auto;
   min-width:0;
   min-height:0;
+  height:0;
   padding:14px;
   overflow:hidden;
   background:#f5f5f5;
@@ -164,6 +175,7 @@ button,input,select,textarea{font-family:inherit}
 }
 .timetable-scroll-area{
   flex:1 1 auto;
+  height:100%;
   width:100%;
   min-width:0;
   min-height:0;
@@ -598,7 +610,15 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 .route-section-color-picker input[type=color]{width:38px;height:28px;padding:2px;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer;}
 .route-section-color-row code{font-size:12px;color:#555;}
 .route-section-color-row .mini-btn:disabled{opacity:.4;cursor:not-allowed;}
-@media(max-width:650px){.route-section-color-row{grid-template-columns:1fr auto;}.route-section-color-row code{grid-column:1;}.route-section-color-row .mini-btn{grid-column:2;grid-row:2;}}
+.route-section-color-row.diagram-line-row{grid-template-columns:minmax(150px,1fr) auto minmax(150px,190px) auto;}
+.diagram-route-config{display:flex;flex-direction:column;gap:8px;padding:11px 12px;border:1px solid #d6e4dc;border-radius:9px;background:#f5faf7;}
+.diagram-route-config-title{font-size:13px;font-weight:900;color:#234b35;}
+.diagram-route-config-note{font-size:12px;line-height:1.55;color:#555;}
+.diagram-route-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.diagram-route-auto-summary{margin-top:9px;padding:10px 12px;border:1px solid #d8d8d8;border-radius:8px;background:#fafafa;color:#333;font-size:13px;font-weight:800;line-height:1.7;}
+.diagram-route-config-grid label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;font-weight:800;color:#444;}
+.diagram-route-config-grid select{font-size:13px;}
+@media(max-width:650px){.route-section-color-row{grid-template-columns:1fr auto;}.route-section-color-row.diagram-line-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.route-section-color-row.diagram-line-row > input[type=text]{grid-column:1/-1;}.route-section-color-row code{grid-column:1;}.route-section-color-row .mini-btn{grid-column:2;grid-row:auto;}.route-section-color-row .route-section-color-picker{grid-column:1;}.diagram-route-config-grid{grid-template-columns:1fr;}}
 
 /* モーダル */
 .modal-backdrop{
@@ -952,7 +972,8 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
       </label>
 
       <button class="btn-pill" type="button" onclick="openPatternModal()">パターンダイヤ複製</button>
-      <span style="font-size:11.5px;color:#555;font-weight:700;">※駅・列車の境界枠付近で「＋駅挿入／＋列車挿入」表示／「⋮⋮」をドラッグで並び替え／セル長押し＋ドラッグで複数選択</span>
+      <button class="btn-pill" type="button" onclick="clearPatternSelection();renderTimetable()">列車選択解除</button>
+      <span style="font-size:11.5px;color:#555;font-weight:700;">※「⋮⋮」をドラッグで並び替え／セル長押し＋ドラッグで複数選択／選択中の列車以外をクリックすると解除</span>
     </div>
     <div class="timetable-scroll-frame">
       <div class="timetable-scroll-area" id="timetableScrollArea"></div>
@@ -1076,6 +1097,40 @@ function cloneEmbeddedDefault(){
   copy.trainTypes.forEach(tp => {
     tp.textColor = contrastTextColor(tp.color);
   });
+
+  // 既定の一畑電車データには、北松江線の武志～川跡間に
+  // 大社線（出雲大社前→浜山公園北口→遙堪→高浜→川跡）を追加する。
+  // 共有駅の川跡を両路線に含め、ダイヤグラム側の自動判定で上分岐にする。
+  const kawatoIndex = copy.stations.findIndex(st => st.name === '川跡');
+  const taishaStations = [
+    {id:'st_taisha_26', name:'出雲大社前', showBothTimes:false},
+    {id:'st_taisha_25', name:'浜山公園北口', showBothTimes:false},
+    {id:'st_taisha_24', name:'遙堪', showBothTimes:false},
+    {id:'st_taisha_23', name:'高浜', showBothTimes:false}
+  ];
+  if(kawatoIndex >= 0 && !copy.stations.some(st => st.name === '出雲大社前')){
+    copy.stations.splice(kawatoIndex, 0, ...taishaStations);
+  }
+  const taishaIds = new Set(taishaStations.map(st=>st.id));
+  const kawatoId = copy.stations.find(st=>st.name==='川跡')?.id || '';
+  copy.lines = [
+    {
+      id:'line_main', name:'一畑電車北松江線', color:copy.primaryColor || '#ff6600',
+      stationIds:copy.stations.filter(st=>!taishaIds.has(st.id)).map(st=>st.id)
+    },
+    {
+      id:'line_taisha', name:'一畑電車大社線', color:copy.primaryColor || '#ff6600',
+      stationIds:[...taishaStations.map(st=>st.id), kawatoId].filter(Boolean)
+    }
+  ];
+  // 既定の普通列車は大社線各駅にも入力できる状態にし、急行・特急は各駅通過を初期値にする。
+  copy.trainTypes.forEach(tp=>{
+    tp.stopModes = tp.stopModes || {};
+    taishaStations.forEach(st=>{
+      tp.stopModes[st.name] = tp.name === '普通' ? 'both' : (st.name === '出雲大社前' ? 'both' : 'pass');
+    });
+  });
+  copy.diagramConfig = {upperAnchorStationId:'', lowerAnchorStationId:''};
   return copy;
 }
 
@@ -1164,7 +1219,8 @@ function createNewRoute(){
     routeName: '新規路線',
     operator: '',
     primaryColor: '#ff6600',
-    sectionRouteColors: {},
+    lines: [{ id: 'line_' + Date.now(), name: '本線', color: '#ff6600', stationIds: [] }],
+    diagramConfig: { upperAnchorStationId: '', lowerAnchorStationId: '' },
     noTrainTypes: false,
     noTrainNumbers: false,
     showOriginRow: false,
@@ -1251,7 +1307,8 @@ const cellRectSelection = {
   currentCol: -1,
   startX: 0,
   startY: 0,
-  boxEl: null
+  boxEl: null,
+  cleanup: null
 };
 
 // 境界枠付近の挿入ボタン要素（テーブル枠外クリッピング回避のため body 直下に配置）
@@ -1416,6 +1473,19 @@ function attachTableBoundaryListeners(){
   table.addEventListener('pointerleave', () => {
     scheduleHideEdgeInsertButtons();
   });
+
+  // 列車を選択中に別の列車列（見出し・入力欄・セル）をクリックすると、
+  // それまでの列車選択を解除する。同じ選択列を操作している間は選択を維持する。
+  // DOM再生成は行わず選択クラスのみ消すため、クリックした入力欄のフォーカスを失わない。
+  table.addEventListener('click',ev=>{
+    if(!patternSelectedCols.size || cellRectSelection.active || longPressDrag.active)return;
+    if(ev.target.closest('.drag-grip'))return;
+    const hit=ev.target.closest('th.train-col-head[data-train-idx],td.tt-cell[data-col]');
+    if(!hit)return;
+    const index=Number(hit.dataset.trainIdx ?? hit.dataset.col);
+    if(!Number.isInteger(index) || patternSelectedCols.has(index))return;
+    clearPatternSelection();
+  });
 }
 
 /* ドラッグ並び替え：掴んだ瞬間に即ドラッグ開始可能にしつつ、長押しホールド表示も対応 */
@@ -1559,7 +1629,9 @@ function startCellLongPressSelect(ev, colIdx){
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onUp);
+    if(cellRectSelection.cleanup === cleanup)cellRectSelection.cleanup=null;
   };
+  cellRectSelection.cleanup=cleanup;
 
   window.addEventListener('pointermove', onMove, { passive: false });
   window.addEventListener('pointerup', onUp);
@@ -1640,14 +1712,22 @@ function cancelCellRectSelection(){
     clearTimeout(cellRectSelection.timer);
     cellRectSelection.timer = null;
   }
+  if(typeof cellRectSelection.cleanup==='function')cellRectSelection.cleanup();
   cellRectSelection.active = false;
   cellRectSelection.startCol = -1;
   cellRectSelection.currentCol = -1;
   if(cellRectSelection.boxEl){
     cellRectSelection.boxEl.style.display = 'none';
   }
-  document.querySelectorAll('.rect-col-selected,.rect-train-selected').forEach(el => {
-    el.classList.remove('rect-col-selected', 'rect-train-selected');
+  // ドラッグ中の仮ハイライトを除去したあと、確定済みの選択状態をSetから復元する。
+  // renderTimetable()後にこの関数が呼ばれても、列車見出しだけ赤く残る状態を防ぐ。
+  document.querySelectorAll('th.train-col-head[data-train-idx]').forEach(th=>{
+    const selected=patternSelectedCols.has(Number(th.dataset.trainIdx));
+    th.classList.toggle('pattern-selected',selected);
+    th.classList.toggle('rect-col-selected',selected);
+  });
+  document.querySelectorAll('td.tt-cell[data-col]').forEach(td=>{
+    td.classList.toggle('rect-train-selected',patternSelectedCols.has(Number(td.dataset.col)));
   });
   if(!longPressDrag.active){
     document.body.style.userSelect = '';
@@ -1804,8 +1884,253 @@ function getTypeColor(typeName){
   return tp?.color || '#111111';
 }
 
+function getRouteLineStations(line){
+  const ids = Array.isArray(line?.stationIds) ? line.stationIds : [];
+  return state.stations.filter(st=>ids.includes(st.id) && st.name).map(st=>st.name);
+}
+function deriveAutomaticDiagramTopology(){
+  const stationRows=(state.stations||[]).filter(st=>st?.name);
+  const stationNames=stationRows.map(st=>String(st.name));
+  const rank=new Map(stationNames.map((name,index)=>[name,index]));
+  const entries=(state.lines||[]).map((line,index)=>({
+    line,index,id:String(line?.id||`line_${index}`),name:String(line?.name||`路線${index+1}`).trim(),
+    names:getRouteLineStations(line).filter(name=>rank.has(name))
+  })).filter(entry=>entry.names.length>=2);
+  if(!entries.length){
+    return {mainNames:stationNames,mainLineNames:[],branches:[],roles:new Map(),unassignedLineNames:[]};
+  }
+
+  // 最初に作られた路線を本線の基準にする。空の場合だけ駅数が最も多い路線を選ぶ。
+  // 続いて、本線の端点で接続する路線や、本線内の2駅を結ぶ路線を自動的に本線へ統合する。
+  const seed=entries.find(entry=>entry.index===0)||entries.slice().sort((a,b)=>b.names.length-a.names.length||a.index-b.index)[0];
+  const mainNames=new Set(seed.names);
+  const mainEntries=new Set([seed]);
+  let changed=true;
+  while(changed){
+    changed=false;
+    const ordered=[...mainNames].sort((a,b)=>rank.get(a)-rank.get(b));
+    const first=ordered[0],last=ordered[ordered.length-1];
+    const firstRank=rank.get(first),lastRank=rank.get(last);
+    for(const entry of entries){
+      if(mainEntries.has(entry))continue;
+      const shared=entry.names.filter(name=>mainNames.has(name));
+      const fresh=entry.names.filter(name=>!mainNames.has(name));
+      if(!shared.length)continue;
+      const freshRanks=fresh.map(name=>rank.get(name));
+      const extendsBefore=shared.includes(first)&&freshRanks.some(value=>value<firstRank);
+      const extendsAfter=shared.includes(last)&&freshRanks.some(value=>value>lastRank);
+      const sharedRanks=shared.map(name=>rank.get(name));
+      const lo=Math.min(...sharedRanks),hi=Math.max(...sharedRanks);
+      const fillsMainGap=shared.length>=2&&freshRanks.length>0&&freshRanks.every(value=>value>lo&&value<hi);
+      const whollyOnMain=fresh.length===0&&shared.length>=2;
+      if(extendsBefore||extendsAfter||fillsMainGap||whollyOnMain){
+        entry.names.forEach(name=>mainNames.add(name));
+        mainEntries.add(entry);
+        changed=true;
+      }
+    }
+  }
+  const mainOrder=[...mainNames].sort((a,b)=>rank.get(a)-rank.get(b));
+  const mainSet=new Set(mainOrder);
+  const branchEntries=entries.filter(entry=>!mainEntries.has(entry)&&entry.names.some(name=>!mainSet.has(name)));
+
+  // 本線以外の路線は、本線外の駅を共有している場合に同じ分岐経路としてまとめる。
+  // これにより分岐線の途中で路線名が切り替わるケースも1本の経路として扱える。
+  const parent=branchEntries.map((_,i)=>i);
+  const find=i=>{while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i];}return i;};
+  const unite=(a,b)=>{const ra=find(a),rb=find(b);if(ra!==rb)parent[rb]=ra;};
+  const offStationSets=branchEntries.map(entry=>new Set(entry.names.filter(name=>!mainSet.has(name))));
+  for(let i=0;i<branchEntries.length;i++)for(let j=i+1;j<branchEntries.length;j++){
+    const smaller=offStationSets[i].size<=offStationSets[j].size?offStationSets[i]:offStationSets[j];
+    const larger=smaller===offStationSets[i]?offStationSets[j]:offStationSets[i];
+    if([...smaller].some(name=>larger.has(name)))unite(i,j);
+  }
+  const groups=new Map();
+  branchEntries.forEach((entry,index)=>{
+    const root=find(index);if(!groups.has(root))groups.set(root,[]);groups.get(root).push(entry);
+  });
+
+  const branches=[];
+  for(const group of groups.values()){
+    const anchors=[...new Set(group.flatMap(entry=>entry.names.filter(name=>mainSet.has(name))))];
+    // 本線の複数駅へ接続する環状・短絡線は、単純な上下分岐として誤表示しない。
+    if(anchors.length!==1)continue;
+    const anchor=anchors[0],anchorRank=rank.get(anchor);
+    const names=[...new Set(group.flatMap(entry=>entry.names.filter(name=>!mainSet.has(name))))]
+      .sort((a,b)=>rank.get(a)-rank.get(b));
+    if(!names.length)continue;
+    const meanRank=names.reduce((sum,name)=>sum+rank.get(name),0)/names.length;
+    const position=meanRank<anchorRank?'upper':'lower';
+    // 分岐の接続駅に近い路線から順番に渡すと、分岐内の路線切替を正しく連結できる。
+    const orderedEntries=group.slice().sort((a,b)=>{
+      const ar=a.names.map(name=>rank.get(name)),br=b.names.map(name=>rank.get(name));
+      return position==='upper'?Math.max(...br)-Math.max(...ar):Math.min(...ar)-Math.min(...br);
+    });
+    const lineNames=orderedEntries.map(entry=>entry.name).filter((name,index,array)=>name&&array.indexOf(name)===index);
+    branches.push({
+      id:`${position}-branch-${branches.filter(branch=>branch.position===position).length+1}`,
+      position,anchor,stations:names,lineNames,
+      line:lineNames[0]||'',
+      label:position==='upper'?'上分岐起点→本線終点':'本線起点→下分岐終点'
+    });
+  }
+  branches.sort((a,b)=>a.position===b.position?rank.get(a.anchor)-rank.get(b.anchor):(a.position==='upper'?-1:1));
+
+  const roles=new Map();
+  entries.forEach(entry=>{
+    if(mainEntries.has(entry))roles.set(entry.id,'main');
+  });
+  branches.forEach(branch=>branch.lineNames.forEach(name=>{
+    const entry=entries.find(item=>item.name===name);
+    if(entry)roles.set(entry.id,branch.position);
+  }));
+  return {
+    mainNames:mainOrder,
+    mainLineNames:[...mainEntries].sort((a,b)=>a.index-b.index).map(entry=>entry.name),
+    branches,roles,
+    unassignedLineNames:entries.filter(entry=>!roles.has(entry.id)).map(entry=>entry.name)
+  };
+}
+function getDiagramLineRole(line,index=-1){
+  const topology=deriveAutomaticDiagramTopology();
+  const key=String(line?.id||'');
+  if(key&&topology.roles.has(key))return topology.roles.get(key);
+  const actualIndex=index>=0?index:(state.lines||[]).indexOf(line);
+  const target=state.lines?.[actualIndex];
+  const targetKey=String(target?.id||'');
+  return targetKey&&topology.roles.has(targetKey)?topology.roles.get(targetKey):'none';
+}
+function diagramStationIdsForRole(role){
+  const topology=deriveAutomaticDiagramTopology();
+  let names=[];
+  if(role==='main')names=topology.mainNames;
+  else if(role==='upper'||role==='lower')names=topology.branches.filter(branch=>branch.position===role).flatMap(branch=>branch.stations);
+  const selected=new Set(names);
+  return state.stations.filter(st=>st.name&&selected.has(st.name)).map(st=>st.id);
+}
+function diagramStationNamesForRole(role){
+  const ids=new Set(diagramStationIdsForRole(role));
+  return state.stations.filter(st=>st.name&&ids.has(st.id)).map(st=>st.name);
+}
+function ensureDiagramConfig(){
+  const topology=deriveAutomaticDiagramTopology();
+  if(!state.diagramConfig||typeof state.diagramConfig!=='object')state.diagramConfig={};
+  const idFor=name=>state.stations.find(st=>st.name===name)?.id||'';
+  state.diagramConfig.upperAnchorStationId=idFor(topology.branches.find(branch=>branch.position==='upper')?.anchor||'');
+  state.diagramConfig.lowerAnchorStationId=idFor(topology.branches.find(branch=>branch.position==='lower')?.anchor||'');
+  return state.diagramConfig;
+}
+function updateDiagramLineRole(){
+  // 分岐の本線・上下判定は駅の接続関係から自動生成する。
+  renderTypesSettings();renderTimetable();
+  if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
+}
+function updateDiagramAnchor(){
+  // 接続駅も路線の共有駅から自動判定する。互換用関数として残す。
+  ensureDiagramConfig();
+  if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
+}
+function routeReachable(fromName, toName, dir){
+  if(!fromName || !toName || !Array.isArray(state.lines) || !state.lines.length) return true;
+  if(fromName === toName) return true;
+  const graph = new Map();
+  const add=(a,b)=>{if(!graph.has(a))graph.set(a,[]);graph.get(a).push(b);};
+  (state.lines||[]).forEach(line=>{
+    const names=getRouteLineStations(line);
+    for(let i=0;i<names.length-1;i++){
+      if(dir==='下り') add(names[i],names[i+1]);
+      else add(names[i+1],names[i]);
+    }
+  });
+  const seen=new Set([fromName]), queue=[fromName];
+  while(queue.length){
+    const current=queue.shift();
+    for(const next of graph.get(current)||[]){
+      if(next===toName)return true;
+      if(!seen.has(next)){seen.add(next);queue.push(next);}
+    }
+  }
+  return false;
+}
+function getDiagramStationRouteScope(stationName){
+  const topology=deriveAutomaticDiagramTopology();
+  const branch=topology.branches.find(item=>item.stations.includes(stationName));
+  if(branch)return `branch:${branch.id}`;
+  if(topology.mainNames.includes(stationName))return 'main';
+  return 'other';
+}
+function isImpossibleFromLastTimedStation(tr, stationName, rowIndex, gridRows, dir=ttActiveDir){
+  const hasTimeAt=name=>{
+    const tm=tr.times?.[name]||{};
+    return !!(String(tm.arr||'').trim() || String(tm.dep||'').trim());
+  };
+  const uniqueStations=rows=>{
+    const seen=new Set();
+    return rows.map(row=>row?.station).filter(st=>{
+      const key=String(st?.id||st?.name||'');
+      if(!st?.name || seen.has(key))return false;
+      seen.add(key);return true;
+    });
+  };
+
+  // 時刻が入力されている駅自身は常に編集可能。
+  if(hasTimeAt(stationName))return false;
+
+  // 表の上側・下側にある直近の時刻入力駅を取得する。
+  // 表の上→下は選択中の方向における列車の進行順なので、上りも同じ処理で判定できる。
+  const previousStations=uniqueStations(gridRows.slice(0,rowIndex));
+  const followingStations=uniqueStations(gridRows.slice(rowIndex+1));
+  let previous='';
+  let following='';
+  for(let i=previousStations.length-1;i>=0;i--){
+    if(hasTimeAt(previousStations[i].name)){
+      previous=previousStations[i].name;
+      break;
+    }
+  }
+  for(const st of followingStations){
+    if(hasTimeAt(st.name)){
+      following=st.name;
+      break;
+    }
+  }
+
+  // || は「列車の始発・終着より外側か」ではなく、路線網上で到達不能かどうかだけを示す。
+  // そのため、途中駅始発・終着であっても線路がつながっている駅は || にしない。
+  // 時刻入力駅に挟まれた区間では、現在駅まで到達でき、かつ現在駅から次の入力駅へ
+  // 進める場合に限り到達可能とする。これで分岐線を誤って本線の経路として扱わない。
+  if(previous && following){
+    return !(routeReachable(previous,stationName,dir)
+      && routeReachable(stationName,following,dir));
+  }
+  if(previous)return !routeReachable(previous,stationName,dir);
+  if(following)return !routeReachable(stationName,following,dir);
+
+  // 時刻入力駅がない場合は、進行方向の基準がないため || を表示しない。
+  return false;
+}
+
+function ensureTimetableWheelHandling(){
+  const area=document.getElementById('timetableScrollArea');
+  if(!area || area.dataset.wheelScrollBound==='1')return;
+  area.dataset.wheelScrollBound='1';
+  area.addEventListener('wheel',ev=>{
+    // Ctrl+ホイールはブラウザーの拡大縮小に任せる。
+    if(ev.ctrlKey)return;
+    const unit=ev.deltaMode===1?16:(ev.deltaMode===2?Math.max(1,area.clientHeight):1);
+    let dx=ev.deltaX*unit;
+    let dy=ev.deltaY*unit;
+    if(ev.shiftKey && !dx){dx=dy;dy=0;}
+    let handled=false;
+    if(dx && area.scrollWidth>area.clientWidth){area.scrollLeft+=dx;handled=true;}
+    if(dy && area.scrollHeight>area.clientHeight){area.scrollTop+=dy;handled=true;}
+    if(handled)ev.preventDefault();
+  },{passive:false});
+}
+
 function renderTimetable(){
   const area = document.getElementById('timetableScrollArea');
+  ensureTimetableWheelHandling();
   const trains = state.trains[ttActiveDay][ttActiveDir] || [];
   const gridRows = buildGridRows(ttActiveDir);
 
@@ -1863,7 +2188,7 @@ function renderTimetable(){
             onchange="updateTrainOD(${cIdx}, 'originStation', this.value)">
           <input type="text" class="time-input" value="${esc(tr.originTime || '')}" placeholder="発時刻"
             style="color:${esc(getTypeColor(tr.type))};"
-            data-nav-row="${rIdx}" data-col="${cIdx}"
+            data-nav-row="${rIdx}" data-col="${cIdx}" data-od-field="originTime"
             onchange="setTrainODTime(${cIdx}, 'originTime', this)"
             onkeydown="handleTimetableKeydown(event, ${rIdx}, ${cIdx})">
         </div>
@@ -1872,7 +2197,7 @@ function renderTimetable(){
     tbody += `</tr>`;
   }
 
-  gridRows.forEach((row) => {
+  gridRows.forEach((row, gridIdx) => {
     const rIdx = navRowIdx++;
     const st = row.station;
     const stName = st.name;
@@ -1901,7 +2226,10 @@ function renderTimetable(){
     trains.forEach((tr, cIdx) => {
       const tColor = getTypeColor(tr.type);
       const selCls = patternSelectedCols.has(cIdx) ? ' rect-train-selected' : '';
-      if(!isStationStopForTypeAndDir(tr.type, stName, ttActiveDir)){
+      const impossible = isImpossibleFromLastTimedStation(tr, stName, gridIdx, gridRows);
+      if(impossible){
+        tbody += `<td class="tt-cell pass-cell impossible-cell${selCls}" title="路線の接続上、この方向には到達できません" data-nav-row="${rIdx}" data-col="${cIdx}" data-pass="1" onpointerdown="startCellLongPressSelect(event, ${cIdx})">||</td>`;
+      } else if(!isStationStopForTypeAndDir(tr.type, stName, ttActiveDir)){
         tbody += `<td class="tt-cell pass-cell${selCls}" data-nav-row="${rIdx}" data-col="${cIdx}" data-pass="1" onpointerdown="startCellLongPressSelect(event, ${cIdx})">レ</td>`;
       } else {
         const val = (stName && tr.times?.[stName]?.[row.kind]) || '';
@@ -1930,7 +2258,7 @@ function renderTimetable(){
             onchange="updateTrainOD(${cIdx}, 'terminusStation', this.value)">
           <input type="text" class="time-input" value="${esc(tr.terminusTime || '')}" placeholder="着時刻"
             style="color:${esc(getTypeColor(tr.type))};"
-            data-nav-row="${rIdx}" data-col="${cIdx}"
+            data-nav-row="${rIdx}" data-col="${cIdx}" data-od-field="terminusTime"
             onchange="setTrainODTime(${cIdx}, 'terminusTime', this)"
             onkeydown="handleTimetableKeydown(event, ${rIdx}, ${cIdx})">
         </div>
@@ -2174,6 +2502,10 @@ function setCellTime(cIdx, stationId, kind, inputEl){
   inputEl.value = formatted;
   const tr = state.trains[ttActiveDay][ttActiveDir][cIdx];
   if(!tr) return;
+  const currentValue=String(tr.times?.[st.name]?.[kind]||'');
+  // キーボード移動時には先に同じ値をstateへ保存している。
+  // blur後に発火する onchange では再描画せず、移動先のフォーカスを維持する。
+  if(currentValue===formatted)return;
   tr.times = tr.times || {};
   tr.times[st.name] = tr.times[st.name] || {};
   if(formatted) tr.times[st.name][kind] = formatted;
@@ -2181,6 +2513,10 @@ function setCellTime(cIdx, stationId, kind, inputEl){
     delete tr.times[st.name][kind];
     if(!Object.keys(tr.times[st.name]).length) delete tr.times[st.name];
   }
+  const focus={cIdx,stationId,kind};
+  renderTimetable();
+  const next=document.querySelector(`#paperTimetable input.time-input[data-col="${focus.cIdx}"][data-st-id="${CSS.escape(focus.stationId)}"][data-time-kind="${focus.kind}"]`);
+  if(next){next.focus();next.setSelectionRange?.(next.value.length,next.value.length);}
 }
 
 /* =========================================================
@@ -2214,13 +2550,32 @@ function ensureCellVisibleInViewport(el){
   }
 }
 
+function commitTimeInputBeforeKeyboardMove(inputEl, col){
+  if(!inputEl)return;
+  const formatted=normalizeTimeInput(inputEl.value);
+  inputEl.value=formatted;
+  const tr=state.trains[ttActiveDay]?.[ttActiveDir]?.[col];
+  if(!tr)return;
+
+  if(inputEl.dataset.stId && inputEl.dataset.timeKind){
+    const st=state.stations.find(item=>item.id===inputEl.dataset.stId);
+    if(st?.name){
+      tr.times=tr.times||{};
+      tr.times[st.name]=tr.times[st.name]||{};
+      if(formatted)tr.times[st.name][inputEl.dataset.timeKind]=formatted;
+      else{
+        delete tr.times[st.name][inputEl.dataset.timeKind];
+        if(!Object.keys(tr.times[st.name]).length)delete tr.times[st.name];
+      }
+    }
+  }else if(inputEl.dataset.odField){
+    tr[inputEl.dataset.odField]=formatted;
+  }
+}
 function handleTimetableKeydown(ev, row, col){
   const dirMap = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [1, 0] };
   const delta = dirMap[ev.key];
   if(!delta) return;
-  if(ev.key === 'ArrowLeft' && ev.target.selectionStart > 0) return;
-  if(ev.key === 'ArrowRight' && ev.target.selectionStart < ev.target.value.length) return;
-  ev.preventDefault();
   const table = document.getElementById('paperTimetable');
   if(!table) return;
   const maxRow = table.querySelectorAll('tbody tr').length - 1;
@@ -2229,6 +2584,10 @@ function handleTimetableKeydown(ev, row, col){
   while(r >= 0 && r <= maxRow && c >= 0 && c <= maxCol){
     const nextInput = table.querySelector(`input.time-input[data-nav-row="${r}"][data-col="${c}"]`);
     if(nextInput){
+      // 次セルがある場合のみ矢印キーを捕捉。入力値の整形・保存とセル移動を
+      // 同じキー操作内で完了させ、blur時の onchange に移動先を奪わせない。
+      ev.preventDefault();
+      commitTimeInputBeforeKeyboardMove(ev.currentTarget, col);
       nextInput.focus();
       nextInput.select();
       ensureCellVisibleInViewport(nextInput);
@@ -2248,7 +2607,20 @@ function togglePatternCol(cIdx, checked){
 }
 function clearPatternSelection(){
   patternSelectedCols.clear();
+  if(typeof cellRectSelection!=='undefined')cancelCellRectSelection();
+  // 表の再描画を待たず、見出し行・セル両方の選択表示を即時解除する。
+  document.querySelectorAll('.pattern-selected,.rect-col-selected,.rect-train-selected').forEach(el=>{
+    el.classList.remove('pattern-selected','rect-col-selected','rect-train-selected');
+  });
+  document.body.style.userSelect='';
+  document.body.style.touchAction='';
 }
+document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape' || !patternSelectedCols.size)return;
+  if(document.querySelector('.type-dropdown.open'))return;
+  clearPatternSelection();
+  renderTimetable();
+});
 function shiftTimeByMinutes(tStr, addMin){
   if(!tStr || !/^\d{1,2}:\d{2}$/.test(tStr)) return tStr;
   const [h, m] = tStr.split(':').map(Number);
@@ -2349,71 +2721,80 @@ const STOP_MODE_META = {
   pass: { label: '通過',     cls: 'mode-pass' }
 };
 
-function stationSectionColorKey(fromStation, toStation){
-  const pair = [String(fromStation || '').trim(), String(toStation || '').trim()].sort((a,b)=>a.localeCompare(b, 'ja'));
-  return JSON.stringify(pair);
-}
-function getStationSectionColor(fromStation, toStation){
-  const key = stationSectionColorKey(fromStation, toStation);
-  const value = state.sectionRouteColors && state.sectionRouteColors[key];
-  return normalizeHex(value, state.primaryColor || '#ff6600');
-}
-function getStationSectionColorOverride(fromStation, toStation){
-  const key = stationSectionColorKey(fromStation, toStation);
-  const value = state.sectionRouteColors && state.sectionRouteColors[key];
-  return typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value.trim()) ? value.trim() : '';
-}
 function getStationSectionColorSignature(){
-  return JSON.stringify(state.sectionRouteColors || {});
+  return JSON.stringify((state.lines||[]).map(line=>({id:line.id,name:line.name,color:line.color,stationIds:line.stationIds})));
 }
-function hasStationSectionColor(fromStation, toStation){
-  const key = stationSectionColorKey(fromStation, toStation);
-  return !!(state.sectionRouteColors && Object.prototype.hasOwnProperty.call(state.sectionRouteColors, key));
-}
-function setStationSectionColor(fromStation, toStation, color){
-  if(!state.sectionRouteColors || typeof state.sectionRouteColors !== 'object') state.sectionRouteColors = {};
-  const key = stationSectionColorKey(fromStation, toStation);
-  const hex = normalizeHex(color, null);
-  if(hex) state.sectionRouteColors[key] = hex;
-  else delete state.sectionRouteColors[key];
-  // 駅間カラーは停車駅案内専用。ダイヤグラムの列車スジは再描画・変更しない。
-  if(typeof window.refreshDiagramTrainInfo === 'function') window.refreshDiagramTrainInfo();
+function getStationSectionColorOverride(){ return ''; }
+function addRouteLine(){
+  if(!Array.isArray(state.lines))state.lines=[];
+  state.lines.push({id:'line_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:`路線${state.lines.length+1}`,color:state.primaryColor||'#ff6600',stationIds:[]});
   renderTypesSettings();
 }
-function resetStationSectionColor(fromStation, toStation){
-  if(!state.sectionRouteColors || typeof state.sectionRouteColors !== 'object') state.sectionRouteColors = {};
-  delete state.sectionRouteColors[stationSectionColorKey(fromStation, toStation)];
-  // 駅間カラーは停車駅案内専用。ダイヤグラムの列車スジは再描画・変更しない。
-  if(typeof window.refreshDiagramTrainInfo === 'function') window.refreshDiagramTrainInfo();
-  renderTypesSettings();
+function updateRouteLine(index,key,value){
+  const line=state.lines?.[index];if(!line)return;
+  if(key==='color')line.color=normalizeHex(value,state.primaryColor||'#ff6600');
+  else line[key]=String(value||'');
+  if(typeof window.refreshDiagramTrainInfo==='function')window.refreshDiagramTrainInfo();
+  if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
+  if(key!=='name')renderTypesSettings();
+}
+function toggleRouteLineStation(index,stationId,checked){
+  const line=state.lines?.[index];if(!line)return;
+  line.stationIds=Array.isArray(line.stationIds)?line.stationIds:[];
+  if(checked){if(!line.stationIds.includes(stationId))line.stationIds.push(stationId);}
+  else line.stationIds=line.stationIds.filter(id=>id!==stationId);
+  // 選択順ではなく、時刻表の駅順を路線の進行順として扱う。
+  line.stationIds=state.stations.filter(st=>line.stationIds.includes(st.id)).map(st=>st.id);
+  renderTimetable();renderTypesSettings();
+  if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
+}
+function removeRouteLine(index){
+  if(!state.lines)return;
+  state.lines.splice(index,1);ensureDiagramConfig();renderTypesSettings();renderTimetable();
+  if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
 }
 function renderTypesSettings(){
   const grid = document.getElementById('typesSettingsGrid');
-  const allStationNames = state.stations.map(s => s.name).filter(Boolean);
-  if(!state.sectionRouteColors || typeof state.sectionRouteColors !== 'object') state.sectionRouteColors = {};
-  const sectionRows = [];
-  for(let i=0;i<allStationNames.length-1;i++){
-    const from = allStationNames[i], to = allStationNames[i+1];
-    if(!from || !to) continue;
-    const color = getStationSectionColor(from,to);
-    const configured = hasStationSectionColor(from,to);
-    sectionRows.push(`<div class="route-section-color-row">
-      <span class="route-section-color-name">${esc(from)} <span aria-hidden="true">→</span> ${esc(to)}</span>
-      <label class="route-section-color-picker"><span>路線カラー</span><input type="color" value="${esc(color)}" aria-label="${esc(from)}から${esc(to)}の路線カラー" onchange="setStationSectionColor(this.dataset.from,this.dataset.to,this.value)" data-from="${esc(from)}" data-to="${esc(to)}"></label>
-      <code>${esc(color)}</code>
-      <button class="mini-btn" type="button" ${configured?'':'disabled'} onclick="resetStationSectionColor(${esc(JSON.stringify(from))},${esc(JSON.stringify(to))})">路線色に戻す</button>
-    </div>`);
-  }
-  let html = `<div class="card-box route-section-color-card" style="grid-column:1/-1;">
-    <h3>路線カラー（駅間ごと）</h3>
-    <div class="route-section-color-note">停車駅案内に表示する駅間ラインの色を設定できます。ダイヤグラム本体の列車スジ色には影響しません。未設定の区間は上部の路線カラーを使用します（初期値：#ff6600）。</div>
-    <div class="route-section-color-list">${sectionRows.length ? sectionRows.join('') : '<span style="font-size:12px;color:#888;">駅を2つ以上登録すると駅間ごとの設定が表示されます。</span>'}</div>
-  </div>
-  <div class="card-box" style="grid-column:1/-1;">
+  if(!Array.isArray(state.lines))state.lines=[];
+  const stationRows=state.stations.filter(st=>st.name);
+  const allStationNames=stationRows.map(st=>st.name);
+  const topology=deriveAutomaticDiagramTopology();
+  const detectedUpper=topology.branches.filter(branch=>branch.position==='upper');
+  const detectedLower=topology.branches.filter(branch=>branch.position==='lower');
+  const autoBranchText=[
+    `本線：${topology.mainNames.length?`${topology.mainNames[0]} → ${topology.mainNames[topology.mainNames.length-1]}`:'未検出'}`,
+    ...detectedUpper.map(branch=>`上分岐：${branch.stations[0]} → ${branch.anchor}`),
+    ...detectedLower.map(branch=>`下分岐：${branch.anchor} → ${branch.stations[branch.stations.length-1]}`)
+  ].join('　／　');
+  let routeHtml=`<div class="card-box route-section-color-card" style="grid-column:1/-1;">
+    <h3>路線の設定</h3>
+    <div class="route-section-color-note">路線ごとに名前・カラー・所属駅を設定します。最初の路線を本線の基準として、端点でつながる路線は本線に自動統合し、途中の共有駅から分かれる路線は上下分岐として自動判定します。分岐側だけの駅は本線から外し、分岐接続駅・路線切替駅は接続する両方の路線に登録してください。駅の並び順は時刻表の駅順（下り方向）に従います。</div>
+    <div class="route-section-color-list">`;
+  state.lines.forEach((line,index)=>{
+    const selected=new Set(Array.isArray(line.stationIds)?line.stationIds:[]);
+    const stationChecks=stationRows.map(st=>`<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid #ddd;border-radius:6px;background:${selected.has(st.id)?'#eaf4ed':'#fff'};font-size:12px;font-weight:700;">
+      <input type="checkbox" ${selected.has(st.id)?'checked':''} data-line-index="${index}" data-station-id="${esc(st.id)}" onchange="toggleRouteLineStation(Number(this.dataset.lineIndex),this.dataset.stationId,this.checked)">${esc(st.name)}</label>`).join('');
+    routeHtml+=`<div class="route-section-color-row diagram-line-row">
+      <input type="text" value="${esc(line.name||'')}" placeholder="路線名" aria-label="路線${index+1}の名前" onchange="updateRouteLine(${index},'name',this.value)" style="min-width:100px;border:1px solid #ccc;border-radius:5px;padding:6px;font-weight:700;">
+      <label class="route-section-color-picker"><span>路線カラー</span><input type="color" value="${esc(normalizeHex(line.color,state.primaryColor||'#ff6600'))}" onchange="updateRouteLine(${index},'color',this.value)"></label>
+      <button class="mini-btn danger" type="button" onclick="removeRouteLine(${index})">削除</button>
+      <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;">${stationChecks||'<span style="font-size:12px;color:#888;">駅を登録すると選択できます。</span>'}</div>
+    </div>`;
+  });
+  routeHtml+=`</div>
+    <div class="diagram-route-config">
+      <div class="diagram-route-config-title">ダイヤグラムの分岐設定（自動）</div>
+      <div class="diagram-route-config-note">路線の所属駅と駅の共有関係から、本線・上分岐・下分岐・接続駅を自動判定します。路線の切替を行う駅は、切替前後の両方の路線に登録してください。分岐の種類や接続駅を手動で指定する必要はありません。</div>
+      <div class="diagram-route-auto-summary">${esc(autoBranchText)}</div>
+      ${topology.unassignedLineNames.length?`<div class="diagram-route-config-note">分岐として接続が確認できない路線：${esc(topology.unassignedLineNames.join('、'))}</div>`:''}
+    </div>
+    <div class="form-row"><button class="btn-pill primary" type="button" onclick="addRouteLine()">＋ 路線を追加</button></div>
+  </div>`;
+    let html = routeHtml + `<div class="card-box" style="grid-column:1/-1;">
     <h3>列車種別・停車駅設定</h3>
     <div class="form-row">
       <button class="btn-pill primary" type="button" onclick="addTrainType()">＋ 新規種別を追加</button>
-      <span style="font-size:12px;color:#555;font-weight:700;">※駅ボタンをクリックするごとに「上下停車 → 上りのみ → 下りのみ → 通過」が切り替わります。ボタンの背景色は直前の駅間カラー（始発駅は直後の駅間カラー）です</span>
+      <span style="font-size:12px;color:#555;font-weight:700;">※駅ボタンをクリックするごとに「上下停車 → 上りのみ → 下りのみ → 通過」が切り替わります。背景色は所属路線のカラーです。</span>
     </div>
     <div class="item-list">`;
 
@@ -2421,14 +2802,10 @@ function renderTypesSettings(){
     const btns = allStationNames.map((stName, stationIndex) => {
       const mode = getStationStopMode(tp, stName);
       const meta = STOP_MODE_META[mode] || STOP_MODE_META.both;
-      // 停車駅ボタンは、その駅に対応する駅間カラーで塗る。
-      // 始発駅以外は直前の駅間、始発駅は直後の駅間を使用する。
-      let sectionColor = state.primaryColor || '#ff6600';
-      if(allStationNames.length > 1){
-        const from = stationIndex > 0 ? allStationNames[stationIndex - 1] : allStationNames[stationIndex];
-        const to = stationIndex > 0 ? allStationNames[stationIndex] : allStationNames[stationIndex + 1];
-        sectionColor = getStationSectionColor(from, to);
-      }
+      // 駅が所属する路線のカラーを使用（複数路線所属時は最初の登録路線）。
+      const stationId=state.stations.find(st=>st.name===stName)?.id;
+      const owningLine=(state.lines||[]).find(line=>(line.stationIds||[]).includes(stationId));
+      const sectionColor=normalizeHex(owningLine?.color,state.primaryColor||'#ff6600');
       const buttonBg = lightenHex(sectionColor, 0.82);
       const buttonText = contrastTextColor(buttonBg);
       return `<button type="button" class="stop-cycle-btn ${meta.cls}" style="background:${esc(buttonBg)};border-color:${esc(sectionColor)};color:${esc(buttonText)};" data-type-idx="${idx}" data-st-name="${esc(stName)}" onclick="cycleTypeStopMode(Number(this.dataset.typeIdx), this.dataset.stName)">
@@ -2520,15 +2897,13 @@ function buildDaySheetRows(dayName, dirName){
     trains.forEach(tr => { rSt.push(tr.originStation || ''); rTm.push(tr.originTime || ''); });
     rows.push(rSt, rTm);
   }
-  gridRows.forEach(row => {
+  gridRows.forEach((row, gridIdx) => {
     const stName = row.station.name;
     const line = [stName, row.rawLabel];
     trains.forEach(tr => {
-      if(!isStationStopForTypeAndDir(tr.type, stName, dirName)){
-        line.push('レ');
-      } else {
-        line.push((stName && tr.times?.[stName]?.[row.kind]) || '');
-      }
+      if(isImpossibleFromLastTimedStation(tr,stName,gridIdx,gridRows,dirName)) line.push('||');
+      else if(!isStationStopForTypeAndDir(tr.type, stName, dirName)) line.push('レ');
+      else line.push((stName && tr.times?.[stName]?.[row.kind]) || '');
     });
     rows.push(line);
   });
@@ -2566,6 +2941,14 @@ function exportToExcel(){
   });
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(typeRows), '種別設定');
 
+  const routeRows=[['路線名','カラー','駅名']];
+  (state.lines||[]).forEach(line=>{
+    const names=getRouteLineStations(line);
+    if(!names.length)routeRows.push([line.name||'',line.color||state.primaryColor||'#ff6600','']);
+    else names.forEach(name=>routeRows.push([line.name||'',line.color||state.primaryColor||'#ff6600',name]));
+  });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(routeRows), '路線設定');
+
   XLSX.writeFile(wb, `${state.routeName || 'timetable'}_ダイヤ.xlsx`);
 }
 
@@ -2601,6 +2984,20 @@ function handleExcelFileSelect(ev){
         }
       };
 
+      const routeSheet=wb.Sheets['路線設定'];
+      const rawRouteSpecs=[];
+      if(routeSheet){
+        const rows=XLSX.utils.sheet_to_json(routeSheet,{header:1});
+        const grouped=new Map();
+        for(let i=1;i<rows.length;i++){
+          const row=rows[i]||[];const name=String(row[0]||'').trim();
+          if(!name)continue;
+          if(!grouped.has(name))grouped.set(name,{name,color:normalizeHex(row[1],state.primaryColor||'#ff6600'),stations:[]});
+          const station=String(row[2]||'').trim();if(station&&!grouped.get(name).stations.includes(station))grouped.get(name).stations.push(station);
+        }
+        rawRouteSpecs.push(...grouped.values());
+      }
+    
       const typeSheet = wb.Sheets['種別設定'];
       const rawTypeSpecs = [];
       if(typeSheet){
@@ -2695,7 +3092,7 @@ function handleExcelFileSelect(ev){
             const rawVal = r[c];
             if(rawVal === undefined || rawVal === null || String(rawVal).trim() === '') continue;
             const strVal = String(rawVal).trim();
-            if(strVal === 'レ') continue;
+            if(strVal === 'レ' || strVal === '||') continue;
             const norm = normalizeTimeInput(rawVal);
             if(norm){
               tr.times[stName] = tr.times[stName] || {};
@@ -2720,6 +3117,17 @@ function handleExcelFileSelect(ev){
           return { id: 'st_' + idx + '_' + Date.now(), name, showBothTimes: hasBoth };
         });
       }
+      if(discoveredStations.length >= 2){
+        state.lines=[{id:'line_imported',name:state.routeName||'本線',color:state.primaryColor||'#ff6600',stationIds:state.stations.map(st=>st.id)}];
+      }
+      if(rawRouteSpecs.length){
+        state.lines=rawRouteSpecs.map((line,index)=>({
+          id:'line_import_'+index+'_'+Date.now(),name:line.name,color:line.color,
+          stationIds:state.stations.filter(st=>line.stations.includes(st.name)).map(st=>st.id),
+        }));
+      }
+      state.diagramConfig={};
+      ensureDiagramConfig();
 
       if(rawTypeSpecs.length > 0){
         state.trainTypes = rawTypeSpecs.map(spec => {
@@ -2788,13 +3196,34 @@ syncTopChromeHeight();
   // mainpage側が参照する路線情報を、エディタのstateから都度生成する。
   // activeJson / activeRouteMeta が未定義のまま描画に入らないよう、グローバルgetterで提供する。
   const editorRouteName=()=>String(state.routeName||document.getElementById('routeNameInput')?.value||'路線').trim();
-  const editorLine=()=>({name:editorRouteName(),color:state.primaryColor||'#ff6600',stations:(state.stations||[]).filter(x=>x?.name).map(x=>({name:x.name,nameJa:x.name}))});
+  const editorLines=()=>((state.lines||[]).map(line=>({name:String(line.name||'路線'),color:normalizeHex(line.color,state.primaryColor||'#ff6600'),stations:(state.stations||[]).filter(st=>(line.stationIds||[]).includes(st.id)&&st.name).map(st=>({name:st.name,nameJa:st.name}))})));
+  const editorLine=()=>editorLines()[0]||({name:editorRouteName(),color:state.primaryColor||'#ff6600',stations:[]});
+  const editorDiagram=()=>{
+    const detected=deriveAutomaticDiagramTopology();
+    const mainOrder=detected.mainNames||[];
+    const diagram={mainOrder,mainLabel:'本線起点→本線終点',branchButtons:[],junctions:{}};
+    (detected.branches||[]).forEach(branch=>{
+      const key=branch.id;
+      const upper=branch.position==='upper';
+      diagram.junctions[key]={
+        lineNames:branch.lineNames,
+        anchor:branch.anchor,
+        insert:upper?'before':'after',
+        stations:branch.stations
+      };
+      diagram.branchButtons.push({
+        id:key,anchor:branch.anchor,line:branch.lineNames[0]||'',
+        label:branch.label,position:upper?'top':'bottom'
+      });
+    });
+    return diagram;
+  };
   Object.defineProperty(window,'activeJson',{configurable:true,get:()=>({
     routeName:editorRouteName(),company:state.operator||'',operator:state.operator||'',
-    lines:[editorLine()],typeColors:Object.fromEntries((state.trainTypes||[]).map(tp=>[tp.name,tp.color||state.primaryColor||'#ff6600'])),diagram:{},circular:false
+    lines:editorLines(),typeColors:Object.fromEntries((state.trainTypes||[]).map(tp=>[tp.name,tp.color||state.primaryColor||'#ff6600'])),diagram:editorDiagram(),circular:false
   })});
   Object.defineProperty(window,'activeRouteMeta',{configurable:true,get:()=>({
-    company:state.operator||'',operator:state.operator||'',color:state.primaryColor||'#ff6600',jsonLines:[editorRouteName()]
+    company:state.operator||'',operator:state.operator||'',color:state.primaryColor||'#ff6600',jsonLines:(state.lines||[]).map(line=>String(line.name||'').trim()).filter(Boolean)
   })});
   Object.defineProperty(window,'activeRouteName',{configurable:true,get:editorRouteName});
   Object.defineProperty(window,'currentDay',{configurable:true,get:()=>dgActiveDay==='土休日'?'休日':'平日'});
@@ -2836,8 +3265,8 @@ syncTopChromeHeight();
   window.currentBranchChoice=()=>null;
   window.diagramBranchChoices=()=>[];
   window.resetDiagramForRouteChange=()=>{};
-  window.routeLines=()=>[{name:state.routeName||'路線',color:state.primaryColor||'#ff6600'}];
-  window.getActiveRouteLineNames=()=>[state.routeName||'路線'];
+  window.routeLines=()=>editorLines().map(line=>({name:line.name,color:line.color}));
+  window.getActiveRouteLineNames=()=>editorLines().map(line=>line.name);
   window.jsonBaseColorForActiveRoute=()=>state.primaryColor||'#ff6600';
   window.activeLineConnects=()=>false;window.activeLinePathConnects=()=>false;window.outsideLineConnects=()=>false;
   window.orderedBranchStationsFromLines=()=>[];window.insertBranchStations=x=>x;
@@ -2863,9 +3292,8 @@ syncTopChromeHeight();
   };
   window.sectionStationNameKey=v=>String(v||'').trim().replace(/駅$/,'').normalize('NFKC').replace(/[\\s　]/g,'');
   window.trainServiceColorBetweenStations=(a,b,t)=>{
-    const key=typeof stationSectionColorKey==='function'?stationSectionColorKey(a,b):'';
-    const override=key&&state.sectionRouteColors&&state.sectionRouteColors[key];
-    return normalizeHex(override, state.primaryColor||'#ff6600');
+    const matches=editorLines().filter(line=>{const names=line.stations.map(st=>st.name);const ia=names.indexOf(a),ib=names.indexOf(b);return ia>=0&&ib>=0&&ia!==ib;});
+    return matches[0]?.color||state.primaryColor||'#ff6600';
   };
   window.typeColorForTrain=(t)=>state.trainTypes.find(x=>x.name===t?.type)?.color||state.primaryColor||'#ff6600';
   window.getTrainTypeDisplayLabel=(t)=>t?.type||'';
@@ -3059,13 +3487,17 @@ syncTopChromeHeight();
       : (Array.isArray(STATIONS)?STATIONS.map(st=>st?.nameJa||st?.name):[]);
     const main=uniqueStationNames(sourceMain);
     if(!main.length)return [];
-    const mainLabel=String(lines[0]?.name||'本線');
-    const choices=[{id:'main',label:mainLabel,stations:main}];
+    const routeStationLabel=names=>{
+      const route=uniqueStationNames(names);
+      return route.length>1?`${route[0]} → ${route[route.length-1]}`:(route[0]||'路線');
+    };
+    const choices=[{id:'main',label:routeStationLabel(main),stations:main}];
     const addChoice=(id,label,stations)=>{
       const names=uniqueStationNames(stations);
       if(!names.length||names.length===main.length&&names.every((name,i)=>name===main[i]))return;
       if(choices.some(choice=>choice.id===id))return;
-      choices.push({id,label:String(label||'分岐線'),stations:names});
+      // 路線名ではなく、そのダイヤグラム経路の始点・終点駅を表示する。
+      choices.push({id,label:routeStationLabel(names),stations:names});
     };
 
     // 単一分岐線の表示設定。駅順・接続駅・線区名はJSONまたはroute registryから取得する。
@@ -3086,7 +3518,9 @@ syncTopChromeHeight();
       const buttons=Array.isArray(diagram.branchButtons)?diagram.branchButtons:[];
       for(const [key,junctionDef] of Object.entries(diagram.junctions)){
         const anchor=String(junctionDef?.anchor||'').trim();if(!anchor)continue;
-        const lineNames=String(key).split('・').map(value=>value.trim()).filter(Boolean);
+        const lineNames=Array.isArray(junctionDef?.lineNames)
+          ?junctionDef.lineNames.map(value=>String(value||'').trim()).filter(Boolean)
+          :String(key).split('・').map(value=>value.trim()).filter(Boolean);
         const button=buttons.find(item=>String(item?.anchor||'')===anchor&&(!item?.line||lineNames.includes(String(item.line))))
           ||buttons.find(item=>String(item?.anchor||'')===anchor)||{};
         const derived=typeof orderedBranchStationsFromLines==='function'
@@ -3586,7 +4020,7 @@ syncTopChromeHeight();
   }
   function trainColorUncached(train,pos,stationA,stationB){
     try{
-      // sectionRouteColors は列車スジには使用しない。列車スジは従来どおり種別色で描画する。
+      // 路線カラーは列車スジ色には使用せず、列車スジは従来どおり種別色で描画する。
       const exactLineColor='';
       if(Array.isArray(train?.sectionTypeSegments)){
         const chartTrain=chartTrainForStationPair(train,stationA,stationB);
@@ -3956,10 +4390,8 @@ syncTopChromeHeight();
     const routeStations=(state.stations||[]).map(st=>String(st?.name||'').trim()).filter(Boolean);
     const colorForAdjacentStations=(from,to)=>{
       // 駅間カラー設定を優先し、未設定の区間だけ共通路線カラーに戻す。
-      // stationSectionColorKey() と同じキーを通すため、設定画面と停車駅案内で
-      // 駅順（上り・下り）が逆でも同じ駅間カラーを参照できる。
-      const configured=typeof getStationSectionColorOverride==='function'
-        ? getStationSectionColorOverride(from,to) : '';
+      // 上り・下りの表示方向にかかわらず、路線設定のカラーを参照する。
+      const configured='';
       if(configured) return configured;
       try{
         const resolved=typeof trainServiceColorBetweenStations==='function'
@@ -4196,9 +4628,8 @@ syncTopChromeHeight();
     // 横幅調整時は、画面中央にあった時刻を保ったまま横方向だけを再配置する。
     requestAnimationFrame(()=>{
       if(!preserveView||!Number.isFinite(centerMinute)){
-        // 初期表示は従来の100%幅を基準倍率にし、UIの100%（従来300%幅）を見せる。
-        // 全体表示ボタンでは引数なしの fitDiagram() を使い、従来どおり全線を画面内に収める。
-        fitDiagram({baseHorizontalScale:1});
+        // 初期表示・経路切替・方向切替では、全駅と全時間帯が画面内に入る全体表示にする。
+        fitDiagram();
         return;
       }
       const rect=viewport.getBoundingClientRect();
