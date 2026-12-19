@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "Ichibata_2026_12",
-  "routeName": "一畑電車北松江線",
-  "title": "一畑電車 北松江線・大社線（2026年12月時点）",
+  "id": "Bataden_2025",
+  "routeName": "一畑電車",
+  "title": "一畑電車 北松江線・大社線",
   "company": "一畑電車",
   "compiledAt": "2026-12-20",
   "formationFamily": "ichibata",
@@ -16,18 +16,14 @@
       "formationFamily": "ichibata",
       "formationCountDefault": 2,
       "maxFormationCoupling": 2,
-      "formationDefaultImage": "227-0_noimage",
-      "noImage": "227-0_noimage",
+      "formationDefaultImage": "Bataden_noimage",
+      "noImage": "Bataden_noimage",
       "typeColors": {
         "普通": "#29abe2",
         "急行": "#f7931e",
         "特急": "#ed1c24"
       },
-      "typeShortMap": {
-        "普通": "普",
-        "急行": "急",
-        "特急": "特"
-      },
+      "typeShortMap": {},
       "noTrainNumbers": false,
       "sources": [
         "ユーザー提供「一畑電車北松江線_ダイヤ (5).xlsx」（上り/下り・平日/土休日）",
@@ -15449,58 +15445,6 @@
       },
       "formations": [
         {
-          "type": "2100系",
-          "family": "ichibata",
-          "routeNames": [
-            "一畑電車北松江線",
-            "一畑電車大社線"
-          ],
-          "notes": "2104号・2114号は2026年1月12日営業運転終了のため除外。",
-          "items": [
-            {
-              "id": "2101F",
-              "name": "2101F",
-              "cars": 2,
-              "carNames": [
-                "デハ2101",
-                "デハ2111"
-              ]
-            },
-            {
-              "id": "2103F",
-              "name": "2103F（楯縫号）",
-              "cars": 2,
-              "carNames": [
-                "デハ2103",
-                "デハ2113"
-              ],
-              "notes": "観光仕様の楯縫号。"
-            }
-          ]
-        },
-        {
-          "type": "5000系",
-          "family": "ichibata",
-          "routeNames": [
-            "一畑電車北松江線",
-            "一畑電車大社線"
-          ],
-          "notes": "2026年12月20日時点では営業運転中。2027年1月11日引退予定。",
-          "items": [
-            {
-              "id": "5009F",
-              "name": "5009F",
-              "cars": 2,
-              "carNames": [
-                "デハ5009",
-                "デハ5109"
-              ],
-              "status": "retiring",
-              "retirementScheduledFor": "2027-01-11"
-            }
-          ]
-        },
-        {
           "type": "1000系",
           "family": "ichibata",
           "routeNames": [
@@ -15510,33 +15454,89 @@
           "items": [
             {
               "id": "1001F",
-              "name": "1001F",
+              "name": "1001号車・1101号車",
               "cars": 2,
               "carNames": [
                 "デハ1001",
                 "デハ1101"
-              ]
+              ],
+              "img": "Bataden_1000"
             },
             {
               "id": "1002F",
-              "name": "1002F",
+              "name": "1002号車・1102号車",
               "cars": 2,
               "carNames": [
                 "デハ1002",
                 "デハ1102"
-              ]
+              ],
+              "img": "Bataden_1000"
             },
             {
               "id": "1003F",
-              "name": "1003F（しまねっこ号Ⅱ）",
+              "name": "1003号車・1103号車",
               "cars": 2,
               "carNames": [
                 "デハ1003",
                 "デハ1103"
               ],
-              "notes": "ご縁電車しまねっこ号Ⅱのラッピング編成。"
+              "img": "Bataden_1000"
             }
-          ]
+          ],
+          "typeImg": "Bataden_1000"
+        },
+        {
+          "type": "2100系",
+          "family": "ichibata",
+          "routeNames": [
+            "一畑電車北松江線",
+            "一畑電車大社線"
+          ],
+          "items": [
+            {
+              "id": "2101F",
+              "name": "2101号車・2111号車",
+              "cars": 2,
+              "carNames": [
+                "デハ2101",
+                "デハ2111"
+              ],
+              "img": "Bataden_2100"
+            },
+            {
+              "id": "2103F",
+              "name": "2103号車・2113号車",
+              "cars": 2,
+              "carNames": [
+                "デハ2103",
+                "デハ2113"
+              ],
+              "img": "Bataden_2100"
+            }
+          ],
+          "typeImg": "Bataden_2100"
+        },
+        {
+          "type": "5000系",
+          "family": "ichibata",
+          "routeNames": [
+            "一畑電車北松江線",
+            "一畑電車大社線"
+          ],
+          "items": [
+            {
+              "id": "5009F",
+              "name": "5009号車・5109号車",
+              "cars": 2,
+              "carNames": [
+                "デハ5009",
+                "デハ5109"
+              ],
+              "retirementScheduledFor": "2027-01-11",
+              "img": "Bataden_5000"
+            }
+          ],
+          "typeImg": "Bataden_5000"
         },
         {
           "type": "7000系",
@@ -15545,7 +15545,6 @@
             "一畑電車北松江線",
             "一畑電車大社線"
           ],
-          "notes": "1両編成。7001号は出雲大社、7002号は宍道湖、7003号は棚田、7004号は三瓶山をイメージした外装。",
           "items": [
             {
               "id": "7001",
@@ -15553,7 +15552,8 @@
               "cars": 1,
               "carNames": [
                 "デハ7001"
-              ]
+              ],
+              "img": "Bataden_7000"
             },
             {
               "id": "7002",
@@ -15561,7 +15561,8 @@
               "cars": 1,
               "carNames": [
                 "デハ7002"
-              ]
+              ],
+              "img": "Bataden_7000"
             },
             {
               "id": "7003",
@@ -15569,7 +15570,8 @@
               "cars": 1,
               "carNames": [
                 "デハ7003"
-              ]
+              ],
+              "img": "Bataden_7000"
             },
             {
               "id": "7004",
@@ -15577,9 +15579,11 @@
               "cars": 1,
               "carNames": [
                 "デハ7004"
-              ]
+              ],
+              "img": "Bataden_7000"
             }
-          ]
+          ],
+          "typeImg": "Bataden_7000"
         },
         {
           "type": "8000系",
@@ -15588,7 +15592,6 @@
             "一畑電車北松江線",
             "一畑電車大社線"
           ],
-          "notes": "1両編成。8001号は2025年3月、8002号は2025年10月に運転開始。",
           "items": [
             {
               "id": "8001",
@@ -15596,54 +15599,54 @@
               "cars": 1,
               "carNames": [
                 "デハ8001"
-              ]
+              ],
+              "img": "Bataden_8000"
             },
             {
               "id": "8002",
-              "name": "8002号車（台鉄ラッピング）",
+              "name": "8002号車",
               "cars": 1,
               "carNames": [
                 "デハ8002"
               ],
-              "notes": "台湾鉄路との友好協定によるラッピング。"
+              "img": "Bataden_8000"
             }
-          ]
+          ],
+          "typeImg": "Bataden_8000"
         },
         {
-          "type": "10000系（天叢雲）",
+          "type": "10000系",
           "family": "ichibata",
           "routeNames": [
             "一畑電車北松江線",
             "一畑電車大社線"
           ],
-          "notes": "2026年12月18日営業運転開始。2026年12月20日時点で運転開始が確認できるのは10001号車。10002号車は2両導入計画に含まれるが、同日時点の営業運転開始は確認できないため登録対象外。",
-          "couplingNotes": "公式発表では7000系・8000系との連結運行に対応。",
           "items": [
             {
               "id": "10001",
-              "name": "10001号車（天叢雲）",
+              "name": "10001号車",
               "cars": 1,
               "carNames": [
                 "デハ10001"
               ],
               "inServiceFrom": "2026-12-18",
-              "notes": "水戸岡鋭治デザイン。営業運転開始。"
+              "img": "Bataden_10000"
             }
-          ]
+          ],
+          "typeImg": "Bataden_10000"
         }
       ],
-      "formationNotes": {
-        "asOf": "2026-12-20",
-        "excludedRetired": [
-          "2104F（デハ2104・デハ2114、2026-01-12営業運転終了）"
-        ],
-        "plannedButNotConfirmedInService": [
-          "デハ10002"
-        ],
-        "couplingLimit": 2,
-        "imageNote": "編成画像は未指定。既存アプリの汎用 no-image 画像を使用する。"
-      },
-      "timetableValidityNote": "添付Excel内にダイヤ改正日・適用期間の記載がないため、有効期間は未設定。"
+      "timetableValidityNote": "添付Excel内にダイヤ改正日・適用期間の記載がないため、有効期間は未設定。",
+      "formationTypeImage": "Bataden_noimage",
+      "commonFormationIcon": "Bataden_noimage",
+      "stationNameDisplay": "halfwidth-katakana",
+      "destinationAliases": {
+        "電鉄出雲市": "出雲",
+        "出雲大社前": "大社",
+        "松江しんじ湖温泉": "松江",
+        "雲州平田": "平田",
+        "川跡": "川跡"
+      }
     }
   }
 }
