@@ -16145,9 +16145,23 @@ initRegionNavigation();
     try{if(color&&window.CSS?.supports?.('color',color))return color;}catch(e){}
     return fallback;
   }
+  // メインページから渡された「閲覧権限のある非公開路線」一覧。
+  // URLには路線IDを格納し、路線名変更の影響を受けにくくする。
+  const urlViewablePrivateRouteIds=new Set(
+    String(new URLSearchParams(window.location.search||'').get('viewRoutes')||'')
+      .split(',').map(value=>decodeURIComponentSafe(value.trim())).filter(Boolean)
+  );
+  function decodeURIComponentSafe(value){
+    try{return decodeURIComponent(value);}catch(e){return value;}
+  }
   function routeCanBeViewed(routeName){
-    try{return typeof window.appCanViewRoute==='function'&&window.appCanViewRoute(routeName)===true;}
-    catch(e){return false;}
+    try{
+      if(typeof window.appCanViewRoute==='function'&&window.appCanViewRoute(routeName)===true)return true;
+      const meta=ROUTE_REGISTRY?.[String(routeName||'').trim()];
+      const routeId=String(meta?.id||routeName||'').trim();
+      // URLリストはメインページ側で権限判定して生成する。公開路線は従来の判定を優先。
+      return !!routeId&&urlViewablePrivateRouteIds.has(routeId)&&meta?.access?.public!==true;
+    }catch(e){return false;}
   }
   function currentRouteJsonMeta(meta,dateKey=selectedDateKey){
     try{
@@ -19250,11 +19264,17 @@ initRegionNavigation();
     url.searchParams.set('mapMode','1');
     url.searchParams.set('returnTo',window.location.pathname.split('/').pop()||'mainpage.html');
     url.searchParams.set('returnQuery',window.location.search.replace(/^\?/,'').replace(/&/g,'&'));
-    // 地図の共有表示範囲がURLにある場合は、その範囲を引き継ぐ。
+    // 地図の共有表示範囲と、現在のユーザーが閲覧権限を持つ非公開路線を引き継ぐ。
     const currentParams=new URLSearchParams(window.location.search||'');
     for(const key of ['mapLat','mapLng','mapZoom']){
       if(currentParams.has(key))url.searchParams.set(key,currentParams.get(key));
     }
+    const viewablePrivateRouteIds=Object.entries(ROUTE_REGISTRY||{})
+      .filter(([routeName,meta])=>meta?.access?.public!==true&&routeCanBeViewed(routeName))
+      .map(([routeName,meta])=>String(meta?.id||routeName).trim())
+      .filter(Boolean);
+    if(viewablePrivateRouteIds.length)url.searchParams.set('viewRoutes',viewablePrivateRouteIds.join(','));
+    else url.searchParams.delete('viewRoutes');
     window.location.href=url.toString();
   });
   closeBtn.addEventListener('click',()=>{
