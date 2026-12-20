@@ -1539,6 +1539,29 @@ const ROUTE_REGISTRY={
     company:'JR東日本',
     access:{public:false,routeAdmins:[]},
   },
+  '山手線':{
+    id:'yamanote',
+    json:'https://minamikaze2700.github.io/Unyomatome/data/Yamanote_2026.json',
+    jsonLines:['山手線'],
+    diagramLayout:'circular',
+    range:'大崎～大崎', area:'JR東日本', storageRoot:'山手線', storageArea:null, company:'JR東日本',
+    access:{public:true,routeAdmins:[]}
+  },
+  '一畑電車北松江線':{
+    id:'ichibata-kitamatsue', mapOnly:true, jsonLines:['北松江線'], mapColor:'#e60012',
+    range:'電鉄出雲市～松江しんじ湖温泉', area:'中国', company:'一畑電車', storageRoot:'一畑電車',
+    access:{public:true,routeAdmins:[]}
+  },
+  '一畑電車大社線':{
+    id:'ichibata-taisha', mapOnly:true, jsonLines:['大社線'], mapColor:'#e60012',
+    range:'川跡～出雲大社前', area:'中国', company:'一畑電車', storageRoot:'一畑電車',
+    access:{public:true,routeAdmins:[]}
+  },
+  '三陸鉄道リアス線':{
+    id:'sanriku-rias', mapOnly:true, jsonLines:['リアス線'], mapColor:'#e60012',
+    range:'盛～久慈', area:'東北', company:'三陸鉄道', storageRoot:'三陸鉄道',
+    access:{public:true,routeAdmins:[]}
+  },
   '大阪環状線':{
     id:'osaka-loop',
     json:'https://minamikaze2700.github.io/Unyomatome/data/OsakaLoop_2025.json',
@@ -8228,14 +8251,15 @@ const JR_WEST_CORPORATE_COLOR='#0072bc';
 const FAST_TYPE_COLOR='#f39800';
 const REGION_DEFINITIONS={
   '北海道':[],
-  '東北':[],
+  '東北':[ {company:'三陸鉄道',routes:[{name:'三陸鉄道リアス線',id:'sanriku-rias'}]} ],
   '関東':[{
     company:'JR東日本',
     routes:[
       {name:'京浜東北・根岸線',id:'keihin-tohoku'},
       {name:'横浜線',id:'yokohama'},
       {name:'南武線',id:'nambu'},
-      {name:'内房線',id:'uchibo'}
+      {name:'内房線',id:'uchibo'},
+      {name:'山手線',id:'yamanote'}
     ]
   },{
     company:'東京メトロ',
@@ -8317,8 +8341,12 @@ const REGION_DEFINITIONS={
     ]
   },{
     company:'水島臨海鉄道',
+    routes:[{name:'水島臨海鉄道',id:'mizushima-rinkai'}]
+  },{
+    company:'一畑電車',
     routes:[
-      {name:'水島臨海鉄道',id:'mizushima-rinkai'}
+      {name:'一畑電車北松江線',id:'ichibata-kitamatsue'},
+      {name:'一畑電車大社線',id:'ichibata-taisha'}
     ]
   }],
   '四国':[ {
@@ -16740,12 +16768,15 @@ initRegionNavigation();
     if(bestSolution)for(const [index,point] of bestSolution.selected)resolved.set(normalizeStationName(stations[index]),point);
     return resolved;
   }
+  function isCircularMapRoute(routeInfo){
+    return routeInfo?.meta?.diagramLayout==='circular' || routeInfo?.meta?.circular===true;
+  }
   function createLineStationLookup(line,routeInfo,baseLookup){
     const lookup=new Map(baseLookup||[]);
     const stations=mapStationSequence(routeInfo,line,(Array.isArray(line?.stations)?line.stations:[]).map(stationNameOf).filter(Boolean));
     const paths=elementPathsForLine(line,routeInfo?.meta,routeInfo?.routeName||'');
     let automatic;
-    if(String(routeInfo?.routeName||'')==='大阪環状線'&&paths.some(path=>
+    if(isCircularMapRoute(routeInfo)&&paths.some(path=>
       Array.isArray(path?.coords)&&path.coords.length>=3&&coordinateDistance(path.coords[0],path.coords[path.coords.length-1])<=50
     )){
       // 環状線では駅順が線形データの始点をまたぐため、直線路線用の
@@ -17051,7 +17082,7 @@ initRegionNavigation();
     for(const path of paths){
       let pa=null,pb=null;
       if(Array.isArray(stationSequence)&&stationIndex>=0&&stationIndex+1<stationSequence.length
-        &&String(routeName||'')!=='大阪環状線'){
+        &&ROUTE_REGISTRY?.[routeName]?.diagramLayout!=='circular'){
         let pathCache=projectionCache.get(path);
         if(!pathCache){pathCache=new Map();projectionCache.set(path,pathCache);}
         const sequenceKey='ordered:'+stationSequence.map(normalizeStationName).join('|');
@@ -17063,13 +17094,15 @@ initRegionNavigation();
         pb=nearestStationProjection(b,path,lookup,projectionCache);
       }
       if(!pa||!pb)continue;
-      // 大阪環状線のKMLは大阪駅を始点・終点の両方に持つ閉ループ。
-      if(String(routeName||'')==='大阪環状線'&&path.length>0
+      // JSONで環状線として指定された路線は、線形データの閉ループ端点を
+      // 駅順の起点・終点として扱い、起終点間の線形も描画する。
+      if(ROUTE_REGISTRY?.[routeName]?.diagramLayout==='circular'&&path.length>0
         &&coordinateDistance(path.coords[0],path.coords[path.coords.length-1])<=50){
-        const aIsOsaka=normalizeStationName(a)===normalizeStationName('大阪');
-        const bIsOsaka=normalizeStationName(b)===normalizeStationName('大阪');
-        if(aIsOsaka&&pb.s>path.length/2)pa={...pa,s:path.length};
-        if(bIsOsaka&&pa.s>path.length/2)pb={...pb,s:path.length};
+        const lineStations=Array.isArray(lineDef?.stations)?lineDef.stations.map(stationNameOf):[];
+        const firstName=normalizeStationName(lineStations[0]||'');
+        const lastName=normalizeStationName(lineStations[lineStations.length-1]||'');
+        if(normalizeStationName(a)===firstName&&pb.s>path.length/2)pa={...pa,s:path.length};
+        if(normalizeStationName(b)===lastName&&pa.s>path.length/2)pb={...pb,s:path.length};
       }
       if(Math.abs(pa.s-pb.s)<30)continue;
       const score=pa.distance+pb.distance;
@@ -18045,7 +18078,7 @@ initRegionNavigation();
     for(const nameValue of wanted){
       const name=String(nameValue||'').trim();
       if(!name||existing.has(normalizeLineName(name)))continue;
-      const fallbackColor=String(meta?.company||'').includes('京急')||String(info?.routeName||'').includes('京急')?'#17b8eb':'#777777';
+      const fallbackColor=String(meta?.mapColor||'').trim()||(String(meta?.company||'').includes('京急')||String(info?.routeName||'').includes('京急')?'#17b8eb':'#777777');
       const line={name,stations:[],color:fallbackColor};
       if(elementPathsForLine(line,meta,info.routeName).length){
         additions.push({line,json:null});
@@ -19099,8 +19132,8 @@ initRegionNavigation();
       .map(info=>{
         const isKeikyu=['京急電鉄本線','京急電鉄大師線'].includes(String(info.routeName||''));
         const sourceLines=(info.lineDefs||[]).filter(entry=>String(entry?.line?.name||'').trim());
-        // 通常路線は従来どおり日付対応JSONが必要。京急だけは公開期間内ならKML線形を保険として使う。
-        if(!isKeikyu&&(!info.jsonSources?.length||!sourceLines.length))return null;
+        // 時刻表JSONが取得できない場合も、KMLに線形がある路線は地図に表示する。
+        // KMLフォールバックは路線ごとに線形の存在を確認するため、未収録路線は後段で除外される。
         const lineDefs=[...sourceLines,...appendKmlFallbackLineDefinitions({...info,lineDefs:sourceLines})]
           .filter(entry=>String(entry?.line?.name||'').trim());
         if(!lineDefs.length)return null;
