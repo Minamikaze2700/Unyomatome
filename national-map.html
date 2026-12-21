@@ -1717,13 +1717,14 @@ const ROUTE_REGISTRY={
     id:'jr-tokai-kansai',
     json:'https://minamikaze2700.github.io/Unyomatome/data/JR_Tokai_KansaiMain_2026.json',
     jsonLines:['関西本線'],
+    mapColor:'#f39700',
     range:'名古屋～亀山',
     area:'JR東海',
     storageRoot:'関西本線（名古屋～亀山）',
     storageArea:null,
     company:'JR東海',
     prescribedFormationRule:'common',
-    access:{public:false,routeAdmins:['2909D_Railways']},
+    access:{public:true,routeAdmins:['2909D_Railways']},
   },
   '御殿場線':{
     id:'jr-tokai-gotemba',
@@ -6952,9 +6953,27 @@ function getStationDirectionLabels(stationName){
   // mainOrder がない通常路線では、従来の路線方向定義を使用する。
   // 環状線は端点を持たないため、方向名だけを自動付与する。
   if(activeRouteMeta?.diagramLayout==='circular' && activeJson?.circular===true){
+    // JSONの主要地点を使い、各方向で近い主要地点を2つまで方面名にする。
+    // 駅情報カードの左右には circularStationContext の隣接2駅を表示する。
+    const layout=window.__circularRouteHelpers?.circularLayout?.();
+    const majors=(Array.isArray(activeJson?.circularMajorStations)?activeJson.circularMajorStations:[]).map(String);
+    const key=value=>String(value||'').replace(/駅$/,'').normalize('NFKC').replace(/[\s　]/g,'');
+    const ring=layout?.left?.length&&layout?.right?.length
+      ? [...layout.right,...layout.left.slice(1,-1).reverse()]:[];
+    const at=ring.findIndex(name=>key(name)===key(target));
+    const findMajor=step=>{
+      if(at<0||!ring.length||!majors.length)return '';
+      const found=[];
+      for(let n=1;n<ring.length&&found.length<2;n++){
+        const name=ring[(at+step*n+ring.length*2)%ring.length];
+        if(majors.some(value=>key(value)===key(name))&&!found.some(value=>key(value)===key(name)))found.push(name);
+      }
+      return found.join('・');
+    };
+    const upMajor=findMajor(-1),downMajor=findMajor(1);
     return {
-      up:`内回り${result.up?` ${result.up}`:''}`,
-      down:`外回り${result.down?` ${result.down}`:''}`
+      up:`内回り${upMajor?` ${upMajor}方面`:''}`,
+      down:`外回り${downMajor?` ${downMajor}方面`:''}`
     };
   }
   return result;
@@ -16187,8 +16206,10 @@ initRegionNavigation();
       if(typeof window.appCanViewRoute==='function'&&window.appCanViewRoute(routeName)===true)return true;
       const meta=ROUTE_REGISTRY?.[String(routeName||'').trim()];
       const routeId=String(meta?.id||routeName||'').trim();
-      // URLリストはメインページ側で権限判定して生成する。公開路線は従来の判定を優先。
-      return !!routeId&&urlViewablePrivateRouteIds.has(routeId)&&meta?.access?.public!==true;
+      // 公開路線はURLの閲覧権限リストに依存せず、常に地図へ表示する。
+      // 非公開路線のみメインページから渡された閲覧許可IDで判定する。
+      if(meta?.access?.public===true)return true;
+      return !!routeId&&urlViewablePrivateRouteIds.has(routeId);
     }catch(e){return false;}
   }
   function currentRouteJsonMeta(meta,dateKey=selectedDateKey){
