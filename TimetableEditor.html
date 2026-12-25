@@ -694,14 +694,16 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 .train-operation-item{position:relative;flex:0 0 236px;width:236px;height:48px;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;cursor:grab;overflow:visible;isolation:isolate;font:400 17px/1.05 Arial,"Noto Sans JP",Meiryo,sans-serif}
 .train-operation-item:active{cursor:grabbing}
 .train-operation-item.first,.train-operation-item.last{flex-basis:224px;width:224px}
+.train-operation-item.only{flex-basis:218px;width:218px}
 .train-operation-shape{position:absolute;inset:3px 0;z-index:0;background:transparent;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .train-operation-shape::after{content:"";position:absolute;inset:3px;background:var(--operation-bg,#808080);clip-path:inherit}
 .train-operation-item.first .train-operation-shape{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 60%,calc(100% - 14px) 100%,0 100%)}
 .train-operation-item.middle .train-operation-shape{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 60%,calc(100% - 14px) 100%,0 100%,14px 60%)}
 .train-operation-item.last .train-operation-shape{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 60%)}
-.train-operation-item.only .train-operation-shape{inset:3px 9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.train-operation-item.only .train-operation-shape{inset:3px 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .train-operation-copy{position:absolute;left:22px;right:20px;top:7px;bottom:7px;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;text-align:left;white-space:nowrap;pointer-events:none}
 .train-operation-item.first .train-operation-copy{left:10px}.train-operation-item.last .train-operation-copy{right:8px}
+.train-operation-item.only .train-operation-copy{left:13px;right:11px}
 .train-operation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;font-size:12px;font-weight:400}
 .train-operation-type{overflow:hidden;text-overflow:ellipsis}
 .train-operation-number{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
@@ -710,7 +712,6 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 
 .train-operation-item.selected{outline:2px solid #0d64c7;outline-offset:-1px;border-radius:5px;z-index:10!important}
 .train-operation-item.dragging{opacity:.4}
-.train-operation-item.op-linked .train-operation-shape::after{opacity:.65}
 .train-operation-item.op-drop-before::before,.train-operation-item.op-drop-after::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:#0d64c7;z-index:20;border-radius:2px}
 .train-operation-item.op-drop-before::before{left:0}.train-operation-item.op-drop-after::before{right:0}
 .op-placed-badge{display:inline-flex;align-items:center;font-size:10px;color:#304a40;border:1px solid #bccbc2;background:#f4f8f6;padding:1px 4px;border-radius:4px}
@@ -725,7 +726,7 @@ td.tt-cell.rect-train-selected.rect-bottom-edge{
 .tt-cell .visit-times-stack{display:flex;flex-direction:column;gap:1px;justify-content:center;}
 .tt-cell .visit-times-stack input.time-input{height:27px;min-height:25px;}
 
-@media(max-width:600px){.op-station-name{min-width:84px;max-width:104px}.train-operation-item{flex-basis:198px;width:198px}.train-operation-item.first,.train-operation-item.last{flex-basis:186px;width:186px}.train-operation-route{font-size:14px}.op-board-scroll{max-height:36vh}.op-bank-scroll{max-height:31vh}}
+@media(max-width:600px){.op-station-name{min-width:84px;max-width:104px}.train-operation-item{flex-basis:198px;width:198px}.train-operation-item.first,.train-operation-item.last{flex-basis:186px;width:186px}.train-operation-item.only{flex-basis:180px;width:180px}.train-operation-route{font-size:14px}.op-board-scroll{max-height:36vh}.op-bank-scroll{max-height:31vh}}
 
 </style>
 <style id="railway-diagram-ui-styles">
@@ -3567,7 +3568,7 @@ function handleExcelFileSelect(ev){
       }
       state.trains = newTrains;
       state.destinationAbbreviations={};
-      delete state.rawJson; delete state.sharedContainer; delete state.sharedKey; delete state.operationNext; delete state.operationOriginal; delete state.operationPlaced; delete state.formations; delete state.editorExtra; syncExtraDays();
+      delete state.rawJson; delete state.sharedContainer; delete state.sharedKey; delete state.operationNext; delete state.operationOriginal; delete state.operationPlaced; delete state.operationRowOrder; delete state.formations; delete state.editorExtra; syncExtraDays();
       clearPatternSelection();
       document.getElementById('routeNameInput').value = state.routeName;
       updateDirectionLabels();
@@ -3866,6 +3867,7 @@ function importMainpageJson(doc){
   if(!next.lines.length&&next.stations.length)next.lines.push({id:edUUID('line'),name:route,color:next.primaryColor,stationIds:next.stations.map(st=>st.id)});
   next.circular=json.circular===true;
   next.operationPlaced=edClone(edObj(edit.operationPlaced));
+  next.operationRowOrder={};
   const trainTypes=new Set([...Object.keys(edObj(json.typeColors)),...edList(edit.trainTypes).map(t=>t.name)]);
   const observation=new Map(),observedTypes=new Set();
   const observe=(type,dir,name,isStop)=>{
@@ -3934,6 +3936,11 @@ function importMainpageJson(doc){
       for(let i=1;i<ids.length;i++)if(ids[i-1]&&ids[i]&&ids[i-1]!==ids[i]&&!links[ids[i-1]]&&!Object.values(links).includes(ids[i]))links[ids[i-1]]=ids[i];
     }
     next.operationNext[day]=links;
+    const savedOrder=edit.operationRowOrder?.[day];
+    if(Array.isArray(savedOrder)){
+      const restored=savedOrder.map(row=>edList(row).map(id=>aliases.get(edText(id))?.id).filter(Boolean)).filter(row=>row.length);
+      if(restored.length||!chains.length)next.operationRowOrder[day]=restored;
+    }
   }
   for(const name of trainTypes.size?trainTypes:['普通']){
     const old=edList(edit.trainTypes).find(t=>t.name===name);
@@ -4112,7 +4119,7 @@ function buildMainpageJson(){
   }
   const out={...raw,routeName:state.routeName,operator:state.operator||'',routeColor:state.primaryColor,
     noTrainTypes:!!state.noTrainTypes,noTrainNumbers:!!state.noTrainNumbers,circular:!!state.circular,lines,typeColors,typeShortMap,diagram:makeMainpageDiagram(),trains,operationChains,formations,vehicleToFormation,defaultTrainImages:imageMap,
-    _timetableEditor:{version:6,destinationAbbreviations:edClone(edObj(state.destinationAbbreviations)),operationPlaced:edClone(state.operationPlaced||{}),visitTrainIds:Object.fromEntries(edDayKeys().map(day=>[day,edEntries(day).filter(({tr})=>edHasVisits(tr)).map(({tr})=>tr.id)])),stationRows:state.stations.map((s,index)=>({index,name:s.name,nameEn:s.nameEn||'',showBothTimes:!!s.showBothTimes})),trainTypes:state.trainTypes.map(({name,shortName,color,stopModes})=>({name,shortName,color,stopModes})),showOriginRow:state.showOriginRow,showTerminusRow:state.showTerminusRow,trainImageOverrides}};
+    _timetableEditor:{version:7,destinationAbbreviations:edClone(edObj(state.destinationAbbreviations)),operationPlaced:edClone(state.operationPlaced||{}),operationRowOrder:edClone(state.operationRowOrder||{}),visitTrainIds:Object.fromEntries(edDayKeys().map(day=>[day,edEntries(day).filter(({tr})=>edHasVisits(tr)).map(({tr})=>tr.id)])),stationRows:state.stations.map((s,index)=>({index,name:s.name,nameEn:s.nameEn||'',showBothTimes:!!s.showBothTimes})),trainTypes:state.trainTypes.map(({name,shortName,color,stopModes})=>({name,shortName,color,stopModes})),showOriginRow:state.showOriginRow,showTerminusRow:state.showTerminusRow,trainImageOverrides}};
   if(state.sharedContainer&&state.sharedKey){const container=edClone(state.sharedContainer);container.routes[state.sharedKey]=out;return container;}
   return out;
 }
@@ -4148,6 +4155,7 @@ function operationChainIds(day,entries=edEntries(day),links=operationLinks(day))
 }
 function unlinkDeletedTrain(day,id){
   if(state.operationPlaced?.[day])state.operationPlaced[day]=state.operationPlaced[day].filter(x=>x!==id);
+  if(state.operationRowOrder?.[day])state.operationRowOrder[day]=state.operationRowOrder[day].map(row=>row.filter(x=>x!==id)).filter(row=>row.length);
   const links=operationLinks(day);delete links[id];
   for(const a of Object.keys(links))if(links[a]===id)delete links[a];
   if(state.operationOriginal?.[day])state.operationOriginal[day]=state.operationOriginal[day].map(chain=>edList(chain).filter(entry=>edText(typeof entry==='object'?(entry.id??entry.trainId??entry.uid??entry.no??entry.trainNo):entry)!==id)).filter(chain=>chain.length);
@@ -4358,18 +4366,59 @@ function edWrapCircularEvents(events,count,splitName,yPositions=null){
   return out;
 }
 
-/* mainpage型の運用ピース。上段は配置済み、下段は選択方向の全列車。 */
+/* mainpage型の運用ピース。上段は配置済み、下段は選択方向の未配置列車のみ。 */
 let opDir='上り',opDragId='',opPickedId='',opDetailsOpen=false;
 function opPlaced(day){
   state.operationPlaced ||= {};
   return state.operationPlaced[day] ||= [];
 }
-function opAllChains(day,entries=edEntries(day),journeys=null){
+// 運用一覧の縦の順番は各曜日ごとに保持し、行内の時刻順とは別に管理する。
+function opRowHistory(day){
+  state.operationRowOrder ||= {};
+  if(!Array.isArray(state.operationRowOrder[day])){
+    const original=state.operationOriginal?.[day];
+    const rows=Array.isArray(original)?original.map(row=>edList(row).map(opOriginalEntryId).filter(Boolean)).filter(row=>row.length):operationChainIds(day);
+    const seen=new Set(rows.flat());
+    for(const id of opPlaced(day))if(!seen.has(id)){rows.push([id]);seen.add(id);}
+    state.operationRowOrder[day]=rows;
+  }
+  return state.operationRowOrder[day];
+}
+function opStableRows(day,chains,options={}){
+  const oldRows=opRowHistory(day),prior=new Map();
+  oldRows.forEach((row,index)=>row.forEach((id,pos)=>{if(!prior.has(id))prior.set(id,{index,pos});}));
+  const targetIndex=prior.get(options.targetId)?.index;
+  const ranked=chains.map((chain,index)=>{
+    // 既存行のいずれかと重なる列車を基準にする。移動先の行を優先し、
+    // 先頭列車が変わったり、別の行の列車を追加したりしても行自体は移動しない。
+    const overlap=new Map();
+    for(const id of chain){
+      const old=prior.get(id);if(!old)continue;
+      const row=overlap.get(old.index)||{count:0,pos:Infinity};
+      row.count++;row.pos=Math.min(row.pos,old.pos);overlap.set(old.index,row);
+    }
+    let rank=Infinity,pos=Infinity,best=-1;
+    if(chain.length===1&&chain[0]===options.newRowId)return {chain,index,rank,pos};
+    if(targetIndex!==undefined&&chain.includes(options.targetId)){
+      rank=targetIndex;pos=overlap.get(rank)?.pos??0;
+    }else for(const [row,info] of overlap){
+      if(info.count>best||(info.count===best&&row<rank)){
+        rank=row;pos=info.pos;best=info.count;
+      }
+    }
+    return {chain,index,rank,pos};
+  });
+  const ordered=ranked.sort((a,b)=>(a.rank-b.rank)||(a.pos-b.pos)||a.index-b.index).map(row=>row.chain);
+  state.operationRowOrder[day]=ordered.map(row=>row.slice());
+  return ordered;
+}
+function opAllChains(day,entries=edEntries(day),journeys=null,options={}){
+  opRowHistory(day);
   const linked=operationChainIds(day,entries);
   const chains=linked.length?opNormalizeExistingChains(day,linked,entries,journeys):linked;
   const used=new Set(chains.flat()),valid=new Set(entries.map(e=>e.tr.id));
   for(const id of opPlaced(day))if(valid.has(id)&&!used.has(id)){chains.push([id]);used.add(id);}
-  return chains;
+  return opStableRows(day,chains,options);
 }
 function opTime(value){const m=String(value||'').match(/^(\d{1,2}):(\d{2})/);if(!m)return Infinity;const h=Number(m[1]);return h*60+Number(m[2])+(h<3?1440:0);}
 // 営業日の午前3時を境に、秒も含めて運転時刻の前後・重複を比較する。
@@ -4444,7 +4493,14 @@ function opNormalizeExistingChains(day,chains,entries,journeys){
   }
   return result;
 }
-function opStationShort(name){return Array.from(destinationAbbreviation(name)||edText(name)).slice(0,2).join('');}
+function opStationShort(name,abbreviation=destinationAbbreviation(name)){return Array.from(abbreviation||edText(name)).slice(0,2).join('');}
+function opSearchText(value){return edText(value).normalize('NFKC').toLowerCase();}
+function opSearchTimes(value){
+  const time=edText(value),m=time.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if(!m)return [time];
+  const hh=m[1].padStart(2,'0'),mm=m[2],ss=m[3];
+  return [time,hh+':'+mm,hh+mm,...(ss?[hh+mm+ss]:[])];
+}
 let opViewCache=null;
 function makeOpView(){
   const entries=edEntries(opDay),byId=new Map(entries.map(e=>[e.tr.id,e]));
@@ -4452,9 +4508,16 @@ function makeOpView(){
   const chains=opAllChains(opDay,entries,journeys),linkedIds=new Set(chains.flat());
   const types=new Map(state.trainTypes.map(type=>[type.name,type]));
   const stationNames=new Set([...state.stations.map(st=>st.name),...[...journeys.values()].flatMap(j=>[j.start,j.dest])]);
-  const shortNames=new Map([...stationNames].map(name=>[name,opStationShort(name)]));
+  const aliases=new Map([...stationNames].map(name=>[name,destinationAbbreviation(name)]));
+  const shortNames=new Map([...stationNames].map(name=>[name,opStationShort(name,aliases.get(name))]));
   const labels=new Map(entries.map((entry,index)=>{const {tr,dir}=entry,j=journeys.get(tr.id);return [tr.id,[tr.no||'列車'+(index+1),dir,tr.type,j.start+' → '+j.dest,j.startTime].filter(Boolean).join(' ｜ ')];}));
-  return {state,day:opDay,entries,byId,chains,linkedIds,journeys,types,shortNames,labels};
+  // 検索用の文字列だけに、正式駅名・設定された略称・図形の表示略称・発着時刻の別表記を加える。
+  const searchTexts=new Map(entries.map(({tr})=>{
+    const j=journeys.get(tr.id);
+    const names=[j.start,j.dest].flatMap(name=>[name,aliases.get(name),shortNames.get(name)]);
+    return [tr.id,opSearchText([labels.get(tr.id),...names,...opSearchTimes(j.startTime),...opSearchTimes(j.endTime)].filter(Boolean).join(' '))];
+  }));
+  return {state,day:opDay,entries,byId,chains,linkedIds,journeys,types,shortNames,labels,searchTexts};
 }
 function getOpView(){return opViewCache?.state===state&&opViewCache.day===opDay?opViewCache:(opViewCache=makeOpView());}
 function operationForeground(color){
@@ -4465,11 +4528,10 @@ function operationForeground(color){
 function opCard(entry,shape='middle',bank=false,index=0,view=getOpView()){
   const tr=entry.tr,journey=view.journeys.get(tr.id),type=view.types.get(tr.type);
   const title=[tr.no||'列車'+(index+1),entry.dir,tr.type,journey.start,journey.startTime,'→',journey.dest,journey.endTime].filter(Boolean).join(' ');
-  const linked=bank&&view.linkedIds.has(tr.id);
   const background=normalizeHex(type?.color,state.primaryColor||'#808080'),foreground=operationForeground(background);
   const shortName=name=>view.shortNames.get(name)||edText(name).slice(0,2);
-  return `<button class="train-operation-item ${shape} ${opTrainId===tr.id?'selected':''} ${linked?'op-linked':''}" type="button" draggable="true" data-op-id="${esc(tr.id)}" style="--operation-bg:${esc(background)};--operation-foreground:${esc(foreground)};color:${esc(foreground)};z-index:${index+1}" title="${esc(title)}" aria-label="${esc(title)}" onclick="selectOpCard(this.dataset.opId)" ondragstart="startOpDrag(event,this.dataset.opId)" ondragend="finishOpDrag(event)" ${bank?'':'ondragover="overOpCard(event,this)" ondragleave="leaveOpCard(this)" ondrop="dropOnOpCard(event,this)"'}>
-      <span class="train-operation-shape"></span><span class="train-operation-copy"><span class="train-operation-head"><span class="train-operation-type">${state.noTrainTypes?'':esc(type?.shortName||tr.type)}</span><span class="train-operation-number">${esc((linked?'✓ ':'')+(state.noTrainNumbers?'':tr.no||''))}</span></span><span class="train-operation-route">${esc([shortName(journey.start),journey.startTime||'--:--','—',shortName(journey.dest),journey.endTime||'--:--'].join(' '))}</span></span></button>`;
+  return `<button class="train-operation-item ${shape}  ${opTrainId===tr.id?'selected':''}" type="button" draggable="true" data-op-id="${esc(tr.id)}" style="--operation-bg:${esc(background)};--operation-foreground:${esc(foreground)};color:${esc(foreground)};z-index:${index+1}" title="${esc(title)}" aria-label="${esc(title)}" onclick="selectOpCard(this.dataset.opId)" ondragstart="startOpDrag(event,this.dataset.opId)" ondragend="finishOpDrag(event)" ${bank?'':'ondragover="overOpCard(event,this)" ondragleave="leaveOpCard(this)" ondrop="dropOnOpCard(event,this)"'}>
+      <span class="train-operation-shape"></span><span class="train-operation-copy"><span class="train-operation-head"><span class="train-operation-type">${state.noTrainTypes?'':esc(type?.shortName||tr.type)}</span><span class="train-operation-number">${esc(state.noTrainNumbers?'':tr.no||'')}</span></span><span class="train-operation-route">${esc([shortName(journey.start),journey.startTime||'--:--','—',shortName(journey.dest),journey.endTime||'--:--'].join(' '))}</span></span></button>`;
 }
 function opGroupRows(items,stationOf,dir=opDir){
   const map=new Map();
@@ -4482,13 +4544,13 @@ function selectOpCard(id){
   opTrainId=id;opPickedId=id;renderOperationsSettings();
 }
 function switchOpDirection(dir){
-  opDir=dir;opFilter='';opPickedId='';
+  opDir=dir;opPickedId='';
   // 上の運用一覧のDOMを再構築しない。下段だけ切り替える。
   const bank=document.getElementById('opBankGrid');
   if(!bank){renderOperationsSettings();return;}
   const view=getOpView();
-  const count=document.getElementById('opBankCount');if(count)count.textContent='列車ピース（'+view.entries.filter(e=>e.dir===dir).length+'本）';
-  const search=document.getElementById('opBankSearch');if(search)search.value='';
+  const count=document.getElementById('opBankCount');if(count)count.textContent='列車ピース（'+opBankEntries(view,dir).length+'本）';
+  const search=document.getElementById('opBankSearch');if(search)search.value=opFilter;
   for(const [id,d] of [['opBankUp','上り'],['opBankDown','下り']]){
     const btn=document.getElementById(id);if(btn){btn.classList.toggle('active',d===dir);btn.setAttribute('aria-pressed',String(d===dir));}
   }
@@ -4525,7 +4587,7 @@ function showOpConnectionNotice(message){
   el.textContent=message;el.hidden=false;
   setTimeout(()=>{if(el.textContent===message){el.hidden=true;el.textContent='';}},3000);
 }
-function opCommitLinks(links,placed,selected,connectionIds=[],day=opDay){
+function opCommitLinks(links,placed,selected,connectionIds=[],day=opDay,rowOptions={}){
   const entries=edEntries(day),valid=new Set(entries.map(e=>e.tr.id));
   const targets=new Set();for(const [a,b] of Object.entries(links)){if(!valid.has(a)||!valid.has(b)||a===b||targets.has(b)){alert('運用の連結が不正です。');return false;}targets.add(b);}
   const checked=new Set();for(const a of Object.keys(links)){let id=a;const seen=new Set();while(links[id]&&!checked.has(id)){if(seen.has(id)){alert('運用が循環するため連結できません。');return false;}seen.add(id);id=links[id];}for(const visited of seen)checked.add(visited);}
@@ -4542,8 +4604,11 @@ function opCommitLinks(links,placed,selected,connectionIds=[],day=opDay){
     }
   }
   if(opExternalReferences(day)&&!confirm('この曜日の運用には他路線の列車参照があります。編集すると外部参照が解除されます。続行しますか？')){renderOperationsSettings();return false;}
+  // 変更前の表示順を保持したまま新しい連結を登録する。
+  opRowHistory(day);
   state.operationNext[day]=links;state.operationPlaced ||= {};state.operationPlaced[day]=[...new Set(placed)].filter(id=>valid.has(id));
   if(state.operationOriginal)delete state.operationOriginal[day];
+  opAllChains(day,entries,null,{targetId:connectionIds.length?selected:'',...rowOptions});
   opTrainId=selected||opTrainId;opPickedId='';renderOperationsSettings();return true;
 }
 function opDetach(links,id){
@@ -4571,8 +4636,10 @@ function insertOpPiece(id,target,where){
 function placeOpPiece(id){
   if(!edEntries(opDay).some(e=>e.tr.id===id))return;
   const links=Object.assign(Object.create(null),operationLinks(opDay)),placed=[...opPlaced(opDay)];
+  // 既に単独運用になっている場合、もう一度単独配置しても行は移動しない。
+  if(placed.includes(id)&&!links[id]&&!Object.values(links).includes(id)){opTrainId=id;renderOperationsSettings();return;}
   const {p,n}=opDetach(links,id);if(p)placed.push(p);if(n)placed.push(n);
-  opCommitLinks(links,[...placed,id],id);
+  opCommitLinks(links,[...placed,id],id,[],opDay,{newRowId:id});
 }
 function returnOpPiece(id){
   const current=operationLinks(opDay),currentPlaced=opPlaced(opDay);
@@ -4596,9 +4663,13 @@ function dropOpZone(event,el,kind){
 function filterOperationTrains(value){
   opFilter=value;const bank=document.getElementById('opBankGrid');if(bank)bank.innerHTML=renderOpBank();
 }
+function opBankEntries(view=getOpView(),dir=opDir){
+  // 運用一覧へ配置された列車（単独配置も含む）は、下段に重複表示しない。
+  return view.entries.filter(e=>e.dir===dir&&!view.linkedIds.has(e.tr.id));
+}
 function renderOpBank(view=getOpView()){
-  const search=opFilter.toLowerCase();
-  const filtered=view.entries.filter(e=>e.dir===opDir&&(!search||view.labels.get(e.tr.id).toLowerCase().includes(search)));
+  const terms=opSearchText(opFilter).split(/\s+/).filter(Boolean);
+  const filtered=opBankEntries(view).filter(e=>terms.every(term=>view.searchTexts.get(e.tr.id).includes(term)));
   const groups=opGroupRows(filtered,e=>view.journeys.get(e.tr.id).start);
   return groups.map(([station,items])=>`<div class="op-station-name">${esc(station)}</div><div class="op-station-lane">${items.sort((a,b)=>opPreciseTime(view.journeys.get(a.tr.id).startTime)-opPreciseTime(view.journeys.get(b.tr.id).startTime)).map((entry,i)=>opCard(entry,'middle',true,i,view)).join('')}</div>`).join('')||'<div class="op-station-name">列車なし</div><div class="op-station-lane"><span class="extra-note">該当する列車がありません。</span></div>';
 }
@@ -4612,9 +4683,8 @@ function renderOperationsSettings(){
   if(!byId.has(opTrainId))opTrainId='';
   const active=byId.get(opTrainId);
   const links=operationLinks(opDay),prev=Object.keys(links).find(k=>links[k]===opTrainId)||'',next=links[opTrainId]||'';
-  const selectedDirEntries=entries.filter(e=>e.dir===opDir);
-  const orderedChains=chains.slice().sort((a,b)=>opPreciseTime(journeys.get(a[0]).startTime)-opPreciseTime(journeys.get(b[0]).startTime));
-  const board=orderedChains.map(chain=>`<div class="op-station-lane" data-chain-end="${esc(chain.at(-1))}" ondragover="overOpZone(event,this)" ondragleave="this.classList.remove('op-drop-over')" ondrop="dropOpZone(event,this,'append')"><div class="op-chain">${chain.map((id,i)=>opCard(byId.get(id),chain.length===1?'only':i===0?'first':i===chain.length-1?'last':'middle',false,i,view)).join('')}</div><div class="op-empty-slot" aria-label="運用末尾のドロップ領域"></div></div>`).join('')
+  const selectedDirEntries=opBankEntries(view);
+  const board=chains.map(chain=>`<div class="op-station-lane" data-chain-end="${esc(chain.at(-1))}" ondragover="overOpZone(event,this)" ondragleave="this.classList.remove('op-drop-over')" ondrop="dropOpZone(event,this,'append')"><div class="op-chain">${chain.map((id,i)=>opCard(byId.get(id),chain.length===1?'only':i===0?'first':i===chain.length-1?'last':'middle',false,i,view)).join('')}</div><div class="op-empty-slot" aria-label="運用末尾のドロップ領域"></div></div>`).join('')
     + '<div class="op-station-lane op-new-lane" ondragover="overOpZone(event,this)" ondragleave="this.classList.remove(\'op-drop-over\')" ondrop="dropOpZone(event,this,\'place\')"><div class="op-empty-slot" aria-label="新しい運用のドロップ領域"></div></div>';
 
   const detailRows=formationRows();
@@ -4629,7 +4699,7 @@ function renderOperationsSettings(){
       <button class="op-anchor-zone" ondragover="overOpZone(event,this)" ondragleave="this.classList.remove('op-drop-over')" ondrop="dropOpZone(event,this,'after')" onclick="opDetailsOpen=true;renderOperationsSettings();document.querySelector('select[aria-label=次の列車]')?.focus()">選択列車の後に接続</button>
       <button class="btn-pill" onclick="placeOpPiece(opTrainId)">単独配置</button><button class="btn-pill" onclick="returnOpPiece(opTrainId)">未配置に戻す</button>`:''}</div>
     <div id="opBoard" class="op-board-scroll"><div class="op-chain-grid">${board}</div></div></div>
-    <div class="card-box"><div class="op-puzzle-toolbar"><h3 id="opBankCount">列車ピース（${selectedDirEntries.length}本）</h3><div class="op-dir-toggle" role="group" aria-label="方面切替"><button id="opBankUp" class="${opDir==='上り'?'active':''}" aria-pressed="${opDir==='上り'}" onclick="switchOpDirection('上り')">上り方面</button><button id="opBankDown" class="${opDir==='下り'?'active':''}" aria-pressed="${opDir==='下り'}" onclick="switchOpDirection('下り')">下り方面</button></div><input id="opBankSearch" type="search" value="${esc(opFilter)}" placeholder="列番・駅名・種別を検索" oninput="filterOperationTrains(this.value)"><span class="extra-note">✓：配置済み</span></div>
+    <div class="card-box"><div class="op-puzzle-toolbar"><h3 id="opBankCount">列車ピース（${selectedDirEntries.length}本）</h3><div class="op-dir-toggle" role="group" aria-label="方面切替"><button id="opBankUp" class="${opDir==='上り'?'active':''}" aria-pressed="${opDir==='上り'}" onclick="switchOpDirection('上り')">上り方面</button><button id="opBankDown" class="${opDir==='下り'?'active':''}" aria-pressed="${opDir==='下り'}" onclick="switchOpDirection('下り')">下り方面</button></div><input id="opBankSearch" type="search" value="${esc(opFilter)}" placeholder="列番・駅名・種別・時刻を検索" oninput="filterOperationTrains(this.value)"></div>
     <div id="opBank" class="op-bank-scroll" ondragover="overOpZone(event,this)" ondragleave="leaveOpBank(event,this)" ondrop="dropOpZone(event,this,'return')"><div id="opBankGrid" class="op-station-grid">${renderOpBank(view)}</div></div></div>
     ${active?`<details class="op-details" ${opDetailsOpen?'open':''} ontoggle="opDetailsOpen=this.open"><summary>選択列車の詳細・接続設定</summary><div class="extra-fields">
       <label class="field">前の列車<select aria-label="前の列車" onchange="setOperationLink(opDay,opTrainId,this.value,'prev')"><option value="">なし</option>${allOptions(prev)}</select></label>
