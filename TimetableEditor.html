@@ -3892,7 +3892,12 @@ function importMainpageJson(doc){
         prescribedFormation:edText(raw.prescribedFormation||raw.prescribedFormationName),defaultImage:edText(edit.trainImageOverrides?.[day]?.[id]|| (edText(raw.service).startsWith('editor-image:')?json.defaultTrainImages?.[raw.service]:'')),raw:edClone(raw),importedNo:no};
       if(visitMode)tr.visitStops=edClone(raw.stops);
       const known=raw.stops.filter(st=>stationByName.has(edText(st?.station)));
-      const first=raw.stops[0],last=raw.stops[raw.stops.length-1];
+      let first=raw.stops[0],last=raw.stops[raw.stops.length-1];
+      // 路線外の端駅も停車配列の先頭・末尾だけでなく時刻順から判定する。
+      if(first&&last&&Number.isFinite(edStopChronologicalTime(first))&&Number.isFinite(edStopChronologicalTime(last))){
+        const chronological=edChronologicalTimedStops(raw.stops);
+        first=chronological[0]||first;last=chronological.at(-1)||last;
+      }
       if(first&&!stationByName.has(edText(first.station))){tr.originStation=edText(first.station);tr.originTime=edTime(first.departure||first.time||first.arrival);next.showOriginRow=true;}
       if(last&&last!==first&&!stationByName.has(edText(last.station))){tr.terminusStation=edText(last.station);tr.terminusTime=edTime(last.arrival||last.time||last.departure);next.showTerminusRow=true;}
       for(let i=0;i<known.length;i++){
@@ -3977,24 +3982,20 @@ function exportTrain(tr,dir,lines,day,imageMap){
   const validStation=new Set(state.stations.map(s=>s.name).filter(Boolean));
   const originallyKnown=new Set(edList(state.rawJson?.lines).flatMap(l=>edList(l.stations).map(edStationName)));
   const display=getDisplayStations(dir).map(s=>s.name).filter(Boolean);
-  const timed=display.filter(n=>edText(tr.times?.[n]?.arr)||edText(tr.times?.[n]?.dep));
+  const timed=edHasVisits(tr)?display.filter(n=>edText(tr.times?.[n]?.arr)||edText(tr.times?.[n]?.dep)):edTrainTimedStops(tr,display).map(stop=>stop.station);
   const timedSet=new Set(timed);
   const rawByName=new Map(rawStops.map(st=>[edText(st.station),st]));
-  // 元の停車順を保ちつつ、編集で新しく入力した駅も時刻表順で取り込む。
-  const existingTimed=rawStops.map(st=>edText(st.station)).filter(n=>timedSet.has(n));
-  const newTimes=timed.filter(n=>!existingTimed.includes(n));
-  let order=existingTimed.length&&!newTimes.length?existingTimed:timed;
+  // 新規・編集済みの列車も実際の時刻順で停車順を決め、元の並びで一致する場合は通過駅等を保持。
+  const matches=source=>{const existing=source.map(st=>edText(st.station)).filter(n=>timedSet.has(n));return timed.length>0&&existing.length===timed.length&&existing.every((name,i)=>name===timed[i]);};
+  const rawOrdered=matches(rawStops)?rawStops:matches(rawStops.slice().reverse())?rawStops.slice().reverse():null;
   let route=[];
-  for(const n of order){
-    if(!route.length)route.push(n);
-    else route.push(...edPathBetween(route[route.length-1],n,dir,lines).slice(1));
-  }
-  if(existingTimed.length&&!newTimes.length){
-    const first=rawStops.findIndex(st=>st.station===order[0]);
-    const last=rawStops.findLastIndex(st=>st.station===order[order.length-1]);
-    if(first>=0&&last>=first){
-      const fromRaw=rawStops.map(st=>edText(st.station)).filter(n=>validStation.has(n)||(!originallyKnown.has(n)&&(n!==rawStops[0]?.station||tr.originStation===n)&&(n!==rawStops.at(-1)?.station||tr.terminusStation===n)));
-      // 読み込んだ時刻なし停車情報・外部線区の中間駅を保持する。
+  if(!edHasVisits(tr)){
+    for(const n of timed){
+      if(!route.length)route.push(n);
+      else route.push(...edPathBetween(route[route.length-1],n,dir,lines).slice(1));
+    }
+    if(rawOrdered){
+      const fromRaw=rawOrdered.map(st=>edText(st.station)).filter(n=>validStation.has(n)||(!originallyKnown.has(n)&&(n!==rawOrdered[0]?.station||tr.originStation===n)&&(n!==rawOrdered.at(-1)?.station||tr.terminusStation===n)));
       if(fromRaw.length)route=fromRaw;
     }
   }
@@ -4024,8 +4025,7 @@ function exportTrain(tr,dir,lines,day,imageMap){
   }
   // タイムテーブル外部の停車データは、読込時の端駅欄で扱えないものだけ維持。
   if(!stops.length&&rawStops.length&&!validStation.size)stops.push(...rawStops);
-  const timedStops=stops.filter(s=>s.arrival||s.departure||s.time);
-  const first=timedStops[0],last=timedStops[timedStops.length-1];
+  const journey=edJourneyFromTimedStops(edChronologicalTimedStops(stops));
   const assigned=edText(tr.prescribedFormation);
   const formation=formationRows().find(r=>edText(r.item.formation||r.item.id||r.item.name)===assigned);
   const carCount=Number(tr.cars)||2;
@@ -4034,7 +4034,7 @@ function exportTrain(tr,dir,lines,day,imageMap){
     return stops.some((s,i)=>i>0&&names.has(s.station)&&names.has(stops[i-1].station));
   }).map(l=>l.name);
   const result={...raw,id:edText(tr.id),type:state.noTrainTypes?'':edText(tr.type),direction:dir,cars:carCount,stops,
-    servedLineNames:servedLineNames.length?servedLineNames:edList(raw.servedLineNames),start:edText(first?.station),startTime:edText(first?.departure||first?.arrival||first?.time),dest:edText(last?.station),endTime:edText(last?.arrival||last?.departure||last?.time)};
+    servedLineNames:servedLineNames.length?servedLineNames:edList(raw.servedLineNames),...journey};
   if(!state.noTrainNumbers&&edText(tr.no))result.no=edText(tr.no);
   else if(!state.noTrainNumbers||!tr.raw){delete result.no;delete result.trainNo;}
   if(assigned){result.prescribedFormation=assigned;if(formation)result.formationType=edText(formation.group.type);}
@@ -4207,17 +4207,62 @@ function edSyncVisitSummary(tr){
   });
 }
 
-function edTrainJourney(entry,orderedStationNames=null){
-  const {tr,dir}=entry;
-  if(edHasVisits(tr)){
-    const timed=tr.visitStops.filter(s=>s.arrival||s.departure||s.time);
-    const a=timed[0]||tr.visitStops[0]||{},b=timed.at(-1)||tr.visitStops.at(-1)||{};
-    return {start:edText(a.station)||'未入力',dest:edText(b.station)||'未入力',startTime:edText(a.departure||a.time||a.arrival),endTime:edText(b.arrival||b.time||b.departure)};
+// 運用の始発・終着は駅の表示順（上下方向）ではなく、その列車の実際の時刻で決める。
+function edStopChronologicalTime(stop){
+  return Math.min(opPreciseTime(stop?.arrival),opPreciseTime(stop?.departure),opPreciseTime(stop?.time));
+}
+function edChronologicalTimedStops(stops){
+  const rows=edList(stops).filter(stop=>edText(stop?.station)&&(edText(stop?.arrival)||edText(stop?.departure)||edText(stop?.time)))
+    .map((stop,index)=>({stop,index,time:edStopChronologicalTime(stop)}));
+  // 元の停車順が午前3時（営業日境界）をまたぐ場合は、次の営業日側へ連続して走る列車。
+  // 02時台→03時台などを逆行と見なさず、既存の正しい停車順を保持する。
+  let previous=-Infinity,offset=0,continuous=true;
+  for(const {time} of rows){
+    if(!Number.isFinite(time)){continuous=false;break;}
+    if(time+offset<previous){
+      if(offset===0&&previous>=86400&&time>=3*3600&&time<6*3600&&time+86400-previous>=0&&time+86400-previous<=3*3600)offset=86400;
+      else {continuous=false;break;}
+    }
+    previous=time+offset;
   }
-  const seq=(orderedStationNames||getDisplayStations(dir).map(s=>s.name)).filter(n=>tr.times?.[n]?.arr||tr.times?.[n]?.dep);
-  return {start:tr.originStation||seq[0]||'未入力',dest:tr.terminusStation||seq.at(-1)||'未入力',
-    startTime:tr.originTime||tr.times?.[seq[0]]?.dep||tr.times?.[seq[0]]?.arr||'',
-    endTime:tr.terminusTime||tr.times?.[seq.at(-1)]?.arr||tr.times?.[seq.at(-1)]?.dep||''};
+  if(continuous)return rows.map(row=>row.stop);
+  return rows.sort((a,b)=>(a.time-b.time)||a.index-b.index).map(row=>row.stop);
+}
+function edTrainTimedStops(tr,stationNames){
+  // 同時刻の停車駅は読込時の停車順を優先し、新規列車では時刻表順を使う。
+  const allowed=new Set(stationNames.filter(Boolean));
+  const names=[...new Set([...edList(tr.raw?.stops).map(stop=>edText(stop?.station)).filter(name=>allowed.has(name)),...allowed])];
+  return edChronologicalTimedStops(names.map(station=>({station,arrival:edText(tr.times?.[station]?.arr),departure:edText(tr.times?.[station]?.dep)})));
+}
+function edJourneyFromTimedStops(stops){
+  const a=stops[0]||{},b=stops.at(-1)||{};
+  return {start:edText(a.station),dest:edText(b.station),startTime:edText(a.departure||a.time||a.arrival),endTime:edText(b.arrival||b.time||b.departure)};
+}
+function edTrainJourney(entry,orderedStationNames=null){
+  const {tr,dir,day}=entry;
+  if(edHasVisits(tr)){
+    // 同じ駅に複数回停車する列車も、駅名でまとめず各停車の発着時刻を比較する。
+    const timed=edChronologicalTimedStops(tr.visitStops),journey=edJourneyFromTimedStops(timed);
+    return {...journey,start:journey.start||edText(tr.visitStops[0]?.station)||'未入力',dest:journey.dest||edText(tr.visitStops.at(-1)?.station)||'未入力'};
+  }
+  const timed=edTrainTimedStops(tr,orderedStationNames||getDisplayStations(dir).map(s=>s.name));
+  const origin=edText(tr.originStation),terminus=edText(tr.terminusStation);
+  const originTime=edText((day&&origin?getTrainTerminalTimeValue(tr,'originTime',day,dir):tr.originTime)||tr.times?.[origin]?.dep||tr.times?.[origin]?.arr);
+  const terminusTime=edText((day&&terminus?getTrainTerminalTimeValue(tr,'terminusTime',day,dir):tr.terminusTime)||tr.times?.[terminus]?.arr||tr.times?.[terminus]?.dep);
+  // 直通先の始発・終着欄も時刻を含めて判定する。明示的な駅名に時刻がないときは、
+  // 駅名を保持し、別の駅の時刻を誤って表示しない。
+  const addTerminal=(station,time,kind)=>{
+    if(!station||!time)return;
+    const stop=timed.find(s=>s.station===station);
+    if(stop)stop[kind]=time;
+    else if(kind==='departure')timed.unshift({station,departure:time});
+    else timed.push({station,arrival:time});
+  };
+  addTerminal(origin,originTime,'departure');addTerminal(terminus,terminusTime,'arrival');
+  const journey=edJourneyFromTimedStops(edChronologicalTimedStops(timed));
+  const untimedOrigin=origin&&!originTime,untimedTerminus=terminus&&!terminusTime;
+  return {start:(untimedOrigin?origin:journey.start)||'未入力',dest:(untimedTerminus?terminus:journey.dest)||'未入力',
+    startTime:untimedOrigin?'':journey.startTime,endTime:untimedTerminus?'':journey.endTime};
 }
 
 /* 環状線の駅順・進行方向・分割駅の切断処理。 */
@@ -4333,12 +4378,12 @@ function opPreciseTime(value){
   if(!m||Number(m[1])>47)return Infinity;
   const h=Number(m[1]);return (h*60+Number(m[2])+(h<3?1440:0))*60+Number(m[3]||0);
 }
-function opJourneys(entries){
+function opJourneys(entries,day=opDay){
   const ordered=Object.fromEntries(ED_DIRS.map(dir=>[dir,getDisplayStations(dir).map(st=>st.name)]));
-  return new Map(entries.map(entry=>[entry.tr.id,edTrainJourney(entry,ordered[entry.dir])]));
+  return new Map(entries.map(entry=>[entry.tr.id,edTrainJourney({...entry,day},ordered[entry.dir])]));
 }
-function opIntervals(entries,journeys=null){
-  const source=journeys||opJourneys(entries);
+function opIntervals(entries,journeys=null,day=opDay){
+  const source=journeys||opJourneys(entries,day);
   return new Map([...source].map(([id,journey])=>{
     const start=opPreciseTime(journey.startTime);let end=opPreciseTime(journey.endTime);
     if(Number.isFinite(start)&&Number.isFinite(end))while(end<start)end+=86400;
@@ -4370,7 +4415,7 @@ function opOriginalEntryId(entry){return edText(typeof entry==='object'&&entry!=
 function opNormalizeExistingChains(day,chains,entries,journeys){
   // 読み込み済み・時刻編集後の運用も整列し、重複する区間は別運用へ分ける。
   // 外部参照を含むチェーンなど、元のデータと一致しないものは勝手に書き換えない。
-  const intervals=opIntervals(entries,journeys),links=operationLinks(day);
+  const intervals=opIntervals(entries,journeys,day),links=operationLinks(day);
   const original=state.operationOriginal?.[day],replacements=new Map(),result=[];
   const originalIndices=new Map();
   if(Array.isArray(original)){
@@ -4485,7 +4530,7 @@ function opCommitLinks(links,placed,selected,connectionIds=[],day=opDay){
   const targets=new Set();for(const [a,b] of Object.entries(links)){if(!valid.has(a)||!valid.has(b)||a===b||targets.has(b)){alert('運用の連結が不正です。');return false;}targets.add(b);}
   const checked=new Set();for(const a of Object.keys(links)){let id=a;const seen=new Set();while(links[id]&&!checked.has(id)){if(seen.has(id)){alert('運用が循環するため連結できません。');return false;}seen.add(id);id=links[id];}for(const visited of seen)checked.add(visited);}
   if(connectionIds.length){
-    const affected=new Set(connectionIds),intervals=opIntervals(entries);
+    const affected=new Set(connectionIds),intervals=opIntervals(entries,null,day);
     for(const chain of operationChainIds(day,entries,links)){
       if(!chain.some(id=>affected.has(id)))continue;
       const groups=opChronologicalGroups(chain,intervals);
