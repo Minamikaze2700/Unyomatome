@@ -1,27 +1,12 @@
 {
-  "schemaVersion": 1,
-  "id": "BanetsuEast_2026",
-  "routeName": "磐越東線",
-  "title": "JR東日本 磐越東線",
-  "company": "JR東日本",
-  "compiledAt": "2026-12-27",
-  "formationFamily": "banetsu-east",
-  "formationCountDefault": 3,
-  "maxFormationCoupling": 3,
-  "sourceTimetable": "磐越東線上り平日.txt、磐越東線上り土休日.txt、磐越東線下り平日.txt、磐越東線下り土休日.txt",
-  "directionMode": "explicit",
   "routes": {
     "磐越東線": {
       "name": "磐越東線",
       "routeName": "磐越東線",
-      "nameEn": "Ban'etsu East Line",
       "operator": "JR東日本",
       "routeColor": "#de5280",
       "formationFamily": "banetsu-east",
-      "formationStorageMode": "whole-train",
-      "formationCountDefault": 3,
-      "maxFormationCoupling": 3,
-      "formationDefaultCars": 2,
+      "formationCountDefault": 1,
       "formationDefaultImage": "kiha110_noimage",
       "defaultTrainImage": "Kiha110_noimage",
       "formationTypeImage": "kiha110_noimage",
@@ -30,15 +15,11 @@
       "typeColors": {
         "普通": "#de5280"
       },
-      "typeShortMap": {},
-      "destinationAliases": {},
-      "noTrainNumbers": false,
-      "noTrainTypes": false,
+      "noTrainTypes": true,
       "showTrainServiceName": true,
       "lines": [
         {
           "name": "磐越東線",
-          "nameEn": "Ban'etsu East Line",
           "color": "#de5280",
           "stations": [
             {
@@ -134,24 +115,19 @@
           "舞木",
           "郡山"
         ],
-        "mainOrderDirection": "up",
-        "mainLabel": "本線",
-        "junctions": {},
-        "branchButtons": []
+        "mainOrderDirection": "up"
       },
-      "circular": false,
       "trains": {
         "平日": {
           "下り": [
             {
-              "id": "banetsu-east-平日-下り-721D",
+              "id": "下り721D",
               "no": "721D",
               "start": "小野新町",
               "startTime": "05:45",
               "dest": "郡山",
               "endTime": "06:43",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -209,20 +185,16 @@
                   "time": "06:43"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-723D",
+              "id": "下り723D",
               "no": "723D",
               "start": "小野新町",
               "startTime": "06:26",
               "dest": "郡山",
               "endTime": "07:20",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -280,20 +252,16 @@
                   "time": "07:20"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-725D",
+              "id": "下り725D",
               "no": "725D",
               "start": "小野新町",
               "startTime": "06:55",
               "dest": "郡山",
               "endTime": "07:48",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -351,20 +319,16 @@
                   "time": "07:48"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-727D",
+              "id": "下り727D",
               "no": "727D",
               "start": "いわき",
               "startTime": "06:42",
               "dest": "郡山",
               "endTime": "08:25",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -452,20 +416,16 @@
                   "time": "08:25"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-729D",
+              "id": "下り729D",
               "no": "729D",
               "start": "小野新町",
               "startTime": "08:01",
               "dest": "郡山",
               "endTime": "08:54",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -523,20 +483,16 @@
                   "time": "08:54"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-1751D",
+              "id": "下り1751D",
               "no": "1751D",
               "start": "いわき",
               "startTime": "07:15",
               "dest": "小川郷",
               "endTime": "07:26",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -559,20 +515,16 @@
                   "time": "07:26"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-731D",
+              "id": "下り731D",
               "no": "731D",
               "start": "いわき",
               "startTime": "08:30",
               "dest": "郡山",
               "endTime": "10:10",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -661,20 +613,16 @@
                   "time": "10:10"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-733D",
+              "id": "下り733D",
               "no": "733D",
               "start": "小野新町",
               "startTime": "11:19",
               "dest": "郡山",
               "endTime": "12:10",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -732,20 +680,16 @@
                   "time": "12:10"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-735D",
+              "id": "下り735D",
               "no": "735D",
               "start": "小野新町",
               "startTime": "12:57",
               "dest": "郡山",
               "endTime": "13:51",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -803,20 +747,16 @@
                   "time": "13:51"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-737D",
+              "id": "下り737D",
               "no": "737D",
               "start": "いわき",
               "startTime": "13:27",
               "dest": "郡山",
               "endTime": "15:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -905,20 +845,16 @@
                   "time": "15:37"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-741D",
+              "id": "下り741D",
               "no": "741D",
               "start": "小野新町",
               "startTime": "15:30",
               "dest": "郡山",
               "endTime": "16:22",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -976,20 +912,16 @@
                   "time": "16:22"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-743D",
+              "id": "下り743D",
               "no": "743D",
               "start": "いわき",
               "startTime": "15:45",
               "dest": "郡山",
               "endTime": "17:36",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1078,20 +1010,16 @@
                   "time": "17:36"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-745D",
+              "id": "下り745D",
               "no": "745D",
               "start": "小野新町",
               "startTime": "17:45",
               "dest": "郡山",
               "endTime": "18:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1149,20 +1077,16 @@
                   "time": "18:37"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-1753D",
+              "id": "下り1753D",
               "no": "1753D",
               "start": "いわき",
               "startTime": "16:59",
               "dest": "小川郷",
               "endTime": "17:11",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1185,20 +1109,16 @@
                   "time": "17:11"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-1755D",
+              "id": "下り1755D",
               "no": "1755D",
               "start": "いわき",
               "startTime": "17:50",
               "dest": "小野新町",
               "endTime": "18:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1241,20 +1161,16 @@
                   "time": "18:37"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-747D",
+              "id": "下り747D",
               "no": "747D",
               "start": "小野新町",
               "startTime": "18:44",
               "dest": "郡山",
               "endTime": "19:38",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1312,20 +1228,16 @@
                   "time": "19:38"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-下り-749D",
+              "id": "下り749D",
               "no": "749D",
               "start": "いわき",
               "startTime": "19:49",
               "dest": "郡山",
               "endTime": "21:32",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1414,22 +1326,18 @@
                   "time": "21:32"
                 }
               ],
-              "sourceSheet": "下り平日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             }
           ],
           "上り": [
             {
-              "id": "banetsu-east-平日-上り-720D",
+              "id": "上り720D",
               "no": "720D",
               "start": "郡山",
               "startTime": "05:28",
               "dest": "いわき",
               "endTime": "07:06",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1518,20 +1426,16 @@
                   "time": "07:06"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-1752D",
+              "id": "上り1752D",
               "no": "1752D",
               "start": "小川郷",
               "startTime": "07:35",
               "dest": "いわき",
               "endTime": "07:46",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1554,20 +1458,16 @@
                   "time": "07:46"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-722D",
+              "id": "上り722D",
               "no": "722D",
               "start": "郡山",
               "startTime": "06:52",
               "dest": "小野新町",
               "endTime": "07:45",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1625,20 +1525,16 @@
                   "time": "07:45"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-724D",
+              "id": "上り724D",
               "no": "724D",
               "start": "郡山",
               "startTime": "07:59",
               "dest": "いわき",
               "endTime": "09:35",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1727,20 +1623,16 @@
                   "time": "09:35"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-728D",
+              "id": "上り728D",
               "no": "728D",
               "start": "郡山",
               "startTime": "09:40",
               "dest": "小野新町",
               "endTime": "10:34",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1798,20 +1690,16 @@
                   "time": "10:34"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-730D",
+              "id": "上り730D",
               "no": "730D",
               "start": "郡山",
               "startTime": "11:17",
               "dest": "小野新町",
               "endTime": "12:09",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1869,20 +1757,16 @@
                   "time": "12:09"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-732D",
+              "id": "上り732D",
               "no": "732D",
               "start": "郡山",
               "startTime": "13:24",
               "dest": "いわき",
               "endTime": "15:00",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -1971,20 +1855,16 @@
                   "time": "15:00"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-734D",
+              "id": "上り734D",
               "no": "734D",
               "start": "郡山",
               "startTime": "14:18",
               "dest": "小野新町",
               "endTime": "15:11",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2042,20 +1922,16 @@
                   "time": "15:11"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-736D",
+              "id": "上り736D",
               "no": "736D",
               "start": "郡山",
               "startTime": "15:07",
               "dest": "いわき",
               "endTime": "16:48",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2144,20 +2020,16 @@
                   "time": "16:48"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-1754D",
+              "id": "上り1754D",
               "no": "1754D",
               "start": "小川郷",
               "startTime": "17:20",
               "dest": "いわき",
               "endTime": "17:31",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2180,20 +2052,16 @@
                   "time": "17:31"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-738D",
+              "id": "上り738D",
               "no": "738D",
               "start": "郡山",
               "startTime": "16:43",
               "dest": "小野新町",
               "endTime": "17:34",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2251,20 +2119,16 @@
                   "time": "17:34"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-740D",
+              "id": "上り740D",
               "no": "740D",
               "start": "郡山",
               "startTime": "17:44",
               "dest": "小野新町",
               "endTime": "18:35",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2322,20 +2186,16 @@
                   "time": "18:35"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-1756D",
+              "id": "上り1756D",
               "no": "1756D",
               "start": "小野新町",
               "startTime": "18:44",
               "dest": "いわき",
               "endTime": "19:29",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2378,20 +2238,16 @@
                   "time": "19:29"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-742D",
+              "id": "上り742D",
               "no": "742D",
               "start": "郡山",
               "startTime": "18:44",
               "dest": "小野新町",
               "endTime": "19:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2449,20 +2305,16 @@
                   "time": "19:37"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-744D",
+              "id": "上り744D",
               "no": "744D",
               "start": "郡山",
               "startTime": "20:02",
               "dest": "いわき",
               "endTime": "21:38",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2550,20 +2402,16 @@
                   "time": "21:38"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-746D",
+              "id": "上り746D",
               "no": "746D",
               "start": "郡山",
               "startTime": "21:01",
               "dest": "小野新町",
               "endTime": "21:54",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2621,20 +2469,16 @@
                   "time": "21:54"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-748D",
+              "id": "上り748D",
               "no": "748D",
               "start": "郡山",
               "startTime": "21:54",
               "dest": "小野新町",
               "endTime": "22:44",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2692,20 +2536,16 @@
                   "time": "22:44"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-平日-上り-750D",
+              "id": "上り750D",
               "no": "750D",
               "start": "郡山",
               "startTime": "22:47",
               "dest": "小野新町",
               "endTime": "23:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2763,9 +2603,6 @@
                   "time": "23:37"
                 }
               ],
-              "sourceSheet": "上り平日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             }
           ]
@@ -2773,14 +2610,13 @@
         "土休日": {
           "下り": [
             {
-              "id": "banetsu-east-休日-下り-721D",
+              "id": "下り721D",
               "no": "721D",
               "start": "小野新町",
               "startTime": "05:45",
               "dest": "郡山",
               "endTime": "06:43",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2838,20 +2674,16 @@
                   "time": "06:43"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-723D",
+              "id": "下り723D",
               "no": "723D",
               "start": "小野新町",
               "startTime": "06:26",
               "dest": "郡山",
               "endTime": "07:20",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2909,20 +2741,16 @@
                   "time": "07:20"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-725D",
+              "id": "下り725D",
               "no": "725D",
               "start": "小野新町",
               "startTime": "06:55",
               "dest": "郡山",
               "endTime": "07:48",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -2980,20 +2808,16 @@
                   "time": "07:48"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-727D",
+              "id": "下り727D",
               "no": "727D",
               "start": "いわき",
               "startTime": "06:42",
               "dest": "郡山",
               "endTime": "08:25",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3081,20 +2905,16 @@
                   "time": "08:25"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-729D",
+              "id": "下り729D",
               "no": "729D",
               "start": "小野新町",
               "startTime": "08:01",
               "dest": "郡山",
               "endTime": "08:54",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3152,20 +2972,16 @@
                   "time": "08:54"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-1751D",
+              "id": "下り1751D",
               "no": "1751D",
               "start": "いわき",
               "startTime": "07:15",
               "dest": "小川郷",
               "endTime": "07:26",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3188,20 +3004,16 @@
                   "time": "07:26"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-731D",
+              "id": "下り731D",
               "no": "731D",
               "start": "いわき",
               "startTime": "08:30",
               "dest": "郡山",
               "endTime": "10:10",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3290,20 +3102,16 @@
                   "time": "10:10"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-733D",
+              "id": "下り733D",
               "no": "733D",
               "start": "小野新町",
               "startTime": "11:19",
               "dest": "郡山",
               "endTime": "12:10",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3361,20 +3169,16 @@
                   "time": "12:10"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-735D",
+              "id": "下り735D",
               "no": "735D",
               "start": "小野新町",
               "startTime": "12:57",
               "dest": "郡山",
               "endTime": "13:51",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3432,20 +3236,16 @@
                   "time": "13:51"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-737D",
+              "id": "下り737D",
               "no": "737D",
               "start": "いわき",
               "startTime": "13:27",
               "dest": "郡山",
               "endTime": "15:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3534,20 +3334,16 @@
                   "time": "15:37"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-741D",
+              "id": "下り741D",
               "no": "741D",
               "start": "小野新町",
               "startTime": "15:30",
               "dest": "郡山",
               "endTime": "16:22",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3605,20 +3401,16 @@
                   "time": "16:22"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-743D",
+              "id": "下り743D",
               "no": "743D",
               "start": "いわき",
               "startTime": "15:45",
               "dest": "郡山",
               "endTime": "17:36",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3707,20 +3499,16 @@
                   "time": "17:36"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-745D",
+              "id": "下り745D",
               "no": "745D",
               "start": "小野新町",
               "startTime": "17:45",
               "dest": "郡山",
               "endTime": "18:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3778,20 +3566,16 @@
                   "time": "18:37"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-1753D",
+              "id": "下り1753D",
               "no": "1753D",
               "start": "いわき",
               "startTime": "16:59",
               "dest": "小川郷",
               "endTime": "17:11",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3814,20 +3598,16 @@
                   "time": "17:11"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-1755D",
+              "id": "下り1755D",
               "no": "1755D",
               "start": "いわき",
               "startTime": "17:50",
               "dest": "小野新町",
               "endTime": "18:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3870,20 +3650,16 @@
                   "time": "18:37"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-747D",
+              "id": "下り747D",
               "no": "747D",
               "start": "小野新町",
               "startTime": "18:44",
               "dest": "郡山",
               "endTime": "19:38",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -3941,20 +3717,16 @@
                   "time": "19:38"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-下り-749D",
+              "id": "下り749D",
               "no": "749D",
               "start": "いわき",
               "startTime": "19:49",
               "dest": "郡山",
               "endTime": "21:32",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4043,22 +3815,18 @@
                   "time": "21:32"
                 }
               ],
-              "sourceSheet": "下り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "下り",
               "cars": 2
             }
           ],
           "上り": [
             {
-              "id": "banetsu-east-休日-上り-720D",
+              "id": "上り720D",
               "no": "720D",
               "start": "郡山",
               "startTime": "05:28",
               "dest": "いわき",
               "endTime": "07:06",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4147,20 +3915,16 @@
                   "time": "07:06"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-1752D",
+              "id": "上り1752D",
               "no": "1752D",
               "start": "小川郷",
               "startTime": "07:35",
               "dest": "いわき",
               "endTime": "07:46",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4183,20 +3947,16 @@
                   "time": "07:46"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-722D",
+              "id": "上り722D",
               "no": "722D",
               "start": "郡山",
               "startTime": "06:52",
               "dest": "小野新町",
               "endTime": "07:45",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4254,20 +4014,16 @@
                   "time": "07:45"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-724D",
+              "id": "上り724D",
               "no": "724D",
               "start": "郡山",
               "startTime": "07:59",
               "dest": "いわき",
               "endTime": "09:35",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4356,20 +4112,16 @@
                   "time": "09:35"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-728D",
+              "id": "上り728D",
               "no": "728D",
               "start": "郡山",
               "startTime": "09:40",
               "dest": "小野新町",
               "endTime": "10:34",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4427,20 +4179,16 @@
                   "time": "10:34"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-730D",
+              "id": "上り730D",
               "no": "730D",
               "start": "郡山",
               "startTime": "11:17",
               "dest": "小野新町",
               "endTime": "12:09",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4498,20 +4246,16 @@
                   "time": "12:09"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-732D",
+              "id": "上り732D",
               "no": "732D",
               "start": "郡山",
               "startTime": "13:24",
               "dest": "いわき",
               "endTime": "15:00",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4600,20 +4344,16 @@
                   "time": "15:00"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-734D",
+              "id": "上り734D",
               "no": "734D",
               "start": "郡山",
               "startTime": "14:18",
               "dest": "小野新町",
               "endTime": "15:11",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4671,20 +4411,16 @@
                   "time": "15:11"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-736D",
+              "id": "上り736D",
               "no": "736D",
               "start": "郡山",
               "startTime": "15:07",
               "dest": "いわき",
               "endTime": "16:48",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4773,20 +4509,16 @@
                   "time": "16:48"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-1754D",
+              "id": "上り1754D",
               "no": "1754D",
               "start": "小川郷",
               "startTime": "17:20",
               "dest": "いわき",
               "endTime": "17:31",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4809,20 +4541,16 @@
                   "time": "17:31"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-738D",
+              "id": "上り738D",
               "no": "738D",
               "start": "郡山",
               "startTime": "16:43",
               "dest": "小野新町",
               "endTime": "17:34",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4880,20 +4608,16 @@
                   "time": "17:34"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-740D",
+              "id": "上り740D",
               "no": "740D",
               "start": "郡山",
               "startTime": "17:44",
               "dest": "小野新町",
               "endTime": "18:35",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -4951,20 +4675,16 @@
                   "time": "18:35"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-1756D",
+              "id": "上り1756D",
               "no": "1756D",
               "start": "小野新町",
               "startTime": "18:44",
               "dest": "いわき",
               "endTime": "19:29",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5007,20 +4727,16 @@
                   "time": "19:29"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-742D",
+              "id": "上り742D",
               "no": "742D",
               "start": "郡山",
               "startTime": "18:44",
               "dest": "小野新町",
               "endTime": "19:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5078,20 +4794,16 @@
                   "time": "19:37"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-744D",
+              "id": "上り744D",
               "no": "744D",
               "start": "郡山",
               "startTime": "20:02",
               "dest": "いわき",
               "endTime": "21:38",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5179,20 +4891,16 @@
                   "time": "21:38"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-746D",
+              "id": "上り746D",
               "no": "746D",
               "start": "郡山",
               "startTime": "21:01",
               "dest": "小野新町",
               "endTime": "21:54",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5250,20 +4958,16 @@
                   "time": "21:54"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-748D",
+              "id": "上り748D",
               "no": "748D",
               "start": "郡山",
               "startTime": "21:54",
               "dest": "小野新町",
               "endTime": "22:44",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5321,20 +5025,16 @@
                   "time": "22:44"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             },
             {
-              "id": "banetsu-east-休日-上り-750D",
+              "id": "上り750D",
               "no": "750D",
               "start": "郡山",
               "startTime": "22:47",
               "dest": "小野新町",
               "endTime": "23:37",
               "lineKind": "banetsu-east",
-              "type": "普通",
               "service": "普通",
               "formationFamily": "banetsu-east",
               "servedLineNames": [
@@ -5392,9 +5092,6 @@
                   "time": "23:37"
                 }
               ],
-              "sourceSheet": "上り土休日",
-              "sourceOperationDay": "全日",
-              "direction": "上り",
               "cars": 2
             }
           ]
@@ -5419,8 +5116,6 @@
               "carNames": [
                 "キハ110-102"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha110-102"
@@ -5433,8 +5128,6 @@
               "carNames": [
                 "キハ110-103"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha110-103"
@@ -5447,8 +5140,6 @@
               "carNames": [
                 "キハ110-104"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha110-104"
@@ -5461,8 +5152,6 @@
                 "キハ111-101",
                 "キハ112-101"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-101",
@@ -5476,8 +5165,6 @@
                 "キハ111-102",
                 "キハ112-102"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-102",
@@ -5491,8 +5178,6 @@
                 "キハ111-103",
                 "キハ112-103"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-103",
@@ -5506,8 +5191,6 @@
                 "キハ111-104",
                 "キハ112-104"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-104",
@@ -5521,8 +5204,6 @@
                 "キハ111-105",
                 "キハ112-105"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-105",
@@ -5536,8 +5217,6 @@
                 "キハ111-106",
                 "キハ112-106"
               ],
-              "manufacturingYear": "1991年",
-              "manufacturer": "新潟鐵工所",
               "womenOnlyCars": [],
               "weakCoolingCars": [],
               "img": "Kiha111-106",
@@ -5546,432 +5225,106 @@
           ]
         }
       ],
-      "vehicleToFormation": {
-        "キハ110-102": "キハ110-102",
-        "キハ110-103": "キハ110-103",
-        "キハ110-104": "キハ110-104",
-        "キハ111-101": "キハ111-101",
-        "キハ112-101": "キハ111-101",
-        "キハ111-102": "キハ111-102",
-        "キハ112-102": "キハ111-102",
-        "キハ111-103": "キハ111-103",
-        "キハ112-103": "キハ111-103",
-        "キハ111-104": "キハ111-104",
-        "キハ112-104": "キハ111-104",
-        "キハ111-105": "キハ111-105",
-        "キハ112-105": "キハ111-105",
-        "キハ111-106": "キハ111-106",
-        "キハ112-106": "キハ111-106"
-      },
       "operationChains": {
         "平日": [
           [
-            "banetsu-east-平日-上り-720D",
-            "banetsu-east-平日-下り-1751D",
-            "banetsu-east-平日-上り-1752D",
-            "banetsu-east-平日-下り-731D",
-            "banetsu-east-平日-上り-730D",
-            "banetsu-east-平日-下り-735D",
-            "banetsu-east-平日-上り-734D",
-            "banetsu-east-平日-下り-741D",
-            "banetsu-east-平日-上り-738D",
-            "banetsu-east-平日-下り-745D",
-            "banetsu-east-平日-上り-742D"
+            "上り720D",
+            "下り1751D",
+            "上り1752D",
+            "下り731D",
+            "上り730D",
+            "下り735D",
+            "上り734D",
+            "下り741D",
+            "上り738D",
+            "下り745D",
+            "上り742D"
           ],
           [
-            "banetsu-east-平日-下り-721D",
-            "banetsu-east-平日-上り-722D",
-            "banetsu-east-平日-下り-729D",
-            "banetsu-east-平日-上り-728D",
-            "banetsu-east-平日-下り-733D",
-            "banetsu-east-平日-上り-732D",
-            "banetsu-east-平日-下り-743D",
-            "banetsu-east-平日-上り-740D",
-            "banetsu-east-平日-下り-747D",
-            "banetsu-east-平日-上り-744D"
+            "下り721D",
+            "上り722D",
+            "下り729D",
+            "上り728D",
+            "下り733D",
+            "上り732D",
+            "下り743D",
+            "上り740D",
+            "下り747D",
+            "上り744D"
           ],
           [
-            "banetsu-east-平日-下り-723D",
-            "banetsu-east-平日-上り-750D"
+            "下り723D",
+            "上り750D"
           ],
           [
-            "banetsu-east-平日-下り-727D",
-            "banetsu-east-平日-上り-736D",
-            "banetsu-east-平日-下り-1753D",
-            "banetsu-east-平日-上り-1754D",
-            "banetsu-east-平日-下り-1755D",
-            "banetsu-east-平日-上り-1756D",
-            "banetsu-east-平日-下り-749D",
-            "banetsu-east-平日-上り-748D"
+            "下り727D",
+            "上り736D",
+            "下り1753D",
+            "上り1754D",
+            "下り1755D",
+            "上り1756D",
+            "下り749D",
+            "上り748D"
           ],
           [
-            "banetsu-east-平日-下り-725D",
-            "banetsu-east-平日-上り-724D",
-            "banetsu-east-平日-下り-737D",
-            "banetsu-east-平日-上り-746D"
+            "下り725D",
+            "上り724D",
+            "下り737D",
+            "上り746D"
           ]
         ],
         "土休日": [
           [
-            "banetsu-east-休日-上り-720D",
-            "banetsu-east-休日-下り-1751D",
-            "banetsu-east-休日-上り-1752D",
-            "banetsu-east-休日-下り-731D",
-            "banetsu-east-休日-上り-730D",
-            "banetsu-east-休日-下り-735D",
-            "banetsu-east-休日-上り-734D",
-            "banetsu-east-休日-下り-741D",
-            "banetsu-east-休日-上り-738D",
-            "banetsu-east-休日-下り-745D",
-            "banetsu-east-休日-上り-742D"
+            "上り720D",
+            "下り1751D",
+            "上り1752D",
+            "下り731D",
+            "上り730D",
+            "下り735D",
+            "上り734D",
+            "下り741D",
+            "上り738D",
+            "下り745D",
+            "上り742D"
           ],
           [
-            "banetsu-east-休日-下り-721D",
-            "banetsu-east-休日-上り-722D",
-            "banetsu-east-休日-下り-729D",
-            "banetsu-east-休日-上り-728D",
-            "banetsu-east-休日-下り-733D",
-            "banetsu-east-休日-上り-732D",
-            "banetsu-east-休日-下り-743D",
-            "banetsu-east-休日-上り-740D",
-            "banetsu-east-休日-下り-747D",
-            "banetsu-east-休日-上り-744D"
+            "下り721D",
+            "上り722D",
+            "下り729D",
+            "上り728D",
+            "下り733D",
+            "上り732D",
+            "下り743D",
+            "上り740D",
+            "下り747D",
+            "上り744D"
           ],
           [
-            "banetsu-east-休日-下り-723D",
-            "banetsu-east-休日-上り-750D"
+            "下り723D",
+            "上り750D"
           ],
           [
-            "banetsu-east-休日-下り-727D",
-            "banetsu-east-休日-上り-736D",
-            "banetsu-east-休日-下り-1753D",
-            "banetsu-east-休日-上り-1754D",
-            "banetsu-east-休日-下り-1755D",
-            "banetsu-east-休日-上り-1756D",
-            "banetsu-east-休日-下り-749D",
-            "banetsu-east-休日-上り-748D"
+            "下り727D",
+            "上り736D",
+            "下り1753D",
+            "上り1754D",
+            "下り1755D",
+            "上り1756D",
+            "下り749D",
+            "上り748D"
           ],
           [
-            "banetsu-east-休日-下り-725D",
-            "banetsu-east-休日-上り-724D",
-            "banetsu-east-休日-下り-737D",
-            "banetsu-east-休日-上り-746D"
+            "下り725D",
+            "上り724D",
+            "下り737D",
+            "上り746D"
           ]
         ]
       },
-      "operationChainsNote": "時刻表の着発駅・時刻が一致する折返しを仮接続。実際の車両運用・増解結を示す資料は未提供。",
-      "timetableValidityNote": "通常列車の時刻表適用期間は添付に記載なし。風っこは operatingDates の4日間のみ。",
-      "formationNote": "2026年12月時点の磐越東線向け車両9編成（15両）および臨時風っこ2両。只見線・あかべこ専用および転用済編成は対象外。通常列車の編成数は実際の運用を示す資料未提供のため最大3編成入力可能な設定。",
-      "sources": [
-        "ユーザー提供時刻表4件",
-        "https://4gousya.net/jr_e/4270.php",
-        "https://itreni.net/jnrkeishikipage/dc/dc100/jrdc111_100.html",
-        "https://raillab.jp/car/53819",
-        "https://raillab.jp/car/53821",
-        "https://senkoriexpress.sakura.ne.jp/keishiki_joifurutrein8.html",
-        "https://timetables.jreast.co.jp/2701/train/180/183021.html",
-        "https://timetables.jreast.co.jp/2701/train/180/183031.html"
-      ],
       "stationShortMap": {
         "いわき": "磐城",
         "小川郷": "小川",
         "小野新町": "小野"
-      },
-      "defaultTrainImages": {},
-      "_timetableEditor": {
-        "version": 7,
-        "destinationAbbreviations": {
-          "いわき": "磐城",
-          "小川郷": "小川",
-          "小野新町": "小野"
-        },
-        "operationPlaced": {
-          "平日": [
-            "banetsu-east-平日-上り-720D",
-            "banetsu-east-平日-下り-1751D",
-            "banetsu-east-平日-上り-1752D",
-            "banetsu-east-平日-下り-731D",
-            "banetsu-east-平日-上り-730D",
-            "banetsu-east-平日-下り-735D",
-            "banetsu-east-平日-上り-734D",
-            "banetsu-east-平日-下り-741D",
-            "banetsu-east-平日-上り-738D",
-            "banetsu-east-平日-下り-745D",
-            "banetsu-east-平日-上り-742D",
-            "banetsu-east-平日-下り-721D",
-            "banetsu-east-平日-上り-722D",
-            "banetsu-east-平日-下り-729D",
-            "banetsu-east-平日-上り-728D",
-            "banetsu-east-平日-下り-733D",
-            "banetsu-east-平日-上り-732D",
-            "banetsu-east-平日-下り-743D",
-            "banetsu-east-平日-上り-740D",
-            "banetsu-east-平日-下り-747D",
-            "banetsu-east-平日-上り-744D",
-            "banetsu-east-平日-下り-723D",
-            "banetsu-east-平日-上り-750D",
-            "banetsu-east-平日-下り-727D",
-            "banetsu-east-平日-上り-736D",
-            "banetsu-east-平日-下り-1753D",
-            "banetsu-east-平日-上り-1754D",
-            "banetsu-east-平日-下り-1755D",
-            "banetsu-east-平日-上り-1756D",
-            "banetsu-east-平日-下り-749D",
-            "banetsu-east-平日-上り-748D",
-            "banetsu-east-平日-下り-725D",
-            "banetsu-east-平日-上り-724D",
-            "banetsu-east-平日-下り-737D",
-            "banetsu-east-平日-上り-746D"
-          ],
-          "土休日": [
-            "banetsu-east-休日-上り-720D",
-            "banetsu-east-休日-下り-1751D",
-            "banetsu-east-休日-上り-1752D",
-            "banetsu-east-休日-下り-731D",
-            "banetsu-east-休日-上り-730D",
-            "banetsu-east-休日-下り-735D",
-            "banetsu-east-休日-上り-734D",
-            "banetsu-east-休日-下り-741D",
-            "banetsu-east-休日-上り-738D",
-            "banetsu-east-休日-下り-745D",
-            "banetsu-east-休日-上り-742D",
-            "banetsu-east-休日-下り-721D",
-            "banetsu-east-休日-上り-722D",
-            "banetsu-east-休日-下り-729D",
-            "banetsu-east-休日-上り-728D",
-            "banetsu-east-休日-下り-733D",
-            "banetsu-east-休日-上り-732D",
-            "banetsu-east-休日-下り-743D",
-            "banetsu-east-休日-上り-740D",
-            "banetsu-east-休日-下り-747D",
-            "banetsu-east-休日-上り-744D",
-            "banetsu-east-休日-下り-723D",
-            "banetsu-east-休日-上り-750D",
-            "banetsu-east-休日-下り-727D",
-            "banetsu-east-休日-上り-736D",
-            "banetsu-east-休日-下り-1753D",
-            "banetsu-east-休日-上り-1754D",
-            "banetsu-east-休日-下り-1755D",
-            "banetsu-east-休日-上り-1756D",
-            "banetsu-east-休日-下り-749D",
-            "banetsu-east-休日-上り-748D",
-            "banetsu-east-休日-下り-725D",
-            "banetsu-east-休日-上り-724D",
-            "banetsu-east-休日-下り-737D",
-            "banetsu-east-休日-上り-746D"
-          ]
-        },
-        "operationRowOrder": {
-          "平日": [
-            [
-              "banetsu-east-平日-上り-720D",
-              "banetsu-east-平日-下り-1751D",
-              "banetsu-east-平日-上り-1752D",
-              "banetsu-east-平日-下り-731D",
-              "banetsu-east-平日-上り-730D",
-              "banetsu-east-平日-下り-735D",
-              "banetsu-east-平日-上り-734D",
-              "banetsu-east-平日-下り-741D",
-              "banetsu-east-平日-上り-738D",
-              "banetsu-east-平日-下り-745D",
-              "banetsu-east-平日-上り-742D"
-            ],
-            [
-              "banetsu-east-平日-下り-721D",
-              "banetsu-east-平日-上り-722D",
-              "banetsu-east-平日-下り-729D",
-              "banetsu-east-平日-上り-728D",
-              "banetsu-east-平日-下り-733D",
-              "banetsu-east-平日-上り-732D",
-              "banetsu-east-平日-下り-743D",
-              "banetsu-east-平日-上り-740D",
-              "banetsu-east-平日-下り-747D",
-              "banetsu-east-平日-上り-744D"
-            ],
-            [
-              "banetsu-east-平日-下り-723D",
-              "banetsu-east-平日-上り-750D"
-            ],
-            [
-              "banetsu-east-平日-下り-727D",
-              "banetsu-east-平日-上り-736D",
-              "banetsu-east-平日-下り-1753D",
-              "banetsu-east-平日-上り-1754D",
-              "banetsu-east-平日-下り-1755D",
-              "banetsu-east-平日-上り-1756D",
-              "banetsu-east-平日-下り-749D",
-              "banetsu-east-平日-上り-748D"
-            ],
-            [
-              "banetsu-east-平日-下り-725D",
-              "banetsu-east-平日-上り-724D",
-              "banetsu-east-平日-下り-737D",
-              "banetsu-east-平日-上り-746D"
-            ]
-          ],
-          "土休日": [
-            [
-              "banetsu-east-休日-上り-720D",
-              "banetsu-east-休日-下り-1751D",
-              "banetsu-east-休日-上り-1752D",
-              "banetsu-east-休日-下り-731D",
-              "banetsu-east-休日-上り-730D",
-              "banetsu-east-休日-下り-735D",
-              "banetsu-east-休日-上り-734D",
-              "banetsu-east-休日-下り-741D",
-              "banetsu-east-休日-上り-738D",
-              "banetsu-east-休日-下り-745D",
-              "banetsu-east-休日-上り-742D"
-            ],
-            [
-              "banetsu-east-休日-下り-721D",
-              "banetsu-east-休日-上り-722D",
-              "banetsu-east-休日-下り-729D",
-              "banetsu-east-休日-上り-728D",
-              "banetsu-east-休日-下り-733D",
-              "banetsu-east-休日-上り-732D",
-              "banetsu-east-休日-下り-743D",
-              "banetsu-east-休日-上り-740D",
-              "banetsu-east-休日-下り-747D",
-              "banetsu-east-休日-上り-744D"
-            ],
-            [
-              "banetsu-east-休日-下り-723D",
-              "banetsu-east-休日-上り-750D"
-            ],
-            [
-              "banetsu-east-休日-下り-727D",
-              "banetsu-east-休日-上り-736D",
-              "banetsu-east-休日-下り-1753D",
-              "banetsu-east-休日-上り-1754D",
-              "banetsu-east-休日-下り-1755D",
-              "banetsu-east-休日-上り-1756D",
-              "banetsu-east-休日-下り-749D",
-              "banetsu-east-休日-上り-748D"
-            ],
-            [
-              "banetsu-east-休日-下り-725D",
-              "banetsu-east-休日-上り-724D",
-              "banetsu-east-休日-下り-737D",
-              "banetsu-east-休日-上り-746D"
-            ]
-          ]
-        },
-        "visitTrainIds": {
-          "平日": [],
-          "土休日": []
-        },
-        "stationRows": [
-          {
-            "index": 0,
-            "name": "いわき",
-            "nameEn": "Iwaki",
-            "showBothTimes": false
-          },
-          {
-            "index": 1,
-            "name": "赤井",
-            "nameEn": "Akai",
-            "showBothTimes": false
-          },
-          {
-            "index": 2,
-            "name": "小川郷",
-            "nameEn": "Ogawagō",
-            "showBothTimes": false
-          },
-          {
-            "index": 3,
-            "name": "江田",
-            "nameEn": "Eda",
-            "showBothTimes": false
-          },
-          {
-            "index": 4,
-            "name": "川前",
-            "nameEn": "Kawamae",
-            "showBothTimes": false
-          },
-          {
-            "index": 5,
-            "name": "夏井",
-            "nameEn": "Natsui",
-            "showBothTimes": false
-          },
-          {
-            "index": 6,
-            "name": "小野新町",
-            "nameEn": "Ono-Niimachi",
-            "showBothTimes": true
-          },
-          {
-            "index": 7,
-            "name": "神俣",
-            "nameEn": "Kanamata",
-            "showBothTimes": false
-          },
-          {
-            "index": 8,
-            "name": "菅谷",
-            "nameEn": "Sugaya",
-            "showBothTimes": false
-          },
-          {
-            "index": 9,
-            "name": "大越",
-            "nameEn": "Ōgoe",
-            "showBothTimes": false
-          },
-          {
-            "index": 10,
-            "name": "磐城常葉",
-            "nameEn": "Iwaki-Tokiwa",
-            "showBothTimes": false
-          },
-          {
-            "index": 11,
-            "name": "船引",
-            "nameEn": "Funehiki",
-            "showBothTimes": false
-          },
-          {
-            "index": 12,
-            "name": "要田",
-            "nameEn": "Kaneta",
-            "showBothTimes": false
-          },
-          {
-            "index": 13,
-            "name": "三春",
-            "nameEn": "Miharu",
-            "showBothTimes": false
-          },
-          {
-            "index": 14,
-            "name": "舞木",
-            "nameEn": "Mōgi",
-            "showBothTimes": false
-          },
-          {
-            "index": 15,
-            "name": "郡山",
-            "nameEn": "Kōriyama",
-            "showBothTimes": false
-          }
-        ],
-        "trainTypes": [
-          {
-            "name": "普通",
-            "shortName": "",
-            "color": "#de5280"
-          }
-        ],
-        "showOriginRow": false,
-        "showTerminusRow": false,
-        "trainImageOverrides": {
-          "平日": {},
-          "土休日": {}
-        }
       }
     }
   }
