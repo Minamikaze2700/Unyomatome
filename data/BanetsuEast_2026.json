@@ -1,0 +1,5771 @@
+{
+  "schemaVersion": 1,
+  "id": "BanetsuEast_2026",
+  "routeName": "磐越東線",
+  "title": "JR東日本 磐越東線",
+  "company": "JR東日本",
+  "compiledAt": "2026-12-27",
+  "formationFamily": "banetsu-east",
+  "formationCountDefault": 3,
+  "maxFormationCoupling": 3,
+  "sourceTimetable": "磐越東線上り平日.txt、磐越東線上り土休日.txt、磐越東線下り平日.txt、磐越東線下り土休日.txt",
+  "directionMode": "explicit",
+  "routes": {
+    "磐越東線": {
+      "name": "磐越東線",
+      "routeName": "磐越東線",
+      "nameEn": "Ban'etsu East Line",
+      "operator": "JR東日本",
+      "routeColor": "#e36b96",
+      "formationFamily": "banetsu-east",
+      "formationStorageMode": "whole-train",
+      "formationCountDefault": 3,
+      "maxFormationCoupling": 3,
+      "formationDefaultCars": 2,
+      "formationDefaultImage": "kiha110_noimage",
+      "defaultTrainImage": "kiha110_noimage",
+      "formationTypeImage": "kiha110_noimage",
+      "noImage": "kiha110_noimage",
+      "commonFormationIcon": "kiha110_noimage",
+      "typeColors": {
+        "普通": "#e36b96",
+        "快速": "#e06436"
+      },
+      "typeShortMap": {},
+      "destinationAliases": {},
+      "noTrainNumbers": false,
+      "noTrainTypes": false,
+      "showTrainServiceName": true,
+      "lines": [
+        {
+          "name": "磐越東線",
+          "nameEn": "Ban'etsu East Line",
+          "color": "#e36b96",
+          "stations": [
+            {
+              "name": "いわき",
+              "nameEn": "Iwaki"
+            },
+            {
+              "name": "赤井",
+              "nameEn": "Akai"
+            },
+            {
+              "name": "小川郷",
+              "nameEn": "Ogawagō"
+            },
+            {
+              "name": "江田",
+              "nameEn": "Eda"
+            },
+            {
+              "name": "川前",
+              "nameEn": "Kawamae"
+            },
+            {
+              "name": "夏井",
+              "nameEn": "Natsui"
+            },
+            {
+              "name": "小野新町",
+              "nameEn": "Ono-Niimachi"
+            },
+            {
+              "name": "神俣",
+              "nameEn": "Kanamata"
+            },
+            {
+              "name": "菅谷",
+              "nameEn": "Sugaya"
+            },
+            {
+              "name": "大越",
+              "nameEn": "Ōgoe"
+            },
+            {
+              "name": "磐城常葉",
+              "nameEn": "Iwaki-Tokiwa"
+            },
+            {
+              "name": "船引",
+              "nameEn": "Funehiki"
+            },
+            {
+              "name": "要田",
+              "nameEn": "Kaneta"
+            },
+            {
+              "name": "三春",
+              "nameEn": "Miharu"
+            },
+            {
+              "name": "舞木",
+              "nameEn": "Mōgi"
+            },
+            {
+              "name": "郡山",
+              "nameEn": "Kōriyama"
+            }
+          ]
+        }
+      ],
+      "routeColors": {
+        "磐越東線": "#e36b96"
+      },
+      "routeDirections": {
+        "up": "いわき方面",
+        "down": "郡山方面"
+      },
+      "diagram": {
+        "mainOrder": [
+          "いわき",
+          "赤井",
+          "小川郷",
+          "江田",
+          "川前",
+          "夏井",
+          "小野新町",
+          "神俣",
+          "菅谷",
+          "大越",
+          "磐城常葉",
+          "船引",
+          "要田",
+          "三春",
+          "舞木",
+          "郡山"
+        ]
+      },
+      "circular": false,
+      "trains": {
+        "平日": {
+          "上り": [
+            {
+              "id": "banetsu-east-平日-上り-720D",
+              "no": "720D",
+              "start": "郡山",
+              "startTime": "05:28",
+              "dest": "いわき",
+              "endTime": "07:06",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "05:28",
+                  "time": "05:28"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "05:34",
+                  "time": "05:34"
+                },
+                {
+                  "station": "三春",
+                  "departure": "05:41",
+                  "time": "05:41"
+                },
+                {
+                  "station": "要田",
+                  "departure": "05:46",
+                  "time": "05:46"
+                },
+                {
+                  "station": "船引",
+                  "departure": "05:54",
+                  "time": "05:54"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "05:58",
+                  "time": "05:58"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:03",
+                  "time": "06:03"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "06:08",
+                  "time": "06:08"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "06:12",
+                  "time": "06:12"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "06:18",
+                  "departure": "06:20",
+                  "time": "06:20"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "06:24",
+                  "time": "06:24"
+                },
+                {
+                  "station": "川前",
+                  "departure": "06:34",
+                  "time": "06:34"
+                },
+                {
+                  "station": "江田",
+                  "departure": "06:44",
+                  "time": "06:44"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "06:54",
+                  "time": "06:54"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:00",
+                  "time": "07:00"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "07:06",
+                  "time": "07:06"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-1752D",
+              "no": "1752D",
+              "start": "小川郷",
+              "startTime": "07:35",
+              "dest": "いわき",
+              "endTime": "07:46",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小川郷",
+                  "departure": "07:35",
+                  "time": "07:35"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:40",
+                  "time": "07:40"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "07:46",
+                  "time": "07:46"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-722D",
+              "no": "722D",
+              "start": "郡山",
+              "startTime": "06:52",
+              "dest": "小野新町",
+              "endTime": "07:45",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "06:52",
+                  "time": "06:52"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "06:59",
+                  "time": "06:59"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:06",
+                  "time": "07:06"
+                },
+                {
+                  "station": "要田",
+                  "departure": "07:11",
+                  "time": "07:11"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:24",
+                  "time": "07:24"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:29",
+                  "time": "07:29"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:34",
+                  "time": "07:34"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:38",
+                  "time": "07:38"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "07:45",
+                  "time": "07:45"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-724D",
+              "no": "724D",
+              "start": "郡山",
+              "startTime": "07:59",
+              "dest": "いわき",
+              "endTime": "09:35",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "07:59",
+                  "time": "07:59"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:05",
+                  "time": "08:05"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:12",
+                  "time": "08:12"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:17",
+                  "time": "08:17"
+                },
+                {
+                  "station": "船引",
+                  "departure": "08:26",
+                  "time": "08:26"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "08:31",
+                  "time": "08:31"
+                },
+                {
+                  "station": "大越",
+                  "departure": "08:36",
+                  "time": "08:36"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "08:40",
+                  "time": "08:40"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "08:44",
+                  "time": "08:44"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "08:50",
+                  "departure": "08:51",
+                  "time": "08:51"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "08:55",
+                  "time": "08:55"
+                },
+                {
+                  "station": "川前",
+                  "departure": "09:05",
+                  "time": "09:05"
+                },
+                {
+                  "station": "江田",
+                  "departure": "09:15",
+                  "time": "09:15"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "09:24",
+                  "time": "09:24"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "09:30",
+                  "time": "09:30"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "09:35",
+                  "time": "09:35"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-728D",
+              "no": "728D",
+              "start": "郡山",
+              "startTime": "09:40",
+              "dest": "小野新町",
+              "endTime": "10:34",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "09:40",
+                  "time": "09:40"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "09:46",
+                  "time": "09:46"
+                },
+                {
+                  "station": "三春",
+                  "departure": "09:56",
+                  "time": "09:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "10:02",
+                  "time": "10:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "10:10",
+                  "time": "10:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "10:14",
+                  "time": "10:14"
+                },
+                {
+                  "station": "大越",
+                  "departure": "10:19",
+                  "time": "10:19"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "10:24",
+                  "time": "10:24"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "10:28",
+                  "time": "10:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "10:34",
+                  "time": "10:34"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-730D",
+              "no": "730D",
+              "start": "郡山",
+              "startTime": "11:17",
+              "dest": "小野新町",
+              "endTime": "12:09",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "11:17",
+                  "time": "11:17"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "11:23",
+                  "time": "11:23"
+                },
+                {
+                  "station": "三春",
+                  "departure": "11:31",
+                  "time": "11:31"
+                },
+                {
+                  "station": "要田",
+                  "departure": "11:36",
+                  "time": "11:36"
+                },
+                {
+                  "station": "船引",
+                  "departure": "11:45",
+                  "time": "11:45"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "11:49",
+                  "time": "11:49"
+                },
+                {
+                  "station": "大越",
+                  "departure": "11:54",
+                  "time": "11:54"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "11:59",
+                  "time": "11:59"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "12:03",
+                  "time": "12:03"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "12:09",
+                  "time": "12:09"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-732D",
+              "no": "732D",
+              "start": "郡山",
+              "startTime": "13:24",
+              "dest": "いわき",
+              "endTime": "15:00",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "13:24",
+                  "time": "13:24"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "13:30",
+                  "time": "13:30"
+                },
+                {
+                  "station": "三春",
+                  "departure": "13:37",
+                  "time": "13:37"
+                },
+                {
+                  "station": "要田",
+                  "departure": "13:42",
+                  "time": "13:42"
+                },
+                {
+                  "station": "船引",
+                  "departure": "13:50",
+                  "time": "13:50"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "13:54",
+                  "time": "13:54"
+                },
+                {
+                  "station": "大越",
+                  "departure": "13:59",
+                  "time": "13:59"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "14:04",
+                  "time": "14:04"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "14:08",
+                  "time": "14:08"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "14:14",
+                  "departure": "14:15",
+                  "time": "14:15"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "14:20",
+                  "time": "14:20"
+                },
+                {
+                  "station": "川前",
+                  "departure": "14:29",
+                  "time": "14:29"
+                },
+                {
+                  "station": "江田",
+                  "departure": "14:39",
+                  "time": "14:39"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "14:48",
+                  "time": "14:48"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "14:54",
+                  "time": "14:54"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "15:00",
+                  "time": "15:00"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-734D",
+              "no": "734D",
+              "start": "郡山",
+              "startTime": "14:18",
+              "dest": "小野新町",
+              "endTime": "15:11",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "14:18",
+                  "time": "14:18"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "14:24",
+                  "time": "14:24"
+                },
+                {
+                  "station": "三春",
+                  "departure": "14:32",
+                  "time": "14:32"
+                },
+                {
+                  "station": "要田",
+                  "departure": "14:38",
+                  "time": "14:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "14:46",
+                  "time": "14:46"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "14:50",
+                  "time": "14:50"
+                },
+                {
+                  "station": "大越",
+                  "departure": "14:56",
+                  "time": "14:56"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:01",
+                  "time": "15:01"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:05",
+                  "time": "15:05"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "15:11",
+                  "time": "15:11"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-736D",
+              "no": "736D",
+              "start": "郡山",
+              "startTime": "15:07",
+              "dest": "いわき",
+              "endTime": "16:48",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "15:07",
+                  "time": "15:07"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "15:13",
+                  "time": "15:13"
+                },
+                {
+                  "station": "三春",
+                  "departure": "15:23",
+                  "time": "15:23"
+                },
+                {
+                  "station": "要田",
+                  "departure": "15:28",
+                  "time": "15:28"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:35",
+                  "time": "15:35"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:40",
+                  "time": "15:40"
+                },
+                {
+                  "station": "大越",
+                  "departure": "15:46",
+                  "time": "15:46"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:51",
+                  "time": "15:51"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:55",
+                  "time": "15:55"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "16:01",
+                  "departure": "16:03",
+                  "time": "16:03"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "16:08",
+                  "time": "16:08"
+                },
+                {
+                  "station": "川前",
+                  "departure": "16:17",
+                  "time": "16:17"
+                },
+                {
+                  "station": "江田",
+                  "departure": "16:28",
+                  "time": "16:28"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "16:37",
+                  "time": "16:37"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "16:42",
+                  "time": "16:42"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "16:48",
+                  "time": "16:48"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-1754D",
+              "no": "1754D",
+              "start": "小川郷",
+              "startTime": "17:20",
+              "dest": "いわき",
+              "endTime": "17:31",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小川郷",
+                  "departure": "17:20",
+                  "time": "17:20"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:25",
+                  "time": "17:25"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "17:31",
+                  "time": "17:31"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-738D",
+              "no": "738D",
+              "start": "郡山",
+              "startTime": "16:43",
+              "dest": "小野新町",
+              "endTime": "17:34",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "16:43",
+                  "time": "16:43"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "16:49",
+                  "time": "16:49"
+                },
+                {
+                  "station": "三春",
+                  "departure": "16:56",
+                  "time": "16:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "17:01",
+                  "time": "17:01"
+                },
+                {
+                  "station": "船引",
+                  "departure": "17:10",
+                  "time": "17:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "17:14",
+                  "time": "17:14"
+                },
+                {
+                  "station": "大越",
+                  "departure": "17:19",
+                  "time": "17:19"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "17:24",
+                  "time": "17:24"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "17:28",
+                  "time": "17:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "17:34",
+                  "time": "17:34"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-740D",
+              "no": "740D",
+              "start": "郡山",
+              "startTime": "17:44",
+              "dest": "小野新町",
+              "endTime": "18:35",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "17:44",
+                  "time": "17:44"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "17:50",
+                  "time": "17:50"
+                },
+                {
+                  "station": "三春",
+                  "departure": "17:57",
+                  "time": "17:57"
+                },
+                {
+                  "station": "要田",
+                  "departure": "18:02",
+                  "time": "18:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "18:15",
+                  "time": "18:15"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:20",
+                  "time": "18:20"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "18:25",
+                  "time": "18:25"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "18:29",
+                  "time": "18:29"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "18:35",
+                  "time": "18:35"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-1756D",
+              "no": "1756D",
+              "start": "小野新町",
+              "startTime": "18:44",
+              "dest": "いわき",
+              "endTime": "19:29",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "18:49",
+                  "time": "18:49"
+                },
+                {
+                  "station": "川前",
+                  "departure": "18:58",
+                  "time": "18:58"
+                },
+                {
+                  "station": "江田",
+                  "departure": "19:09",
+                  "time": "19:09"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "19:18",
+                  "time": "19:18"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "19:24",
+                  "time": "19:24"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "19:29",
+                  "time": "19:29"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-742D",
+              "no": "742D",
+              "start": "郡山",
+              "startTime": "18:44",
+              "dest": "小野新町",
+              "endTime": "19:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "18:50",
+                  "time": "18:50"
+                },
+                {
+                  "station": "三春",
+                  "departure": "18:57",
+                  "time": "18:57"
+                },
+                {
+                  "station": "要田",
+                  "departure": "19:03",
+                  "time": "19:03"
+                },
+                {
+                  "station": "船引",
+                  "departure": "19:12",
+                  "time": "19:12"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "19:16",
+                  "time": "19:16"
+                },
+                {
+                  "station": "大越",
+                  "departure": "19:21",
+                  "time": "19:21"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "19:26",
+                  "time": "19:26"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "19:30",
+                  "time": "19:30"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "19:37",
+                  "time": "19:37"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-744D",
+              "no": "744D",
+              "start": "郡山",
+              "startTime": "20:02",
+              "dest": "いわき",
+              "endTime": "21:38",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "20:02",
+                  "time": "20:02"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "20:08",
+                  "time": "20:08"
+                },
+                {
+                  "station": "三春",
+                  "departure": "20:15",
+                  "time": "20:15"
+                },
+                {
+                  "station": "要田",
+                  "departure": "20:20",
+                  "time": "20:20"
+                },
+                {
+                  "station": "船引",
+                  "departure": "20:29",
+                  "time": "20:29"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "20:33",
+                  "time": "20:33"
+                },
+                {
+                  "station": "大越",
+                  "departure": "20:38",
+                  "time": "20:38"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "20:43",
+                  "time": "20:43"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "20:47",
+                  "time": "20:47"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "20:53",
+                  "departure": "20:53",
+                  "time": "20:53"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "20:58",
+                  "time": "20:58"
+                },
+                {
+                  "station": "川前",
+                  "departure": "21:07",
+                  "time": "21:07"
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "21:26",
+                  "time": "21:26"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "21:32",
+                  "time": "21:32"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "21:38",
+                  "time": "21:38"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-746D",
+              "no": "746D",
+              "start": "郡山",
+              "startTime": "21:01",
+              "dest": "小野新町",
+              "endTime": "21:54",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "21:01",
+                  "time": "21:01"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "21:07",
+                  "time": "21:07"
+                },
+                {
+                  "station": "三春",
+                  "departure": "21:18",
+                  "time": "21:18"
+                },
+                {
+                  "station": "要田",
+                  "departure": "21:23",
+                  "time": "21:23"
+                },
+                {
+                  "station": "船引",
+                  "departure": "21:30",
+                  "time": "21:30"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "21:35",
+                  "time": "21:35"
+                },
+                {
+                  "station": "大越",
+                  "departure": "21:40",
+                  "time": "21:40"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "21:44",
+                  "time": "21:44"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "21:48",
+                  "time": "21:48"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "21:54",
+                  "time": "21:54"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-748D",
+              "no": "748D",
+              "start": "郡山",
+              "startTime": "21:54",
+              "dest": "小野新町",
+              "endTime": "22:44",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "21:54",
+                  "time": "21:54"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "22:00",
+                  "time": "22:00"
+                },
+                {
+                  "station": "三春",
+                  "departure": "22:07",
+                  "time": "22:07"
+                },
+                {
+                  "station": "要田",
+                  "departure": "22:12",
+                  "time": "22:12"
+                },
+                {
+                  "station": "船引",
+                  "departure": "22:20",
+                  "time": "22:20"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "22:24",
+                  "time": "22:24"
+                },
+                {
+                  "station": "大越",
+                  "departure": "22:29",
+                  "time": "22:29"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "22:34",
+                  "time": "22:34"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "22:38",
+                  "time": "22:38"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "22:44",
+                  "time": "22:44"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-上り-750D",
+              "no": "750D",
+              "start": "郡山",
+              "startTime": "22:47",
+              "dest": "小野新町",
+              "endTime": "23:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "22:47",
+                  "time": "22:47"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "22:53",
+                  "time": "22:53"
+                },
+                {
+                  "station": "三春",
+                  "departure": "23:00",
+                  "time": "23:00"
+                },
+                {
+                  "station": "要田",
+                  "departure": "23:05",
+                  "time": "23:05"
+                },
+                {
+                  "station": "船引",
+                  "departure": "23:13",
+                  "time": "23:13"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "23:17",
+                  "time": "23:17"
+                },
+                {
+                  "station": "大越",
+                  "departure": "23:22",
+                  "time": "23:22"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "23:27",
+                  "time": "23:27"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "23:31",
+                  "time": "23:31"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "23:37",
+                  "time": "23:37"
+                }
+              ],
+              "sourceSheet": "上り平日",
+              "sourceOperationDay": "全日"
+            }
+          ],
+          "下り": [
+            {
+              "id": "banetsu-east-平日-下り-721D",
+              "no": "721D",
+              "start": "小野新町",
+              "startTime": "05:45",
+              "dest": "郡山",
+              "endTime": "06:43",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "05:45",
+                  "time": "05:45"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "05:51",
+                  "time": "05:51"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "05:55",
+                  "time": "05:55"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:03",
+                  "time": "06:03"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "06:08",
+                  "time": "06:08"
+                },
+                {
+                  "station": "船引",
+                  "departure": "06:15",
+                  "time": "06:15"
+                },
+                {
+                  "station": "要田",
+                  "departure": "06:23",
+                  "time": "06:23"
+                },
+                {
+                  "station": "三春",
+                  "departure": "06:28",
+                  "time": "06:28"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "06:36",
+                  "time": "06:36"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "06:43",
+                  "time": "06:43"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-723D",
+              "no": "723D",
+              "start": "小野新町",
+              "startTime": "06:26",
+              "dest": "郡山",
+              "endTime": "07:20",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "06:26",
+                  "time": "06:26"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "06:32",
+                  "time": "06:32"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "06:36",
+                  "time": "06:36"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:40",
+                  "time": "06:40"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "06:45",
+                  "time": "06:45"
+                },
+                {
+                  "station": "船引",
+                  "departure": "06:50",
+                  "time": "06:50"
+                },
+                {
+                  "station": "要田",
+                  "departure": "06:58",
+                  "time": "06:58"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:06",
+                  "time": "07:06"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "07:14",
+                  "time": "07:14"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "07:20",
+                  "time": "07:20"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-725D",
+              "no": "725D",
+              "start": "小野新町",
+              "startTime": "06:55",
+              "dest": "郡山",
+              "endTime": "07:48",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "06:55",
+                  "time": "06:55"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:01",
+                  "time": "07:01"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:05",
+                  "time": "07:05"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:10",
+                  "time": "07:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:14",
+                  "time": "07:14"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "要田",
+                  "departure": "07:27",
+                  "time": "07:27"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:34",
+                  "time": "07:34"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "07:42",
+                  "time": "07:42"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "07:48",
+                  "time": "07:48"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-727D",
+              "no": "727D",
+              "start": "いわき",
+              "startTime": "06:42",
+              "dest": "郡山",
+              "endTime": "08:25",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "06:42",
+                  "time": "06:42"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "06:47",
+                  "time": "06:47"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "06:54",
+                  "time": "06:54"
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "川前",
+                  "departure": "07:15",
+                  "time": "07:15"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "07:26",
+                  "time": "07:26"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "07:30",
+                  "departure": "07:31",
+                  "time": "07:31"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:38",
+                  "time": "07:38"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:42",
+                  "time": "07:42"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:47",
+                  "time": "07:47"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:51",
+                  "time": "07:51"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:56",
+                  "time": "07:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:04",
+                  "time": "08:04"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:12",
+                  "time": "08:12"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:19",
+                  "time": "08:19"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "08:25",
+                  "time": "08:25"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-729D",
+              "no": "729D",
+              "start": "小野新町",
+              "startTime": "08:01",
+              "dest": "郡山",
+              "endTime": "08:54",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "08:01",
+                  "time": "08:01"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "08:07",
+                  "time": "08:07"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "08:11",
+                  "time": "08:11"
+                },
+                {
+                  "station": "大越",
+                  "departure": "08:16",
+                  "time": "08:16"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "08:20",
+                  "time": "08:20"
+                },
+                {
+                  "station": "船引",
+                  "departure": "08:26",
+                  "time": "08:26"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:34",
+                  "time": "08:34"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:40",
+                  "time": "08:40"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:47",
+                  "time": "08:47"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "08:54",
+                  "time": "08:54"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-1751D",
+              "no": "1751D",
+              "start": "いわき",
+              "startTime": "07:15",
+              "dest": "小川郷",
+              "endTime": "07:26",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "07:15",
+                  "time": "07:15"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "小川郷",
+                  "time": "07:26",
+                  "arrival": "07:26"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-731D",
+              "no": "731D",
+              "start": "いわき",
+              "startTime": "08:30",
+              "dest": "郡山",
+              "endTime": "10:10",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "08:30",
+                  "time": "08:30"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "08:35",
+                  "time": "08:35"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "08:41",
+                  "time": "08:41"
+                },
+                {
+                  "station": "江田",
+                  "departure": "08:51",
+                  "time": "08:51"
+                },
+                {
+                  "station": "川前",
+                  "departure": "09:05",
+                  "time": "09:05"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "09:15",
+                  "time": "09:15"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "09:19",
+                  "departure": "09:19",
+                  "time": "09:19"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "09:25",
+                  "time": "09:25"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "09:29",
+                  "time": "09:29"
+                },
+                {
+                  "station": "大越",
+                  "departure": "09:34",
+                  "time": "09:34"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "09:38",
+                  "time": "09:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "09:44",
+                  "time": "09:44"
+                },
+                {
+                  "station": "要田",
+                  "departure": "09:51",
+                  "time": "09:51"
+                },
+                {
+                  "station": "三春",
+                  "departure": "09:56",
+                  "time": "09:56"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "10:04",
+                  "time": "10:04"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "10:10",
+                  "time": "10:10"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-733D",
+              "no": "733D",
+              "start": "小野新町",
+              "startTime": "11:19",
+              "dest": "郡山",
+              "endTime": "12:10",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "11:19",
+                  "time": "11:19"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "11:25",
+                  "time": "11:25"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "11:29",
+                  "time": "11:29"
+                },
+                {
+                  "station": "大越",
+                  "departure": "11:34",
+                  "time": "11:34"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "11:38",
+                  "time": "11:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "11:44",
+                  "time": "11:44"
+                },
+                {
+                  "station": "要田",
+                  "departure": "11:52",
+                  "time": "11:52"
+                },
+                {
+                  "station": "三春",
+                  "departure": "11:57",
+                  "time": "11:57"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "12:04",
+                  "time": "12:04"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "12:10",
+                  "time": "12:10"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-735D",
+              "no": "735D",
+              "start": "小野新町",
+              "startTime": "12:57",
+              "dest": "郡山",
+              "endTime": "13:51",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "12:57",
+                  "time": "12:57"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "13:03",
+                  "time": "13:03"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "13:07",
+                  "time": "13:07"
+                },
+                {
+                  "station": "大越",
+                  "departure": "13:12",
+                  "time": "13:12"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "13:16",
+                  "time": "13:16"
+                },
+                {
+                  "station": "船引",
+                  "departure": "13:21",
+                  "time": "13:21"
+                },
+                {
+                  "station": "要田",
+                  "departure": "13:29",
+                  "time": "13:29"
+                },
+                {
+                  "station": "三春",
+                  "departure": "13:38",
+                  "time": "13:38"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "13:45",
+                  "time": "13:45"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "13:51",
+                  "time": "13:51"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-737D",
+              "no": "737D",
+              "start": "いわき",
+              "startTime": "13:27",
+              "dest": "郡山",
+              "endTime": "15:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "13:27",
+                  "time": "13:27"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "13:32",
+                  "time": "13:32"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "13:38",
+                  "time": "13:38"
+                },
+                {
+                  "station": "江田",
+                  "departure": "13:49",
+                  "time": "13:49"
+                },
+                {
+                  "station": "川前",
+                  "departure": "14:01",
+                  "time": "14:01"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "14:11",
+                  "time": "14:11"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "14:15",
+                  "departure": "14:36",
+                  "time": "14:36"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "14:43",
+                  "time": "14:43"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "14:47",
+                  "time": "14:47"
+                },
+                {
+                  "station": "大越",
+                  "departure": "14:56",
+                  "time": "14:56"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:01",
+                  "time": "15:01"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:06",
+                  "time": "15:06"
+                },
+                {
+                  "station": "要田",
+                  "departure": "15:14",
+                  "time": "15:14"
+                },
+                {
+                  "station": "三春",
+                  "departure": "15:23",
+                  "time": "15:23"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "15:31",
+                  "time": "15:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "15:37",
+                  "time": "15:37"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-741D",
+              "no": "741D",
+              "start": "小野新町",
+              "startTime": "15:30",
+              "dest": "郡山",
+              "endTime": "16:22",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "15:30",
+                  "time": "15:30"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:36",
+                  "time": "15:36"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:40",
+                  "time": "15:40"
+                },
+                {
+                  "station": "大越",
+                  "departure": "15:46",
+                  "time": "15:46"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:50",
+                  "time": "15:50"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:55",
+                  "time": "15:55"
+                },
+                {
+                  "station": "要田",
+                  "departure": "16:03",
+                  "time": "16:03"
+                },
+                {
+                  "station": "三春",
+                  "departure": "16:08",
+                  "time": "16:08"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "16:16",
+                  "time": "16:16"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "16:22",
+                  "time": "16:22"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-743D",
+              "no": "743D",
+              "start": "いわき",
+              "startTime": "15:45",
+              "dest": "郡山",
+              "endTime": "17:36",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "15:45",
+                  "time": "15:45"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "15:50",
+                  "time": "15:50"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "15:56",
+                  "time": "15:56"
+                },
+                {
+                  "station": "江田",
+                  "departure": "16:06",
+                  "time": "16:06"
+                },
+                {
+                  "station": "川前",
+                  "departure": "16:17",
+                  "time": "16:17"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "16:28",
+                  "time": "16:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "16:32",
+                  "departure": "16:42",
+                  "time": "16:42"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "16:49",
+                  "time": "16:49"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "16:53",
+                  "time": "16:53"
+                },
+                {
+                  "station": "大越",
+                  "departure": "16:57",
+                  "time": "16:57"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "17:02",
+                  "time": "17:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "17:10",
+                  "time": "17:10"
+                },
+                {
+                  "station": "要田",
+                  "departure": "17:17",
+                  "time": "17:17"
+                },
+                {
+                  "station": "三春",
+                  "departure": "17:22",
+                  "time": "17:22"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "17:30",
+                  "time": "17:30"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "17:36",
+                  "time": "17:36"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-745D",
+              "no": "745D",
+              "start": "小野新町",
+              "startTime": "17:45",
+              "dest": "郡山",
+              "endTime": "18:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "17:45",
+                  "time": "17:45"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "17:52",
+                  "time": "17:52"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "17:56",
+                  "time": "17:56"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:00",
+                  "time": "18:00"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "18:05",
+                  "time": "18:05"
+                },
+                {
+                  "station": "船引",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "要田",
+                  "departure": "18:18",
+                  "time": "18:18"
+                },
+                {
+                  "station": "三春",
+                  "departure": "18:23",
+                  "time": "18:23"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "18:31",
+                  "time": "18:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "18:37",
+                  "time": "18:37"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-1753D",
+              "no": "1753D",
+              "start": "いわき",
+              "startTime": "16:59",
+              "dest": "小川郷",
+              "endTime": "17:11",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "16:59",
+                  "time": "16:59"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:05",
+                  "time": "17:05"
+                },
+                {
+                  "station": "小川郷",
+                  "time": "17:11",
+                  "arrival": "17:11"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-1755D",
+              "no": "1755D",
+              "start": "いわき",
+              "startTime": "17:50",
+              "dest": "小野新町",
+              "endTime": "18:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "17:50",
+                  "time": "17:50"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:55",
+                  "time": "17:55"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "18:01",
+                  "time": "18:01"
+                },
+                {
+                  "station": "江田",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "川前",
+                  "departure": "18:23",
+                  "time": "18:23"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "18:33",
+                  "time": "18:33"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "18:37",
+                  "time": "18:37"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-747D",
+              "no": "747D",
+              "start": "小野新町",
+              "startTime": "18:44",
+              "dest": "郡山",
+              "endTime": "19:38",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "18:50",
+                  "time": "18:50"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "18:54",
+                  "time": "18:54"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:59",
+                  "time": "18:59"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "19:03",
+                  "time": "19:03"
+                },
+                {
+                  "station": "船引",
+                  "departure": "19:11",
+                  "time": "19:11"
+                },
+                {
+                  "station": "要田",
+                  "departure": "19:19",
+                  "time": "19:19"
+                },
+                {
+                  "station": "三春",
+                  "departure": "19:24",
+                  "time": "19:24"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "19:31",
+                  "time": "19:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "19:38",
+                  "time": "19:38"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-平日-下り-749D",
+              "no": "749D",
+              "start": "いわき",
+              "startTime": "19:49",
+              "dest": "郡山",
+              "endTime": "21:32",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "19:49",
+                  "time": "19:49"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "19:54",
+                  "time": "19:54"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "20:00",
+                  "time": "20:00"
+                },
+                {
+                  "station": "江田",
+                  "departure": "20:10",
+                  "time": "20:10"
+                },
+                {
+                  "station": "川前",
+                  "departure": "20:22",
+                  "time": "20:22"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "20:32",
+                  "time": "20:32"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "20:36",
+                  "departure": "20:37",
+                  "time": "20:37"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "20:47",
+                  "time": "20:47"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "20:51",
+                  "time": "20:51"
+                },
+                {
+                  "station": "大越",
+                  "departure": "20:55",
+                  "time": "20:55"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "21:00",
+                  "time": "21:00"
+                },
+                {
+                  "station": "船引",
+                  "departure": "21:05",
+                  "time": "21:05"
+                },
+                {
+                  "station": "要田",
+                  "departure": "21:12",
+                  "time": "21:12"
+                },
+                {
+                  "station": "三春",
+                  "departure": "21:18",
+                  "time": "21:18"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "21:26",
+                  "time": "21:26"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "21:32",
+                  "time": "21:32"
+                }
+              ],
+              "sourceSheet": "下り平日",
+              "sourceOperationDay": "全日"
+            }
+          ]
+        },
+        "休日": {
+          "上り": [
+            {
+              "id": "banetsu-east-休日-上り-720D",
+              "no": "720D",
+              "start": "郡山",
+              "startTime": "05:28",
+              "dest": "いわき",
+              "endTime": "07:06",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "05:28",
+                  "time": "05:28"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "05:34",
+                  "time": "05:34"
+                },
+                {
+                  "station": "三春",
+                  "departure": "05:41",
+                  "time": "05:41"
+                },
+                {
+                  "station": "要田",
+                  "departure": "05:46",
+                  "time": "05:46"
+                },
+                {
+                  "station": "船引",
+                  "departure": "05:54",
+                  "time": "05:54"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "05:58",
+                  "time": "05:58"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:03",
+                  "time": "06:03"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "06:08",
+                  "time": "06:08"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "06:12",
+                  "time": "06:12"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "06:18",
+                  "departure": "06:20",
+                  "time": "06:20"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "06:24",
+                  "time": "06:24"
+                },
+                {
+                  "station": "川前",
+                  "departure": "06:34",
+                  "time": "06:34"
+                },
+                {
+                  "station": "江田",
+                  "departure": "06:44",
+                  "time": "06:44"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "06:54",
+                  "time": "06:54"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:00",
+                  "time": "07:00"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "07:06",
+                  "time": "07:06"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-1752D",
+              "no": "1752D",
+              "start": "小川郷",
+              "startTime": "07:35",
+              "dest": "いわき",
+              "endTime": "07:46",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小川郷",
+                  "departure": "07:35",
+                  "time": "07:35"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:40",
+                  "time": "07:40"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "07:46",
+                  "time": "07:46"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-722D",
+              "no": "722D",
+              "start": "郡山",
+              "startTime": "06:52",
+              "dest": "小野新町",
+              "endTime": "07:45",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "06:52",
+                  "time": "06:52"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "06:59",
+                  "time": "06:59"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:06",
+                  "time": "07:06"
+                },
+                {
+                  "station": "要田",
+                  "departure": "07:11",
+                  "time": "07:11"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:24",
+                  "time": "07:24"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:29",
+                  "time": "07:29"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:34",
+                  "time": "07:34"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:38",
+                  "time": "07:38"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "07:45",
+                  "time": "07:45"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-724D",
+              "no": "724D",
+              "start": "郡山",
+              "startTime": "07:59",
+              "dest": "いわき",
+              "endTime": "09:35",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "07:59",
+                  "time": "07:59"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:05",
+                  "time": "08:05"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:12",
+                  "time": "08:12"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:17",
+                  "time": "08:17"
+                },
+                {
+                  "station": "船引",
+                  "departure": "08:26",
+                  "time": "08:26"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "08:31",
+                  "time": "08:31"
+                },
+                {
+                  "station": "大越",
+                  "departure": "08:36",
+                  "time": "08:36"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "08:40",
+                  "time": "08:40"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "08:44",
+                  "time": "08:44"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "08:50",
+                  "departure": "08:51",
+                  "time": "08:51"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "08:55",
+                  "time": "08:55"
+                },
+                {
+                  "station": "川前",
+                  "departure": "09:05",
+                  "time": "09:05"
+                },
+                {
+                  "station": "江田",
+                  "departure": "09:15",
+                  "time": "09:15"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "09:24",
+                  "time": "09:24"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "09:30",
+                  "time": "09:30"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "09:35",
+                  "time": "09:35"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-728D",
+              "no": "728D",
+              "start": "郡山",
+              "startTime": "09:40",
+              "dest": "小野新町",
+              "endTime": "10:34",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "09:40",
+                  "time": "09:40"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "09:46",
+                  "time": "09:46"
+                },
+                {
+                  "station": "三春",
+                  "departure": "09:56",
+                  "time": "09:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "10:02",
+                  "time": "10:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "10:10",
+                  "time": "10:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "10:14",
+                  "time": "10:14"
+                },
+                {
+                  "station": "大越",
+                  "departure": "10:19",
+                  "time": "10:19"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "10:24",
+                  "time": "10:24"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "10:28",
+                  "time": "10:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "10:34",
+                  "time": "10:34"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-9730D",
+              "no": "9730D",
+              "start": "郡山",
+              "startTime": "10:15",
+              "dest": "いわき",
+              "endTime": "12:05",
+              "lineKind": "banetsu-east",
+              "type": "快速",
+              "service": "快速 風っこストーブいわき号",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "10:15",
+                  "time": "10:15"
+                },
+                {
+                  "station": "舞木",
+                  "pass": true
+                },
+                {
+                  "station": "三春",
+                  "departure": "10:31",
+                  "time": "10:31"
+                },
+                {
+                  "station": "要田",
+                  "pass": true
+                },
+                {
+                  "station": "船引",
+                  "departure": "10:49",
+                  "time": "10:49"
+                },
+                {
+                  "station": "磐城常葉",
+                  "pass": true
+                },
+                {
+                  "station": "大越",
+                  "pass": true
+                },
+                {
+                  "station": "菅谷",
+                  "pass": true
+                },
+                {
+                  "station": "神俣",
+                  "pass": true
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "11:14",
+                  "departure": "11:20",
+                  "time": "11:20"
+                },
+                {
+                  "station": "夏井",
+                  "pass": true
+                },
+                {
+                  "station": "川前",
+                  "pass": true
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "小川郷",
+                  "pass": true
+                },
+                {
+                  "station": "赤井",
+                  "pass": true
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "12:05",
+                  "time": "12:05"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "◆\n12月26・27日・2月13・14日運転",
+              "trainName": "風っこストーブいわき号",
+              "operatingDates": [
+                "2026-12-26",
+                "2026-12-27",
+                "2027-02-13",
+                "2027-02-14"
+              ],
+              "cars": 2,
+              "formationCountDefault": 1,
+              "defaultTrainImage": "kiha48-547",
+              "prescribedFormation": "風っこ",
+              "serviceNote": "普通車全車指定席"
+            },
+            {
+              "id": "banetsu-east-休日-上り-730D",
+              "no": "730D",
+              "start": "郡山",
+              "startTime": "11:17",
+              "dest": "小野新町",
+              "endTime": "12:09",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "11:17",
+                  "time": "11:17"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "11:23",
+                  "time": "11:23"
+                },
+                {
+                  "station": "三春",
+                  "departure": "11:31",
+                  "time": "11:31"
+                },
+                {
+                  "station": "要田",
+                  "departure": "11:36",
+                  "time": "11:36"
+                },
+                {
+                  "station": "船引",
+                  "departure": "11:45",
+                  "time": "11:45"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "11:49",
+                  "time": "11:49"
+                },
+                {
+                  "station": "大越",
+                  "departure": "11:54",
+                  "time": "11:54"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "11:59",
+                  "time": "11:59"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "12:03",
+                  "time": "12:03"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "12:09",
+                  "time": "12:09"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-732D",
+              "no": "732D",
+              "start": "郡山",
+              "startTime": "13:24",
+              "dest": "いわき",
+              "endTime": "15:00",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "13:24",
+                  "time": "13:24"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "13:30",
+                  "time": "13:30"
+                },
+                {
+                  "station": "三春",
+                  "departure": "13:37",
+                  "time": "13:37"
+                },
+                {
+                  "station": "要田",
+                  "departure": "13:42",
+                  "time": "13:42"
+                },
+                {
+                  "station": "船引",
+                  "departure": "13:50",
+                  "time": "13:50"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "13:54",
+                  "time": "13:54"
+                },
+                {
+                  "station": "大越",
+                  "departure": "13:59",
+                  "time": "13:59"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "14:04",
+                  "time": "14:04"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "14:08",
+                  "time": "14:08"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "14:14",
+                  "departure": "14:15",
+                  "time": "14:15"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "14:20",
+                  "time": "14:20"
+                },
+                {
+                  "station": "川前",
+                  "departure": "14:29",
+                  "time": "14:29"
+                },
+                {
+                  "station": "江田",
+                  "departure": "14:39",
+                  "time": "14:39"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "14:48",
+                  "time": "14:48"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "14:54",
+                  "time": "14:54"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "15:00",
+                  "time": "15:00"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-734D",
+              "no": "734D",
+              "start": "郡山",
+              "startTime": "14:18",
+              "dest": "小野新町",
+              "endTime": "15:11",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "14:18",
+                  "time": "14:18"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "14:24",
+                  "time": "14:24"
+                },
+                {
+                  "station": "三春",
+                  "departure": "14:32",
+                  "time": "14:32"
+                },
+                {
+                  "station": "要田",
+                  "departure": "14:38",
+                  "time": "14:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "14:46",
+                  "time": "14:46"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "14:50",
+                  "time": "14:50"
+                },
+                {
+                  "station": "大越",
+                  "departure": "14:56",
+                  "time": "14:56"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:01",
+                  "time": "15:01"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:05",
+                  "time": "15:05"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "15:11",
+                  "time": "15:11"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-736D",
+              "no": "736D",
+              "start": "郡山",
+              "startTime": "15:07",
+              "dest": "いわき",
+              "endTime": "16:48",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "15:07",
+                  "time": "15:07"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "15:13",
+                  "time": "15:13"
+                },
+                {
+                  "station": "三春",
+                  "departure": "15:23",
+                  "time": "15:23"
+                },
+                {
+                  "station": "要田",
+                  "departure": "15:28",
+                  "time": "15:28"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:35",
+                  "time": "15:35"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:40",
+                  "time": "15:40"
+                },
+                {
+                  "station": "大越",
+                  "departure": "15:46",
+                  "time": "15:46"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:51",
+                  "time": "15:51"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:55",
+                  "time": "15:55"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "16:01",
+                  "departure": "16:03",
+                  "time": "16:03"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "16:08",
+                  "time": "16:08"
+                },
+                {
+                  "station": "川前",
+                  "departure": "16:17",
+                  "time": "16:17"
+                },
+                {
+                  "station": "江田",
+                  "departure": "16:28",
+                  "time": "16:28"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "16:37",
+                  "time": "16:37"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "16:42",
+                  "time": "16:42"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "16:48",
+                  "time": "16:48"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-1754D",
+              "no": "1754D",
+              "start": "小川郷",
+              "startTime": "17:20",
+              "dest": "いわき",
+              "endTime": "17:31",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小川郷",
+                  "departure": "17:20",
+                  "time": "17:20"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:25",
+                  "time": "17:25"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "17:31",
+                  "time": "17:31"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-738D",
+              "no": "738D",
+              "start": "郡山",
+              "startTime": "16:43",
+              "dest": "小野新町",
+              "endTime": "17:34",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "16:43",
+                  "time": "16:43"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "16:49",
+                  "time": "16:49"
+                },
+                {
+                  "station": "三春",
+                  "departure": "16:56",
+                  "time": "16:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "17:01",
+                  "time": "17:01"
+                },
+                {
+                  "station": "船引",
+                  "departure": "17:10",
+                  "time": "17:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "17:14",
+                  "time": "17:14"
+                },
+                {
+                  "station": "大越",
+                  "departure": "17:19",
+                  "time": "17:19"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "17:24",
+                  "time": "17:24"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "17:28",
+                  "time": "17:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "17:34",
+                  "time": "17:34"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-740D",
+              "no": "740D",
+              "start": "郡山",
+              "startTime": "17:44",
+              "dest": "小野新町",
+              "endTime": "18:35",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "17:44",
+                  "time": "17:44"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "17:50",
+                  "time": "17:50"
+                },
+                {
+                  "station": "三春",
+                  "departure": "17:57",
+                  "time": "17:57"
+                },
+                {
+                  "station": "要田",
+                  "departure": "18:02",
+                  "time": "18:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "18:15",
+                  "time": "18:15"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:20",
+                  "time": "18:20"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "18:25",
+                  "time": "18:25"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "18:29",
+                  "time": "18:29"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "18:35",
+                  "time": "18:35"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-1756D",
+              "no": "1756D",
+              "start": "小野新町",
+              "startTime": "18:44",
+              "dest": "いわき",
+              "endTime": "19:29",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "18:49",
+                  "time": "18:49"
+                },
+                {
+                  "station": "川前",
+                  "departure": "18:58",
+                  "time": "18:58"
+                },
+                {
+                  "station": "江田",
+                  "departure": "19:09",
+                  "time": "19:09"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "19:18",
+                  "time": "19:18"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "19:24",
+                  "time": "19:24"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "19:29",
+                  "time": "19:29"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-742D",
+              "no": "742D",
+              "start": "郡山",
+              "startTime": "18:44",
+              "dest": "小野新町",
+              "endTime": "19:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "18:50",
+                  "time": "18:50"
+                },
+                {
+                  "station": "三春",
+                  "departure": "18:57",
+                  "time": "18:57"
+                },
+                {
+                  "station": "要田",
+                  "departure": "19:03",
+                  "time": "19:03"
+                },
+                {
+                  "station": "船引",
+                  "departure": "19:12",
+                  "time": "19:12"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "19:16",
+                  "time": "19:16"
+                },
+                {
+                  "station": "大越",
+                  "departure": "19:21",
+                  "time": "19:21"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "19:26",
+                  "time": "19:26"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "19:30",
+                  "time": "19:30"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "19:37",
+                  "time": "19:37"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-744D",
+              "no": "744D",
+              "start": "郡山",
+              "startTime": "20:02",
+              "dest": "いわき",
+              "endTime": "21:38",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "20:02",
+                  "time": "20:02"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "20:08",
+                  "time": "20:08"
+                },
+                {
+                  "station": "三春",
+                  "departure": "20:15",
+                  "time": "20:15"
+                },
+                {
+                  "station": "要田",
+                  "departure": "20:20",
+                  "time": "20:20"
+                },
+                {
+                  "station": "船引",
+                  "departure": "20:29",
+                  "time": "20:29"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "20:33",
+                  "time": "20:33"
+                },
+                {
+                  "station": "大越",
+                  "departure": "20:38",
+                  "time": "20:38"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "20:43",
+                  "time": "20:43"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "20:47",
+                  "time": "20:47"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "20:53",
+                  "departure": "20:53",
+                  "time": "20:53"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "20:58",
+                  "time": "20:58"
+                },
+                {
+                  "station": "川前",
+                  "departure": "21:07",
+                  "time": "21:07"
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "21:26",
+                  "time": "21:26"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "21:32",
+                  "time": "21:32"
+                },
+                {
+                  "station": "いわき",
+                  "arrival": "21:38",
+                  "time": "21:38"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-746D",
+              "no": "746D",
+              "start": "郡山",
+              "startTime": "21:01",
+              "dest": "小野新町",
+              "endTime": "21:54",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "21:01",
+                  "time": "21:01"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "21:07",
+                  "time": "21:07"
+                },
+                {
+                  "station": "三春",
+                  "departure": "21:18",
+                  "time": "21:18"
+                },
+                {
+                  "station": "要田",
+                  "departure": "21:23",
+                  "time": "21:23"
+                },
+                {
+                  "station": "船引",
+                  "departure": "21:30",
+                  "time": "21:30"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "21:35",
+                  "time": "21:35"
+                },
+                {
+                  "station": "大越",
+                  "departure": "21:40",
+                  "time": "21:40"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "21:44",
+                  "time": "21:44"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "21:48",
+                  "time": "21:48"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "21:54",
+                  "time": "21:54"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-748D",
+              "no": "748D",
+              "start": "郡山",
+              "startTime": "21:54",
+              "dest": "小野新町",
+              "endTime": "22:44",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "21:54",
+                  "time": "21:54"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "22:00",
+                  "time": "22:00"
+                },
+                {
+                  "station": "三春",
+                  "departure": "22:07",
+                  "time": "22:07"
+                },
+                {
+                  "station": "要田",
+                  "departure": "22:12",
+                  "time": "22:12"
+                },
+                {
+                  "station": "船引",
+                  "departure": "22:20",
+                  "time": "22:20"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "22:24",
+                  "time": "22:24"
+                },
+                {
+                  "station": "大越",
+                  "departure": "22:29",
+                  "time": "22:29"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "22:34",
+                  "time": "22:34"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "22:38",
+                  "time": "22:38"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "22:44",
+                  "time": "22:44"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-上り-750D",
+              "no": "750D",
+              "start": "郡山",
+              "startTime": "22:47",
+              "dest": "小野新町",
+              "endTime": "23:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "郡山",
+                  "departure": "22:47",
+                  "time": "22:47"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "22:53",
+                  "time": "22:53"
+                },
+                {
+                  "station": "三春",
+                  "departure": "23:00",
+                  "time": "23:00"
+                },
+                {
+                  "station": "要田",
+                  "departure": "23:05",
+                  "time": "23:05"
+                },
+                {
+                  "station": "船引",
+                  "departure": "23:13",
+                  "time": "23:13"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "23:17",
+                  "time": "23:17"
+                },
+                {
+                  "station": "大越",
+                  "departure": "23:22",
+                  "time": "23:22"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "23:27",
+                  "time": "23:27"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "23:31",
+                  "time": "23:31"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "23:37",
+                  "time": "23:37"
+                }
+              ],
+              "sourceSheet": "上り土休日",
+              "sourceOperationDay": "全日"
+            }
+          ],
+          "下り": [
+            {
+              "id": "banetsu-east-休日-下り-721D",
+              "no": "721D",
+              "start": "小野新町",
+              "startTime": "05:45",
+              "dest": "郡山",
+              "endTime": "06:43",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "05:45",
+                  "time": "05:45"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "05:51",
+                  "time": "05:51"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "05:55",
+                  "time": "05:55"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:03",
+                  "time": "06:03"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "06:08",
+                  "time": "06:08"
+                },
+                {
+                  "station": "船引",
+                  "departure": "06:15",
+                  "time": "06:15"
+                },
+                {
+                  "station": "要田",
+                  "departure": "06:23",
+                  "time": "06:23"
+                },
+                {
+                  "station": "三春",
+                  "departure": "06:28",
+                  "time": "06:28"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "06:36",
+                  "time": "06:36"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "06:43",
+                  "time": "06:43"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-723D",
+              "no": "723D",
+              "start": "小野新町",
+              "startTime": "06:26",
+              "dest": "郡山",
+              "endTime": "07:20",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "06:26",
+                  "time": "06:26"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "06:32",
+                  "time": "06:32"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "06:36",
+                  "time": "06:36"
+                },
+                {
+                  "station": "大越",
+                  "departure": "06:40",
+                  "time": "06:40"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "06:45",
+                  "time": "06:45"
+                },
+                {
+                  "station": "船引",
+                  "departure": "06:50",
+                  "time": "06:50"
+                },
+                {
+                  "station": "要田",
+                  "departure": "06:58",
+                  "time": "06:58"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:06",
+                  "time": "07:06"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "07:14",
+                  "time": "07:14"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "07:20",
+                  "time": "07:20"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-725D",
+              "no": "725D",
+              "start": "小野新町",
+              "startTime": "06:55",
+              "dest": "郡山",
+              "endTime": "07:48",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "06:55",
+                  "time": "06:55"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:01",
+                  "time": "07:01"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:05",
+                  "time": "07:05"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:10",
+                  "time": "07:10"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:14",
+                  "time": "07:14"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "要田",
+                  "departure": "07:27",
+                  "time": "07:27"
+                },
+                {
+                  "station": "三春",
+                  "departure": "07:34",
+                  "time": "07:34"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "07:42",
+                  "time": "07:42"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "07:48",
+                  "time": "07:48"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-727D",
+              "no": "727D",
+              "start": "いわき",
+              "startTime": "06:42",
+              "dest": "郡山",
+              "endTime": "08:25",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "06:42",
+                  "time": "06:42"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "06:47",
+                  "time": "06:47"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "06:54",
+                  "time": "06:54"
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "川前",
+                  "departure": "07:15",
+                  "time": "07:15"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "07:26",
+                  "time": "07:26"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "07:30",
+                  "departure": "07:31",
+                  "time": "07:31"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "07:38",
+                  "time": "07:38"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "07:42",
+                  "time": "07:42"
+                },
+                {
+                  "station": "大越",
+                  "departure": "07:47",
+                  "time": "07:47"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "07:51",
+                  "time": "07:51"
+                },
+                {
+                  "station": "船引",
+                  "departure": "07:56",
+                  "time": "07:56"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:04",
+                  "time": "08:04"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:12",
+                  "time": "08:12"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:19",
+                  "time": "08:19"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "08:25",
+                  "time": "08:25"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-729D",
+              "no": "729D",
+              "start": "小野新町",
+              "startTime": "08:01",
+              "dest": "郡山",
+              "endTime": "08:54",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "08:01",
+                  "time": "08:01"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "08:07",
+                  "time": "08:07"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "08:11",
+                  "time": "08:11"
+                },
+                {
+                  "station": "大越",
+                  "departure": "08:16",
+                  "time": "08:16"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "08:20",
+                  "time": "08:20"
+                },
+                {
+                  "station": "船引",
+                  "departure": "08:26",
+                  "time": "08:26"
+                },
+                {
+                  "station": "要田",
+                  "departure": "08:34",
+                  "time": "08:34"
+                },
+                {
+                  "station": "三春",
+                  "departure": "08:40",
+                  "time": "08:40"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "08:47",
+                  "time": "08:47"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "08:54",
+                  "time": "08:54"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-1751D",
+              "no": "1751D",
+              "start": "いわき",
+              "startTime": "07:15",
+              "dest": "小川郷",
+              "endTime": "07:26",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "07:15",
+                  "time": "07:15"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "07:20",
+                  "time": "07:20"
+                },
+                {
+                  "station": "小川郷",
+                  "time": "07:26",
+                  "arrival": "07:26"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-731D",
+              "no": "731D",
+              "start": "いわき",
+              "startTime": "08:30",
+              "dest": "郡山",
+              "endTime": "10:10",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "08:30",
+                  "time": "08:30"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "08:35",
+                  "time": "08:35"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "08:41",
+                  "time": "08:41"
+                },
+                {
+                  "station": "江田",
+                  "departure": "08:51",
+                  "time": "08:51"
+                },
+                {
+                  "station": "川前",
+                  "departure": "09:05",
+                  "time": "09:05"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "09:15",
+                  "time": "09:15"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "09:19",
+                  "departure": "09:19",
+                  "time": "09:19"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "09:25",
+                  "time": "09:25"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "09:29",
+                  "time": "09:29"
+                },
+                {
+                  "station": "大越",
+                  "departure": "09:34",
+                  "time": "09:34"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "09:38",
+                  "time": "09:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "09:44",
+                  "time": "09:44"
+                },
+                {
+                  "station": "要田",
+                  "departure": "09:51",
+                  "time": "09:51"
+                },
+                {
+                  "station": "三春",
+                  "departure": "09:56",
+                  "time": "09:56"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "10:04",
+                  "time": "10:04"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "10:10",
+                  "time": "10:10"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-733D",
+              "no": "733D",
+              "start": "小野新町",
+              "startTime": "11:19",
+              "dest": "郡山",
+              "endTime": "12:10",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "11:19",
+                  "time": "11:19"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "11:25",
+                  "time": "11:25"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "11:29",
+                  "time": "11:29"
+                },
+                {
+                  "station": "大越",
+                  "departure": "11:34",
+                  "time": "11:34"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "11:38",
+                  "time": "11:38"
+                },
+                {
+                  "station": "船引",
+                  "departure": "11:44",
+                  "time": "11:44"
+                },
+                {
+                  "station": "要田",
+                  "departure": "11:52",
+                  "time": "11:52"
+                },
+                {
+                  "station": "三春",
+                  "departure": "11:57",
+                  "time": "11:57"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "12:04",
+                  "time": "12:04"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "12:10",
+                  "time": "12:10"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-735D",
+              "no": "735D",
+              "start": "小野新町",
+              "startTime": "12:57",
+              "dest": "郡山",
+              "endTime": "13:51",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "12:57",
+                  "time": "12:57"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "13:03",
+                  "time": "13:03"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "13:07",
+                  "time": "13:07"
+                },
+                {
+                  "station": "大越",
+                  "departure": "13:12",
+                  "time": "13:12"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "13:16",
+                  "time": "13:16"
+                },
+                {
+                  "station": "船引",
+                  "departure": "13:21",
+                  "time": "13:21"
+                },
+                {
+                  "station": "要田",
+                  "departure": "13:29",
+                  "time": "13:29"
+                },
+                {
+                  "station": "三春",
+                  "departure": "13:38",
+                  "time": "13:38"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "13:45",
+                  "time": "13:45"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "13:51",
+                  "time": "13:51"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-737D",
+              "no": "737D",
+              "start": "いわき",
+              "startTime": "13:27",
+              "dest": "郡山",
+              "endTime": "15:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "13:27",
+                  "time": "13:27"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "13:32",
+                  "time": "13:32"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "13:38",
+                  "time": "13:38"
+                },
+                {
+                  "station": "江田",
+                  "departure": "13:49",
+                  "time": "13:49"
+                },
+                {
+                  "station": "川前",
+                  "departure": "14:01",
+                  "time": "14:01"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "14:11",
+                  "time": "14:11"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "14:15",
+                  "departure": "14:36",
+                  "time": "14:36"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "14:43",
+                  "time": "14:43"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "14:47",
+                  "time": "14:47"
+                },
+                {
+                  "station": "大越",
+                  "departure": "14:56",
+                  "time": "14:56"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:01",
+                  "time": "15:01"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:06",
+                  "time": "15:06"
+                },
+                {
+                  "station": "要田",
+                  "departure": "15:14",
+                  "time": "15:14"
+                },
+                {
+                  "station": "三春",
+                  "departure": "15:23",
+                  "time": "15:23"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "15:31",
+                  "time": "15:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "15:37",
+                  "time": "15:37"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-741D",
+              "no": "741D",
+              "start": "小野新町",
+              "startTime": "15:30",
+              "dest": "郡山",
+              "endTime": "16:22",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "15:30",
+                  "time": "15:30"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "15:36",
+                  "time": "15:36"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "15:40",
+                  "time": "15:40"
+                },
+                {
+                  "station": "大越",
+                  "departure": "15:46",
+                  "time": "15:46"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "15:50",
+                  "time": "15:50"
+                },
+                {
+                  "station": "船引",
+                  "departure": "15:55",
+                  "time": "15:55"
+                },
+                {
+                  "station": "要田",
+                  "departure": "16:03",
+                  "time": "16:03"
+                },
+                {
+                  "station": "三春",
+                  "departure": "16:08",
+                  "time": "16:08"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "16:16",
+                  "time": "16:16"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "16:22",
+                  "time": "16:22"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-9737D",
+              "no": "9737D",
+              "start": "いわき",
+              "startTime": "14:30",
+              "dest": "郡山",
+              "endTime": "16:57",
+              "lineKind": "banetsu-east",
+              "type": "快速",
+              "service": "快速 風っこストーブいわき号",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "14:30",
+                  "time": "14:30"
+                },
+                {
+                  "station": "赤井",
+                  "pass": true
+                },
+                {
+                  "station": "小川郷",
+                  "pass": true
+                },
+                {
+                  "station": "江田",
+                  "pass": true
+                },
+                {
+                  "station": "川前",
+                  "pass": true
+                },
+                {
+                  "station": "夏井",
+                  "pass": true
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "15:27",
+                  "departure": "15:43",
+                  "time": "15:43"
+                },
+                {
+                  "station": "神俣",
+                  "pass": true
+                },
+                {
+                  "station": "菅谷",
+                  "pass": true
+                },
+                {
+                  "station": "大越",
+                  "pass": true
+                },
+                {
+                  "station": "磐城常葉",
+                  "pass": true
+                },
+                {
+                  "station": "船引",
+                  "departure": "16:14",
+                  "time": "16:14"
+                },
+                {
+                  "station": "要田",
+                  "pass": true
+                },
+                {
+                  "station": "三春",
+                  "departure": "16:29",
+                  "time": "16:29"
+                },
+                {
+                  "station": "舞木",
+                  "pass": true
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "16:57",
+                  "time": "16:57"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "◆\n12月26・27日・2月13・14日運転",
+              "trainName": "風っこストーブいわき号",
+              "operatingDates": [
+                "2026-12-26",
+                "2026-12-27",
+                "2027-02-13",
+                "2027-02-14"
+              ],
+              "cars": 2,
+              "formationCountDefault": 1,
+              "defaultTrainImage": "kiha48-547",
+              "prescribedFormation": "風っこ",
+              "serviceNote": "普通車全車指定席"
+            },
+            {
+              "id": "banetsu-east-休日-下り-743D",
+              "no": "743D",
+              "start": "いわき",
+              "startTime": "15:45",
+              "dest": "郡山",
+              "endTime": "17:36",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "15:45",
+                  "time": "15:45"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "15:50",
+                  "time": "15:50"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "15:56",
+                  "time": "15:56"
+                },
+                {
+                  "station": "江田",
+                  "departure": "16:06",
+                  "time": "16:06"
+                },
+                {
+                  "station": "川前",
+                  "departure": "16:17",
+                  "time": "16:17"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "16:28",
+                  "time": "16:28"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "16:32",
+                  "departure": "16:42",
+                  "time": "16:42"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "16:49",
+                  "time": "16:49"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "16:53",
+                  "time": "16:53"
+                },
+                {
+                  "station": "大越",
+                  "departure": "16:57",
+                  "time": "16:57"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "17:02",
+                  "time": "17:02"
+                },
+                {
+                  "station": "船引",
+                  "departure": "17:10",
+                  "time": "17:10"
+                },
+                {
+                  "station": "要田",
+                  "departure": "17:17",
+                  "time": "17:17"
+                },
+                {
+                  "station": "三春",
+                  "departure": "17:22",
+                  "time": "17:22"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "17:30",
+                  "time": "17:30"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "17:36",
+                  "time": "17:36"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-745D",
+              "no": "745D",
+              "start": "小野新町",
+              "startTime": "17:45",
+              "dest": "郡山",
+              "endTime": "18:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "17:45",
+                  "time": "17:45"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "17:52",
+                  "time": "17:52"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "17:56",
+                  "time": "17:56"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:00",
+                  "time": "18:00"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "18:05",
+                  "time": "18:05"
+                },
+                {
+                  "station": "船引",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "要田",
+                  "departure": "18:18",
+                  "time": "18:18"
+                },
+                {
+                  "station": "三春",
+                  "departure": "18:23",
+                  "time": "18:23"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "18:31",
+                  "time": "18:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "18:37",
+                  "time": "18:37"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-1753D",
+              "no": "1753D",
+              "start": "いわき",
+              "startTime": "16:59",
+              "dest": "小川郷",
+              "endTime": "17:11",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "16:59",
+                  "time": "16:59"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:05",
+                  "time": "17:05"
+                },
+                {
+                  "station": "小川郷",
+                  "time": "17:11",
+                  "arrival": "17:11"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-1755D",
+              "no": "1755D",
+              "start": "いわき",
+              "startTime": "17:50",
+              "dest": "小野新町",
+              "endTime": "18:37",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "17:50",
+                  "time": "17:50"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "17:55",
+                  "time": "17:55"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "18:01",
+                  "time": "18:01"
+                },
+                {
+                  "station": "江田",
+                  "departure": "18:11",
+                  "time": "18:11"
+                },
+                {
+                  "station": "川前",
+                  "departure": "18:23",
+                  "time": "18:23"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "18:33",
+                  "time": "18:33"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "18:37",
+                  "time": "18:37"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-747D",
+              "no": "747D",
+              "start": "小野新町",
+              "startTime": "18:44",
+              "dest": "郡山",
+              "endTime": "19:38",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "小野新町",
+                  "departure": "18:44",
+                  "time": "18:44"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "18:50",
+                  "time": "18:50"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "18:54",
+                  "time": "18:54"
+                },
+                {
+                  "station": "大越",
+                  "departure": "18:59",
+                  "time": "18:59"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "19:03",
+                  "time": "19:03"
+                },
+                {
+                  "station": "船引",
+                  "departure": "19:11",
+                  "time": "19:11"
+                },
+                {
+                  "station": "要田",
+                  "departure": "19:19",
+                  "time": "19:19"
+                },
+                {
+                  "station": "三春",
+                  "departure": "19:24",
+                  "time": "19:24"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "19:31",
+                  "time": "19:31"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "19:38",
+                  "time": "19:38"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            },
+            {
+              "id": "banetsu-east-休日-下り-749D",
+              "no": "749D",
+              "start": "いわき",
+              "startTime": "19:49",
+              "dest": "郡山",
+              "endTime": "21:32",
+              "lineKind": "banetsu-east",
+              "type": "普通",
+              "service": "普通",
+              "formationFamily": "banetsu-east",
+              "servedLineNames": [
+                "磐越東線"
+              ],
+              "stops": [
+                {
+                  "station": "いわき",
+                  "departure": "19:49",
+                  "time": "19:49"
+                },
+                {
+                  "station": "赤井",
+                  "departure": "19:54",
+                  "time": "19:54"
+                },
+                {
+                  "station": "小川郷",
+                  "departure": "20:00",
+                  "time": "20:00"
+                },
+                {
+                  "station": "江田",
+                  "departure": "20:10",
+                  "time": "20:10"
+                },
+                {
+                  "station": "川前",
+                  "departure": "20:22",
+                  "time": "20:22"
+                },
+                {
+                  "station": "夏井",
+                  "departure": "20:32",
+                  "time": "20:32"
+                },
+                {
+                  "station": "小野新町",
+                  "arrival": "20:36",
+                  "departure": "20:37",
+                  "time": "20:37"
+                },
+                {
+                  "station": "神俣",
+                  "departure": "20:47",
+                  "time": "20:47"
+                },
+                {
+                  "station": "菅谷",
+                  "departure": "20:51",
+                  "time": "20:51"
+                },
+                {
+                  "station": "大越",
+                  "departure": "20:55",
+                  "time": "20:55"
+                },
+                {
+                  "station": "磐城常葉",
+                  "departure": "21:00",
+                  "time": "21:00"
+                },
+                {
+                  "station": "船引",
+                  "departure": "21:05",
+                  "time": "21:05"
+                },
+                {
+                  "station": "要田",
+                  "departure": "21:12",
+                  "time": "21:12"
+                },
+                {
+                  "station": "三春",
+                  "departure": "21:18",
+                  "time": "21:18"
+                },
+                {
+                  "station": "舞木",
+                  "departure": "21:26",
+                  "time": "21:26"
+                },
+                {
+                  "station": "郡山",
+                  "arrival": "21:32",
+                  "time": "21:32"
+                }
+              ],
+              "sourceSheet": "下り土休日",
+              "sourceOperationDay": "全日"
+            }
+          ]
+        }
+      },
+      "formations": [
+        {
+          "type": "キハ110系",
+          "family": "banetsu-east",
+          "routeNames": [
+            "磐越東線"
+          ],
+          "typeImg": "kiha110_noimage",
+          "showTypeOption": false,
+          "selectableType": false,
+          "items": [
+            {
+              "id": "キハ110-102",
+              "name": "キハ110-102",
+              "type": "キハ110形100番台",
+              "cars": 1,
+              "carNames": [
+                "キハ110-102"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha110-102"
+            },
+            {
+              "id": "キハ110-103",
+              "name": "キハ110-103",
+              "type": "キハ110形100番台",
+              "cars": 1,
+              "carNames": [
+                "キハ110-103"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha110-103"
+            },
+            {
+              "id": "キハ110-104",
+              "name": "キハ110-104",
+              "type": "キハ110形100番台",
+              "cars": 1,
+              "carNames": [
+                "キハ110-104"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha110-104"
+            },
+            {
+              "id": "キハ111-101",
+              "name": "キハ111-101",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-101",
+                "キハ111-101"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-101"
+            },
+            {
+              "id": "キハ111-102",
+              "name": "キハ111-102",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-102",
+                "キハ111-102"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-102"
+            },
+            {
+              "id": "キハ111-103",
+              "name": "キハ111-103",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-103",
+                "キハ111-103"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-103"
+            },
+            {
+              "id": "キハ111-104",
+              "name": "キハ111-104",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-104",
+                "キハ111-104"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-104"
+            },
+            {
+              "id": "キハ111-105",
+              "name": "キハ111-105",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-105",
+                "キハ111-105"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-105"
+            },
+            {
+              "id": "キハ111-106",
+              "name": "キハ111-106",
+              "type": "キハ111・112形100番台",
+              "cars": 2,
+              "carNames": [
+                "キハ112-106",
+                "キハ111-106"
+              ],
+              "manufacturingYear": "1991年",
+              "manufacturer": "新潟鐵工所",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha111-106"
+            }
+          ]
+        },
+        {
+          "type": "キハ48形 びゅうコースター風っこ",
+          "family": "banetsu-east",
+          "routeNames": [
+            "磐越東線"
+          ],
+          "typeImg": "kiha48-547",
+          "showTypeOption": false,
+          "selectableType": false,
+          "items": [
+            {
+              "id": "風っこ",
+              "name": "風っこ",
+              "type": "キハ48形",
+              "cars": 2,
+              "carNames": [
+                "キハ48-547",
+                "キハ48-1541"
+              ],
+              "manufacturingYear": "1980年",
+              "manufacturer": "富士重工業",
+              "womenOnlyCars": [],
+              "weakCoolingCars": [],
+              "img": "kiha48-547",
+              "rebuildYear": "2000年",
+              "rebuildManufacturer": "新潟鐵工所"
+            }
+          ]
+        }
+      ],
+      "vehicleToFormation": {
+        "キハ110-102": "キハ110-102",
+        "キハ110-103": "キハ110-103",
+        "キハ110-104": "キハ110-104",
+        "キハ112-101": "キハ111-101",
+        "キハ111-101": "キハ111-101",
+        "キハ112-102": "キハ111-102",
+        "キハ111-102": "キハ111-102",
+        "キハ112-103": "キハ111-103",
+        "キハ111-103": "キハ111-103",
+        "キハ112-104": "キハ111-104",
+        "キハ111-104": "キハ111-104",
+        "キハ112-105": "キハ111-105",
+        "キハ111-105": "キハ111-105",
+        "キハ112-106": "キハ111-106",
+        "キハ111-106": "キハ111-106",
+        "キハ48-547": "風っこ",
+        "キハ48-1541": "風っこ"
+      },
+      "operationChains": {
+        "平日": [
+          [
+            "720D",
+            "1751D",
+            "1752D",
+            "731D",
+            "730D",
+            "735D",
+            "734D",
+            "741D",
+            "738D",
+            "745D",
+            "742D"
+          ],
+          [
+            "721D",
+            "722D",
+            "729D",
+            "728D",
+            "733D",
+            "732D",
+            "743D",
+            "740D",
+            "747D",
+            "744D"
+          ],
+          [
+            "723D",
+            "750D"
+          ],
+          [
+            "727D",
+            "736D",
+            "1753D",
+            "1754D",
+            "1755D",
+            "1756D",
+            "749D",
+            "748D"
+          ],
+          [
+            "725D",
+            "724D",
+            "737D",
+            "746D"
+          ]
+        ],
+        "休日": [
+          [
+            "720D",
+            "1751D",
+            "1752D",
+            "731D",
+            "730D",
+            "735D",
+            "734D",
+            "741D",
+            "738D",
+            "745D",
+            "742D"
+          ],
+          [
+            "721D",
+            "722D",
+            "729D",
+            "728D",
+            "733D",
+            "732D",
+            "743D",
+            "740D",
+            "747D",
+            "744D"
+          ],
+          [
+            "723D",
+            "750D"
+          ],
+          [
+            "727D",
+            "736D",
+            "1753D",
+            "1754D",
+            "1755D",
+            "1756D",
+            "749D",
+            "748D"
+          ],
+          [
+            "725D",
+            "724D",
+            "737D",
+            "746D"
+          ],
+          [
+            "9730D",
+            "9737D"
+          ]
+        ]
+      },
+      "operationChainsNote": "時刻表の着発駅・時刻が一致する折返しを仮接続。実際の車両運用・増解結を示す資料は未提供。",
+      "timetableValidityNote": "通常列車の時刻表適用期間は添付に記載なし。風っこは operatingDates の4日間のみ。",
+      "formationNote": "2026年12月時点の磐越東線向け車両9編成（15両）および臨時風っこ2両。只見線・あかべこ専用および転用済編成は対象外。通常列車の編成数は実際の運用を示す資料未提供のため最大3編成入力可能な設定。",
+      "sources": [
+        "ユーザー提供時刻表4件",
+        "https://4gousya.net/jr_e/4270.php",
+        "https://itreni.net/jnrkeishikipage/dc/dc100/jrdc111_100.html",
+        "https://raillab.jp/car/53819",
+        "https://raillab.jp/car/53821",
+        "https://senkoriexpress.sakura.ne.jp/keishiki_joifurutrein8.html",
+        "https://timetables.jreast.co.jp/2701/train/180/183021.html",
+        "https://timetables.jreast.co.jp/2701/train/180/183031.html"
+      ]
+    }
+  }
+}
