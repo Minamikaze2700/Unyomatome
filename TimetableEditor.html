@@ -265,21 +265,22 @@ table.paper-timetable td.sticky-col2{
   font-weight:800;
   color:#444;
   border-right:2px solid #555;
-  box-shadow:4px 0 6px -2px rgba(0,0,0,0.16);
 }
 table.paper-timetable thead th.sticky-col2{
   z-index:65;
   background:#e0e0e0;
 }
 
-/* 3列目以降のスクロールセルは z-index を低く保ち、2列目の右端より左へ絶対に描画がはみ出さない */
-table.paper-timetable th.train-col-head,
+/* 時刻セルは通常スクロール、列車見出しは縦方向のみ固定。
+   固定駅名列（50）と左上の見出し（65）は列車見出しより常に手前に置く。 */
 table.paper-timetable td.tt-cell{
   position:relative;
   z-index:1;
 }
 table.paper-timetable thead th.train-col-head{
-  z-index:15;
+  position:sticky;
+  top:0;
+  z-index:20;
 }
 
 /* 長押し＋移動（ドラッグ並び替え）用ハンドル＆ハイライト */
@@ -413,7 +414,8 @@ th.train-col-head.drop-target-right{
 
 /* セル長押しによる長方形（列車列単位）選択ハイライト */
 th.train-col-head.rect-col-selected{
-  background:rgba(211, 47, 47, 0.14) !important;
+  /* 固定ヘッダーの背後の時刻セルが透けないよう既存の赤色を不透明化。 */
+  background:#e7d0d0 !important;
   box-shadow:inset 0 0 0 2px #d32f2f;
 }
 td.tt-cell.rect-train-selected{
@@ -2828,7 +2830,7 @@ function toggleTypeDropdown(event){
   wrap.classList.toggle('open', shouldOpen);
   trigger.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
   const head = wrap.closest('.train-col-head');
-  if(head) head.style.zIndex = shouldOpen ? '100' : '';
+  if(head) head.style.zIndex = shouldOpen ? '45' : '';
   if(shouldOpen){
     const selected = wrap.querySelector('.type-dropdown-option[aria-selected="true"]');
     selected?.focus({preventScroll:true});
@@ -3108,29 +3110,24 @@ function setCellTime(cIdx, stationId, kind, inputEl){
    ========================================================= */
 function ensureCellVisibleInViewport(el){
   if(!el) return;
-  const chrome = document.getElementById('topFixedChrome');
-  const toolbar = document.getElementById('timetableToolbar');
-  const thead = document.querySelector('#paperTimetable thead');
-  const topObstacleHeight = (chrome?.offsetHeight || 0) + (toolbar?.offsetHeight || 0) + (thead?.offsetHeight || 36);
-
-  const rect = el.getBoundingClientRect();
-  if(rect.top < topObstacleHeight + 8){
-    const diff = (topObstacleHeight + 14) - rect.top;
-    window.scrollBy({ top: -diff, behavior: 'smooth' });
-  } else if(rect.bottom > window.innerHeight - 12){
-    const diff = rect.bottom - (window.innerHeight - 18);
-    window.scrollBy({ top: diff, behavior: 'smooth' });
-  }
-
   const scrollArea = document.getElementById('timetableScrollArea');
-  if(scrollArea){
-    const stickyW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-total-w')) || 324;
-    const areaRect = scrollArea.getBoundingClientRect();
-    if(rect.left < areaRect.left + stickyW + 6){
-      scrollArea.scrollLeft -= (areaRect.left + stickyW + 12) - rect.left;
-    } else if(rect.right > areaRect.right - 10){
-      scrollArea.scrollLeft += rect.right - (areaRect.right - 16);
-    }
+  if(!scrollArea)return;
+  const thead = document.querySelector('#paperTimetable thead');
+  const areaRect = scrollArea.getBoundingClientRect();
+  const rect = el.getBoundingClientRect();
+  // 縦スクロールの主体はwindowではなく時刻表の内側。固定した見出しの高さを除く。
+  const visibleTop = areaRect.top + (thead?.offsetHeight || 36);
+  const visibleBottom = areaRect.top + scrollArea.clientHeight;
+  if(rect.top < visibleTop + 6){
+    scrollArea.scrollTop -= (visibleTop + 6) - rect.top;
+  } else if(rect.bottom > visibleBottom - 6){
+    scrollArea.scrollTop += rect.bottom - (visibleBottom - 6);
+  }
+  const stickyW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-total-w')) || 324;
+  if(rect.left < areaRect.left + stickyW + 6){
+    scrollArea.scrollLeft -= (areaRect.left + stickyW + 12) - rect.left;
+  } else if(rect.right > areaRect.right - 10){
+    scrollArea.scrollLeft += rect.right - (areaRect.right - 16);
   }
 }
 
