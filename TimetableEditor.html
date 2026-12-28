@@ -208,6 +208,11 @@ table.paper-timetable th, table.paper-timetable td{
   vertical-align:middle;
   background-clip:padding-box;
 }
+/* 駅単位の区切り。着・発の同一駅内は従来どおり細線。 */
+table.paper-timetable tbody tr[data-station-end] > td,
+table.paper-timetable tbody td.sticky-col[data-disp-st-idx]{
+  border-bottom:2px solid #65696c;
+}
 table.paper-timetable thead tr:first-child th{
   border-top:1px solid #999;
 }
@@ -2136,7 +2141,8 @@ function timetableWriteCell(tr,station,kind,rawValue,occurrence=0,dir=ttActiveDi
 function timetableCellFlags(tr,row,rowIndex,rows,dir,map=null){
   const info=timetableCellInfo(tr,row,dir,map);
   const hasTime=info.fields.some(field=>field.value);
-  const impossible=!edHasVisits(tr)&&!state.circular&&isImpossibleFromLastTimedStation(tr,row.station.name,rowIndex,rows,dir);
+  // JSONから停車順を保持した列車も通常列車と同じ接続判定を行う。
+  const impossible=!hasTime&&isImpossibleFromLastTimedStation(tr,row.station.name,rowIndex,rows,dir);
   return {...info,impossible,isPass:!hasTime&&info.fields.length===1&&(info.pass||!isStationStopForTypeAndDir(tr.type,row.station.name,dir))};
 }
 
@@ -2345,16 +2351,74 @@ function updateDiagramAnchor(){
   ensureDiagramConfig();
   if(document.getElementById('pane-diagram')?.classList.contains('active'))renderDiagram();
 }
+// 案内専用駅はmainpage向けの路線図から除外したまま、エディタのダイヤグラムと時刻表の経路判定に含める。
+// JSON再読込で所属路線がない案内駅は、実際の停車順と駅の並びから線区を推定する。
+function editorTimetableSourceLines(){
+  const lines=edList(state.lines).map(line=>({...line,stationIds:edList(line.stationIds).slice()}));
+  if(!lines.length)return lines;
+  const covered=new Set(lines.flatMap(line=>line.stationIds));
+  const rows=state.stations.filter(st=>st.name);
+  const missing=rows.filter(st=>st.guideOnly&&!covered.has(st.id));
+  if(!missing.length)return lines;
+  const rank=new Map(rows.map((st,i)=>[st.id,i]));
+  const membership=new Map();
+  const lineRanks=lines.map((line,i)=>line.stationIds.map(id=>{
+    const st=rows[rank.get(id)];
+    if(!st)return -1;
+    if(!st.guideOnly){
+      if(!membership.has(st.name))membership.set(st.name,new Set());
+      membership.get(st.name).add(i);
+    }
+    return rank.get(id);
+  }).filter(i=>i>=0));
+  const scores=new Map(missing.map(st=>[st.name,Array(lines.length).fill(0)]));
+  if(lines.length>1){
+    const namesByDir=Object.fromEntries(['下り','上り'].map(dir=>[dir,getDisplayStations(dir).map(st=>st.name).filter(Boolean)]));
+    for(const day of Object.values(state.trains||{}))for(const dir of ['下り','上り'])for(const tr of day?.[dir]||[]){
+      if(!edHasVisits(tr)&&!missing.some(st=>tr.times?.[st.name]?.arr||tr.times?.[st.name]?.dep))continue;
+      const names=(edHasVisits(tr)?tr.visitStops:edTrainTimedStops(tr,namesByDir[dir])).map(stop=>edText(stop.station));
+      if(!names.some(name=>scores.has(name)))continue;
+      let previous=null;
+      const neighbors=Array(names.length);
+      for(let i=names.length-1,next=null;i>=0;i--){
+        neighbors[i]=next;
+        if(membership.has(names[i]))next=membership.get(names[i]);
+      }
+      names.forEach((name,i)=>{
+        if(membership.has(name))previous=membership.get(name);
+        const score=scores.get(name);if(!score)return;
+        const next=neighbors[i];
+        for(const l of previous||[])score[l]+=2;
+        for(const l of next||[])score[l]+=2+(previous?.has(l)?6:0);
+      });
+    }
+  }
+  for(const st of missing){
+    const at=rank.get(st.id),score=scores.get(st.name);
+    const candidates=lines.map((_,i)=>{
+      const positions=lineRanks[i];
+      return {i,evidence:score[i],bracket:positions.some(p=>p<at)&&positions.some(p=>p>at)?1:0,distance:positions.reduce((d,p)=>Math.min(d,Math.abs(p-at)),Infinity)};
+    });
+    candidates.sort((a,b)=>b.evidence-a.evidence||a.distance-b.distance||b.bracket-a.bracket||a.i-b.i);
+    lines[candidates[0].i].stationIds.push(st.id);
+  }
+  return lines;
+}
 function createRouteReachability(dir){
   if(!Array.isArray(state.lines)||!state.lines.length)return ()=>true;
   const graph=new Map(),memo=new Map();
   const add=(a,b)=>{if(!graph.has(a))graph.set(a,new Set());graph.get(a).add(b);};
-  const configured=state.lines.map(line=>getRouteLineStations(line)).filter(names=>names.length);
-  for(const names of configured.length?configured:[state.stations.filter(st=>st.name&&!st.guideOnly).map(st=>st.name)]){
+  const sourceLines=state.stations.some(st=>st.guideOnly)?editorTimetableSourceLines():state.lines;
+  const configured=sourceLines.map(line=>getRouteLineStations(line,true)).filter(names=>names.length);
+  for(const names of configured.length?configured:[state.stations.filter(st=>st.name).map(st=>st.name)]){
     for(let i=1;i<names.length;i++){
       if(dir==='下り')add(names[i-1],names[i]);
       else add(names[i],names[i-1]);
     }
+  }
+  if(state.circular){
+    const loop=deriveAutomaticDiagramTopology(true,sourceLines).mainNames;
+    if(loop.length>1){if(dir==='下り')add(loop.at(-1),loop[0]);else add(loop[0],loop.at(-1));}
   }
   return (from,to)=>{
     if(!from||!to||from===to)return true;
@@ -2380,18 +2444,18 @@ function getDiagramStationRouteScope(stationName){
 function createGridReachability(gridRows,dir){
   const reachable=createRouteReachability(dir),byTrain=new WeakMap();
   const names=gridRows.map(row=>row.station?.name||'');
-  const guideNames=new Set(state.stations.filter(st=>st.guideOnly).map(st=>st.name));
   function column(tr){
     if(byTrain.has(tr))return byTrain.get(tr);
     const timed=new Set(Object.keys(tr.times||{}).filter(name=>{
-      const tm=tr.times[name]||{};return !guideNames.has(name)&&!!(String(tm.arr||'').trim()||String(tm.dep||'').trim());
+      const tm=tr.times[name]||{};return !!(String(tm.arr||'').trim()||String(tm.dep||'').trim());
     }));
+    const explicitVisits=edHasVisits(tr)?new Set(tr.visitStops.map(stop=>edText(stop?.station)).filter(Boolean)):null;
     const preceding=[],following=[];
     let last='';
     for(let i=0;i<names.length;i++){preceding[i]=last;if(names[i]&&timed.has(names[i]))last=names[i];}
     last='';
     for(let i=names.length-1;i>=0;i--){following[i]=last;if(names[i]&&timed.has(names[i]))last=names[i];}
-    const result=names.map((name,i)=>!guideNames.has(name)&&!timed.has(name)&&(
+    const result=names.map((name,i)=>!timed.has(name)&&!explicitVisits?.has(name)&&(
       (preceding[i]&&!reachable(preceding[i],name))||(following[i]&&!reachable(name,following[i]))));
     byTrain.set(tr,result);return result;
   }
@@ -2499,7 +2563,7 @@ function renderTimetable(){
     const st = row.station;
     const stName = st.name;
 
-    tbody += `<tr${st.guideOnly?' class="tt-guide-only"':''}>`;
+    tbody += `<tr${st.guideOnly?' class="tt-guide-only"':''}${row.rowSpan===2?'':' data-station-end'}>`;
     if(!row.isSecondOfPair){
       const spanAttr = row.rowSpan > 1 ? ` rowspan="${row.rowSpan}"` : '';
       const toggleBtn = row.canToggleBoth
@@ -2998,10 +3062,13 @@ function updateLiveTrainTime(cIdx, stationId, kind, inputEl){
   if(!station?.name || !tr || !inputEl) return;
   const raw = String(inputEl.value || '').trim();
   if(/[\/／]/.test(raw))return;
+  // 3桁は HMM と HHMM の入力途中を区別できないため、入力中は整形・保存しない。
+  // 例: 103 → 01:03 とせず、1030 まで待って 10:30 にする。
+  // HMM の3桁入力は従来どおり change / Enter / 矢印キー移動で確定する。
+  if(/^\d{1,3}$/.test(raw)||/^\d{1,2}[:：]\d?$/.test(raw))return;
   const formatted = timetableWriteCell(tr,station,kind,raw,Number(inputEl.dataset.occurrence||0));
-  // A four-digit input is formatted as hh:mm immediately, but partial typing remains editable.
-  if(/^\d{3,4}$/.test(raw) && /^\d{2}:\d{2}$/.test(formatted)) inputEl.value = formatted;
-  // 入力ごとにstateへ即時保存し、同じ列の||をその場で再判定する。
+  if(/^\d{4}$/.test(raw) && /^\d{2}:\d{2}$/.test(formatted)) inputEl.value = formatted;
+  // 完成した時刻をstateに即時保存し、同じ列の||をその場で再判定する。
   refreshImpossibleCellsForTrain(cIdx, inputEl);
 }
 
@@ -3310,7 +3377,7 @@ function updateRouteLine(index,key,value){
   if(key!=='name')renderTypesSettings();else renderNumberingSettings();
 }
 function toggleRouteLineStation(index,stationId,checked){
-  const line=state.lines?.[index];if(!line||state.stations.find(st=>st.id===stationId)?.guideOnly)return;
+  const line=state.lines?.[index];if(!line||!state.stations.some(st=>st.id===stationId))return;
   line.stationIds=Array.isArray(line.stationIds)?line.stationIds:[];
   if(checked){if(!line.stationIds.includes(stationId))line.stationIds.push(stationId);}
   else line.stationIds=line.stationIds.filter(id=>id!==stationId);
@@ -3477,7 +3544,7 @@ function renderTypesSettings(){
   if(!Array.isArray(state.lines))state.lines=[];
   const stationRows=state.stations.filter(st=>st.name);
   const allStationNames=stationRows.map(st=>st.name);
-  const topology=deriveAutomaticDiagramTopology();
+  const topology=deriveAutomaticDiagramTopology(true,editorTimetableSourceLines());
   const detectedUpper=topology.branches.filter(branch=>branch.position==='upper');
   const detectedLower=topology.branches.filter(branch=>branch.position==='lower');
   const autoBranchText=[
@@ -3492,8 +3559,8 @@ function renderTypesSettings(){
     <div class="route-section-color-list">`;
   state.lines.forEach((line,index)=>{
     const selected=new Set(Array.isArray(line.stationIds)?line.stationIds:[]);
-    const stationChecks=stationRows.filter(st=>!st.guideOnly).map(st=>`<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid #ddd;border-radius:6px;background:${selected.has(st.id)?'#eaf4ed':'#fff'};font-size:12px;font-weight:700;">
-      <input type="checkbox" ${selected.has(st.id)?'checked':''} data-line-index="${index}" data-station-id="${esc(st.id)}" onchange="toggleRouteLineStation(Number(this.dataset.lineIndex),this.dataset.stationId,this.checked)">${esc(st.name)}</label>`).join('');
+    const stationChecks=stationRows.map(st=>`<label style="display:inline-flex;align-items:center;gap:4px;padding:4px 7px;border:1px solid #ddd;border-radius:6px;background:${st.guideOnly?(selected.has(st.id)?'#d0d8d3':'#eceeef'):(selected.has(st.id)?'#eaf4ed':'#fff')};font-size:12px;font-weight:700;">
+      <input type="checkbox" ${selected.has(st.id)?'checked':''} data-line-index="${index}" data-station-id="${esc(st.id)}" onchange="toggleRouteLineStation(Number(this.dataset.lineIndex),this.dataset.stationId,this.checked)">${esc(st.name)}${st.guideOnly?' <span style="color:#666;font-size:10px;">図外</span>':''}</label>`).join('');
     routeHtml+=`<div class="route-section-color-row diagram-line-row">
       <input type="text" value="${esc(line.name||'')}" placeholder="路線名" aria-label="路線${index+1}の名前" onchange="updateRouteLine(${index},'name',this.value)" style="min-width:100px;border:1px solid #ccc;border-radius:5px;padding:6px;font-weight:700;">
       <label class="route-section-color-picker"><span>路線カラー</span><input type="color" value="${esc(normalizeHex(line.color,state.primaryColor||'#ff6600'))}" onchange="updateRouteLine(${index},'color',this.value)"></label>
@@ -3948,6 +4015,7 @@ function syncExtraDays(){
 function makeMainpageLines(includeGuideOnly=false,sourceLines=state.lines){
   const named=state.stations.filter(st=>edText(st.name)&&(includeGuideOnly||!st.guideOnly));
   const namedIds=new Set(named.map(st=>st.id));
+  const fullNamedIds=new Set(state.stations.filter(st=>edText(st.name)).map(st=>st.id));
   const configured=edList(sourceLines).filter(line=>edText(line.name)&&edList(line.stationIds).some(id=>namedIds.has(id)));
   const covered=new Set(configured.flatMap(l=>edList(l.stationIds)));
   const missing=named.filter(st=>!covered.has(st.id));
@@ -3955,6 +4023,17 @@ function makeMainpageLines(includeGuideOnly=false,sourceLines=state.lines){
   const lines=configured.length?configured.slice():[{name:state.routeName||'本線',color:state.primaryColor,stationIds:named.map(st=>st.id)}];
   if(configured.length&&missing.length){
     lines[0]={...lines[0],stationIds:[...lines[0].stationIds,...missing.map(st=>st.id)]};
+  }
+  // 図外専用の路線もmainpageの色・所属線区解決に必要。駅配列だけ空にし、路線図には載せない。
+  // 表示路線の順序は保持し、図外専用路線はその後ろへ追加。
+  if(!includeGuideOnly){
+    const emitted=new Set(lines.map(line=>edText(line.name)));
+    for(const line of edList(sourceLines)){
+      const name=edText(line.name);
+      if(name&&!emitted.has(name)&&edList(line.stationIds).some(id=>fullNamedIds.has(id))){
+        lines.push(line);emitted.add(name);
+      }
+    }
   }
   return lines.map(line=>{
     const raw={...edObj(line.raw)},stationIds=new Set(line.stationIds);
@@ -3967,7 +4046,25 @@ function makeMainpageLines(includeGuideOnly=false,sourceLines=state.lines){
       stations:ordered.map(st=>edExportNumberingStation(st,line))};
   });
 }
-function makeMainpageDiagram(){
+// mainpageの分岐駅順に合わせて、路線図で隣接する分岐端駅を求める。
+function edRenderedBranchStations(branch,lineStations){
+  const before=branch.position==='upper',anchor=branch.anchor;
+  let result=[];
+  branch.lineNames.forEach((lineName,n)=>{
+    const names=lineStations.get(lineName)||[];
+    if(!names.length)return;
+    if(n===0){
+      const i=names.indexOf(anchor);if(i<0)return;
+      result=before?(i===0?names.slice(1).reverse():names.slice(0,i)):(i===names.length-1?names.slice(0,i).reverse():names.slice(i+1));
+      return;
+    }
+    const i=names.indexOf(result.at(-1));if(i<0)return;
+    result.push(...(i===names.length-1?names.slice(0,i).reverse():names.slice(i+1)));
+  });
+  const unique=[...new Set(result.filter(name=>name&&name!==anchor))];
+  return unique.length?unique:branch.stations;
+}
+function makeMainpageDiagram(lines=makeMainpageLines()){
   const topology=deriveAutomaticDiagramTopology();
   const base=edClone(edObj(state.rawJson?.diagram));
   const guideSet=new Set(state.stations.filter(st=>st.guideOnly).map(st=>st.name));
@@ -3985,6 +4082,35 @@ function makeMainpageDiagram(){
     diagram.junctions[key]={...old,lineNames:branch.lineNames,anchor:branch.anchor,stations:branch.stations,insert:upper?'before':'after',direction:branch.direction};
     diagram.branchButtons.push({...oldButton,id:oldButton.id||key,anchor:branch.anchor,line:branch.lineNames[0]||'',label:oldButton.label||key,position:upper?'top':'bottom',direction:branch.direction});
   }
+  // 人工的な分岐端駅―本線隣駅のフェードは本線側の区間色を使用。
+  // mainpageが既に対応している設定のみを使い、通常の同色路線では追加しない。
+  const lineStations=new Map(lines.map(line=>[line.name,edList(line.stations).map(edStationName)]));
+  const lineByName=new Map(lines.map(line=>[line.name,line]));
+  const mainLines=topology.mainLineNames.map(name=>lineByName.get(name)).filter(Boolean);
+  let fades=edList(base.fadeSegmentsWhenBranchOpen).filter(item=>!guideSet.has(edText(item?.from))&&!guideSet.has(edText(item?.to)));
+  topology.branches.forEach((branch,index)=>{
+    const upper=branch.position==='upper',main=topology.mainNames;
+    const i=main.indexOf(branch.anchor),neighbor=main[i+(upper?-1:1)];
+    const rendered=edRenderedBranchStations(branch,lineStations),terminal=upper?rendered[0]:rendered.at(-1);
+    if(!neighbor||!terminal)return;
+    const mainLine=mainLines.find(line=>{
+      const names=lineStations.get(line.name),a=names.indexOf(branch.anchor),b=names.indexOf(neighbor);
+      return a>=0&&b>=0&&Math.abs(a-b)===1;
+    })||mainLines.find(line=>lineStations.get(line.name).includes(neighbor))||mainLines[0];
+    if(!mainLine)return;
+    const button=diagram.branchButtons[index],id=button.id;
+    const from=upper?neighbor:terminal,to=upper?terminal:neighbor;
+    const matches=item=>String(item?.branch||'')===String(id)&&((item.from===from&&item.to===to)||(item.from===to&&item.to===from));
+    const old=fades.find(matches);
+    const branchColor=lineByName.get(button.line)?.color;
+    if(!old&&normalizeHex(mainLine.color)===normalizeHex(branchColor))return;
+    fades=fades.filter(item=>!matches(item));
+    const rule={...edObj(old),branch:id,from,to,direction:upper?'up':'down',useLine:mainLine.name};
+    delete rule.color;
+    fades.push(rule);
+  });
+  if(fades.length)diagram.fadeSegmentsWhenBranchOpen=fades;
+  else delete diagram.fadeSegmentsWhenBranchOpen;
   // 単一分岐方式を使用していた既存JSONの互換設定も同期。
   if(base.branchToggle===true&&topology.branches.length===1){
     const b=topology.branches[0];diagram.junctionStation=b.anchor;diagram.branchOrder=b.stations;diagram.branchLine=b.lineNames[0];diagram.branchLabel=b.lineNames.join('・');
@@ -4162,6 +4288,23 @@ function canonicalFormations(json){
 function edEditableTrainStops(raw){
   const base=edList(raw?.stops),guide=edList(raw?.stationGuideStops);
   if(!guide.length)return base;
+  // エディターが出力した案内配列は全停車順。図外駅の途中訪問が位置計算用配列から
+  // 省かれていても、時刻と順序で照合し、同名駅の別の訪問と取り違えない。
+  if(guide.length>base.length){
+    const values=row=>[row?.arrival,row?.departure,row?.time].map(edText).filter(Boolean);
+    const merged=guide.slice();let cursor=0,matched=0;
+    for(const row of base){
+      const available=values(row),name=edText(row?.station);
+      const i=guide.findIndex((candidate,index)=>{
+        if(index<cursor||edText(candidate?.station)!==name)return false;
+        const times=values(candidate);
+        return !available.length||!times.length||available.some(time=>times.includes(time));
+      });
+      if(i<0)break;
+      merged[i]=row;cursor=i+1;matched++;
+    }
+    if(matched===base.length)return merged;
+  }
   const queues=new Map(),count=new Map();
   base.forEach((row,i)=>{const name=edText(row?.station);if(!queues.has(name))queues.set(name,[]);queues.get(name).push(i);});
   const matches=guide.map(row=>{const name=edText(row?.station),n=count.get(name)||0;count.set(name,n+1);return queues.get(name)?.[n]??-1;});
@@ -4310,22 +4453,38 @@ function importMainpageJson(doc){
   for(const line of lines)for(const st of edList(line?.stations)){
     const name=edStationName(st);if(name&&!master.has(name))master.set(name,typeof st==='string'?{name}:st);
   }
-  const savedRows=edList(edit.stationRows);
-  const guideNames=new Set(),guideMeta=new Map(),guideSequences=[];
+  const savedRows=edList(edit.stationRows),savedByName=new Map(savedRows.map(st=>[edText(st?.name),st]).filter(([name])=>name));
+  const hasSavedTopology=Array.isArray(edit.lineTopology);
+  const guideNames=new Set(),guideMeta=new Map(),guideSequences=[],guideLineHints=new Map();
+  // 公開路線から除いた駅でも、時刻の有無に関係なく駅順・英語表記を復元する。
+  for(const [name,saved] of savedByName){
+    if(saved.guideOnly===true&&!master.has(name)){guideNames.add(name);guideMeta.set(name,{name,nameEn:edText(saved.nameEn)});}
+  }
   for(const source of Object.values(edObj(json.trains))){
     const entries=Array.isArray(source)?source.map(raw=>[edDirection(raw?.direction),raw]):Object.entries(edObj(source)).flatMap(([dir,list])=>edList(list).map(raw=>[edDirection(dir),raw]));
     for(const [dir,raw] of entries){
       const guide=edList(raw?.stationGuideStops);if(!guide.length)continue;
-      for(const row of guide){const name=edText(row?.station);if(name&&!master.has(name)){guideNames.add(name);if(!guideMeta.has(name)||(!guideMeta.get(name)?.nameEn&&row.nameEn))guideMeta.set(name,row);}}
+      for(const row of guide){
+        const name=edText(row?.station);
+        if(name&&!master.has(name)&&(!hasSavedTopology||savedByName.has(name))){
+          guideNames.add(name);
+          if(!guideMeta.has(name)||(!guideMeta.get(name)?.nameEn&&row.nameEn))guideMeta.set(name,row);
+          if(!hasSavedTopology){
+            if(!guideLineHints.has(name))guideLineHints.set(name,new Set());
+            for(const lineName of [...edList(row.lineNames),row.line,row.lineName].map(edText).filter(Boolean))guideLineHints.get(name).add(lineName);
+          }
+        }
+      }
       if(guide.some(row=>guideNames.has(edText(row?.station))))guideSequences.push({dir,stops:edEditableTrainStops(raw)});
     }
   }
   const topoNames=json.circular===true?[...new Set([...edList(json.diagram?.mainOrder).map(edStationName).filter(n=>master.has(n)),...master.keys()])]:edJsonDisplayOrder(lines,json.diagram);
-  const savedNames=savedRows.map(st=>edText(st.name)).filter(n=>master.has(n));
-  const order=edImportGuideStationOrder([...new Set(json.circular===true?[...topoNames,...savedNames]:[...savedNames,...topoNames])],guideNames,guideSequences);
+  const savedNames=[...savedByName.keys()].filter(n=>master.has(n)||guideNames.has(n));
+  const baseOrder=hasSavedTopology?[...savedNames,...topoNames]:json.circular===true?[...topoNames,...savedNames]:[...savedNames,...topoNames];
+  const order=edImportGuideStationOrder([...new Set(baseOrder)],guideNames,guideSequences);
   for(const name of order){
-    const raw=master.get(name)||guideMeta.get(name)||{},saved=savedRows.find(st=>st.name===name);
-    next.stations.push({id:edUUID('st'),name,nameEn:edText(raw.nameEn),showBothTimes:false,guideOnly:guideNames.has(name),raw:edClone(raw)});
+    const raw=master.get(name)||guideMeta.get(name)||{},saved=savedByName.get(name);
+    next.stations.push({id:edUUID('st'),name,nameEn:edText(guideNames.has(name)?(saved?.nameEn??raw.nameEn):raw.nameEn),showBothTimes:false,guideOnly:guideNames.has(name),raw:edClone(raw)});
   }
   // 復元用の未入力駅も保持する。
   for(const saved of savedRows.filter(st=>!edText(st.name)))next.stations.splice(Math.min(saved.index??next.stations.length,next.stations.length),0,{id:edUUID('st'),name:'',nameEn:edText(saved.nameEn),showBothTimes:!!saved.showBothTimes});
@@ -4342,7 +4501,32 @@ function importMainpageJson(doc){
       stationIds:names.map(n=>stationByName.get(n)?.id).filter(Boolean),stationRaw,raw:edClone(line),exportReverse:names.length>1&&order.indexOf(names[0])>order.indexOf(names.at(-1)),
       branchPosition:jDef?(jDef.insert==='before'?'upper':'lower'):'',branchDirection:['up','down'].includes(jDef?.direction||b?.direction)?jDef?.direction||b?.direction:''};
   });
-  if(!next.lines.length&&next.stations.length)next.lines.push({id:edUUID('line'),name:route,color:next.primaryColor,stationIds:next.stations.filter(st=>!st.guideOnly).map(st=>st.id)});
+  if(hasSavedTopology){
+    const publicLines=new Map(next.lines.map(line=>[line.name,line]));
+    // 公開linesの書式・ナンバリングは維持し、実際の駅所属と図外だけの路線を復元。
+    next.lines=edit.lineTopology.filter(line=>line&&typeof line==='object'&&Array.isArray(line.stations)).map(saved=>{
+      const name=edText(saved.name),pub=publicLines.get(name);
+      const raw=pub?.raw||{name,color:normalizeHex(saved.color,next.primaryColor),...edObj(saved.numbering)};
+      const stationIds=[...new Set(saved.stations.map(n=>stationByName.get(edStationName(n))?.id).filter(Boolean))];
+      const stationRaw={...edObj(pub?.stationRaw)};
+      for(const id of stationIds){
+        if(stationRaw[id])continue;
+        const st=next.stations.find(row=>row.id===id);
+        if(st)stationRaw[id]={name:st.name,nameEn:st.nameEn, ...edObj(saved.stationNumbering?.[st.name])};
+      }
+      return {...(pub||{id:edUUID('line')}),name,color:normalizeHex(pub?.color||saved.color,next.primaryColor),stationIds,stationRaw,raw,
+        exportReverse:saved.exportReverse===true,
+        branchPosition:['upper','lower'].includes(saved.branchPosition)?saved.branchPosition:'',
+        branchDirection:['up','down'].includes(saved.branchDirection)?saved.branchDirection:''};
+    });
+  }else if(!next.lines.length&&next.stations.length)next.lines.push({id:edUUID('line'),name:route,color:next.primaryColor,stationIds:next.stations.filter(st=>!st.guideOnly).map(st=>st.id)});
+  if(!hasSavedTopology){
+    // 旧JSONで停車駅案内に所属路線が明示されている場合は推測せず、その所属を復元する。
+    for(const [name,hints] of guideLineHints){
+      const st=stationByName.get(name);if(!st)continue;
+      for(const line of next.lines)if(hints.has(line.name)&&!line.stationIds.includes(st.id))line.stationIds.push(st.id);
+    }
+  }
   importEditorNumbering(next,json);
   next.circular=json.circular===true;
   next.operationPlaced=edClone(edObj(edit.operationPlaced));
@@ -4463,26 +4647,27 @@ function edPathBetween(a,b,dir,lines){
   // 異なる方向へ走る直通列車は入力済の時刻駅を維持。
   return [a,b];
 }
-function edRouteWithGuideStations(timed,dir,lines,guideNames,display){
+function edRouteFromTimetable(timed,dir,lines){
   const route=[];
-  for(const name of timed.filter(n=>!guideNames.has(n))){
+  for(const name of timed){
     if(!route.length)route.push(name);else route.push(...edPathBetween(route.at(-1),name,dir,lines).slice(1));
-  }
-  if(!route.length)return timed.slice();
-  const ranks=new Map(display.map((name,i)=>[name,i]));
-  for(let i=0;i<timed.length;i++){
-    const name=timed[i];if(!guideNames.has(name))continue;
-    const prev=timed.slice(0,i).reverse().find(n=>route.includes(n)),next=timed.slice(i+1).find(n=>!guideNames.has(n)&&route.includes(n));
-    const lo=prev===undefined?0:route.indexOf(prev)+1,hi=next===undefined?route.length:route.indexOf(next);
-    let at=hi>=lo?hi:lo;
-    for(let j=lo;j<at;j++)if((ranks.get(route[j])??Infinity)>(ranks.get(name)??Infinity)){at=j;break;}
-    route.splice(at,0,name);
   }
   return route;
 }
-function exportTrain(tr,dir,lines,day,imageMap,exportId=tr.id){
+function edGuideSegmentLine(a,b,lines){
+  const adjacent=lines.find(line=>{
+    const names=edList(line.stations).map(edStationName),i=names.indexOf(a),j=names.indexOf(b);
+    return i>=0&&j>=0&&Math.abs(i-j)===1;
+  });
+  return adjacent||lines.find(line=>{
+    const names=edList(line.stations).map(edStationName);
+    return names.includes(a)&&names.includes(b);
+  });
+}
+function exportTrain(tr,dir,lines,day,imageMap,exportId=tr.id,fullLines=null){
   const raw=edClone(edObj(tr.raw));const rawStops=edEditableTrainStops(raw);
   const guideStations=new Map(state.stations.filter(st=>st.name&&st.guideOnly).map(st=>[st.name,st]));
+  const routeLines=fullLines||(guideStations.size?makeMainpageLines(true,editorTimetableSourceLines()):lines);
   const validStation=new Set(state.stations.map(s=>s.name).filter(Boolean));
   const originallyKnown=new Set(edList(state.rawJson?.lines).flatMap(l=>edList(l.stations).map(edStationName)));
   for(const stop of edList(raw.stationGuideStops))originallyKnown.add(edText(stop.station));
@@ -4495,10 +4680,21 @@ function exportTrain(tr,dir,lines,day,imageMap,exportId=tr.id){
   const rawOrdered=matches(rawStops)?rawStops:matches(rawStops.slice().reverse())?rawStops.slice().reverse():null;
   let route=[];
   if(!edHasVisits(tr)){
-    route=edRouteWithGuideStations(timed,dir,lines,guideStations,display);
+    route=edRouteFromTimetable(timed,dir,routeLines);
     if(rawOrdered){
       const fromRaw=rawOrdered.map(st=>edText(st.station)).filter(n=>validStation.has(n)||(!originallyKnown.has(n)&&(n!==rawOrdered[0]?.station||tr.originStation===n)&&(n!==rawOrdered.at(-1)?.station||tr.terminusStation===n)));
-      if(fromRaw.length)route=fromRaw;
+      if(fromRaw.length){
+        route=fromRaw;
+        // 元の案内・通過データは維持し、図外の未入力駅も実際に通る線区にある場合は補う。
+        if(guideStations.size){
+          const expanded=[];
+          for(const name of route){
+            if(expanded.length)expanded.push(...edPathBetween(expanded.at(-1),name,dir,routeLines).slice(1,-1).filter(n=>guideStations.has(n)));
+            expanded.push(name);
+          }
+          route=expanded;
+        }
+      }
     }
   }
   const stopFor=n=>{
@@ -4546,6 +4742,11 @@ function exportTrain(tr,dir,lines,day,imageMap,exportId=tr.id){
     const names=new Set(edList(line.stations).map(edStationName));
     return positionStops.some((s,i)=>i>0&&names.has(s.station)&&names.has(positionStops[i-1].station));
   }).map(l=>l.name);
+  // mainpageはこの線区名で線区定義・案内色を解決する。図外区間を実際に走る線区も記録。
+  if(guideUsed)for(let i=1;i<stops.length;i++){
+    const line=edGuideSegmentLine(stops[i-1].station,stops[i].station,routeLines);
+    if(line&&!servedLineNames.includes(line.name))servedLineNames.push(line.name);
+  }
   const result={...raw,id:edText(exportId),type:state.noTrainTypes?'':edText(tr.type),direction:dir,cars:carCount,stops:positionStops,
     servedLineNames:servedLineNames.length?servedLineNames:edList(raw.servedLineNames),...journey};
   // IDは出力時に短縮する。旧uidは同一列車の重複識別子なので出力しない。
@@ -4581,11 +4782,18 @@ function exportTrain(tr,dir,lines,day,imageMap,exportId=tr.id){
   if(guideUsed){
     const originals=new Map(),counts=new Map();
     for(const row of edList(raw.stationGuideStops)){const name=edText(row.station);if(!originals.has(name))originals.set(name,[]);originals.get(name).push(row);}
-    result.stationGuideStops=stops.map(stop=>{
+    result.stationGuideStops=stops.map((stop,index)=>{
       const name=edText(stop.station),n=counts.get(name)||0;counts.set(name,n+1);
       const old={...edObj(originals.get(name)?.[n])};delete old.arrival;delete old.departure;delete old.time;delete old.pass;
       const row={...old,...stop},station=guideStations.get(name);
       if(station){if(edText(station.nameEn))row.nameEn=edText(station.nameEn);else delete row.nameEn;}
+      const prev=stops[index-1],next=stops[index+1];
+      // 入線側の線区名を優先。先頭が図外駅なら出線側で補う。
+      // mainpageの既存line/lineNames指定を使用し、色そのものはlines[].colorで管理。
+      if(station||(prev&&guideStations.has(edText(prev.station)))||(!edText(row.line)&&!edText(row.lineName)&&!edList(row.lineNames).length)){
+        const line=prev?edGuideSegmentLine(prev.station,name,routeLines):next?edGuideSegmentLine(name,next.station,routeLines):null;
+        if(line){row.line=line.name;delete row.lineNames;delete row.lineName;}
+      }
       return row;
     });
   }else if(Array.isArray(result.stationGuideStops)){
@@ -4713,13 +4921,44 @@ function edCompactOperationSources(sources,dayMaps,ownerLocal,localNames){
     return {...source,operationChains:edCompactOperationDays(source.operationChains,dayMaps,route?localNames.has(route):ownerLocal,localNames)};
   });
 }
+function edBuildRouteTopologyMetadata(publicLines,diagram){
+  const rows=state.stations.filter(st=>edText(st.name)),names=rows.map(st=>st.name);
+  const publicByName=new Map(publicLines.map(line=>[line.name,line]));
+  const sourceLines=edList(state.lines);
+  const same=(a,b)=>a.length===b.length&&a.every((value,i)=>value===b[i]);
+  const normalOrder=state.circular?[...new Set([...edList(diagram?.mainOrder).map(edStationName),...publicLines.flatMap(line=>edList(line.stations).map(edStationName))])]:edJsonDisplayOrder(publicLines,diagram);
+  const topologyDiff=rows.some(st=>st.guideOnly)||!same(names,normalOrder)||!same(sourceLines.map(line=>edText(line.name)),publicLines.map(line=>line.name))||sourceLines.some(line=>{
+    const stations=getRouteLineStations(line,true);
+    if(line.exportReverse)stations.reverse();
+    return !same(stations,edList(publicByName.get(edText(line.name))?.stations).map(edStationName));
+  });
+  if(!topologyDiff)return null;
+  const stationRows=rows.map(st=>({name:st.name,...(st.guideOnly?{guideOnly:true,...(edText(st.nameEn)?{nameEn:edText(st.nameEn)}:{})}:{})}));
+  const lineTopology=sourceLines.map(line=>{
+    const name=edText(line.name),stations=getRouteLineStations(line,true);
+    const pub=publicByName.get(name);
+    const config=edNumberingConfig(line);
+    const saved={name,stations,
+      ...(!pub?{color:normalizeHex(line.color,state.primaryColor)}:{}),
+      ...(line.exportReverse?{exportReverse:true}:{}),
+      ...(['upper','lower'].includes(line.branchPosition)?{branchPosition:line.branchPosition}:{}),
+      ...(['up','down'].includes(line.branchDirection)?{branchDirection:line.branchDirection}:{})};
+    if(!pub&&(edText(config.symbol)||config.shape!==ED_NUMBERING_DEFAULT_SHAPE||config.color))saved.numbering={stationNumbering:edNumberingRouteConfig(config)};
+    const hiddenNumbers=Object.fromEntries(rows.filter(st=>st.guideOnly&&stations.includes(st.name)&&edText(config.numbers?.[st.id])).map(st=>[st.name,{stationNumbering:edExportNumberingStation(st,line).stationNumbering}]).filter(([,item])=>item.stationNumbering));
+    if(Object.keys(hiddenNumbers).length)saved.stationNumbering=hiddenNumbers;
+    return saved;
+  });
+  return {stationRows,lineTopology};
+}
 function buildMainpageJson(){
   const named=state.stations.filter(s=>edText(s.name)).map(s=>s.name);
   if(!named.length)throw Error('駅名を1駅以上入力してください。');
   if(!state.stations.some(st=>edText(st.name)&&!st.guideOnly))throw Error('メイン路線図に表示する駅を1駅以上登録してください。');
   if(new Set(named).size!==named.length)throw Error('重複する駅名があります。同名駅を区別してから出力してください。');
   const lines=edClone(makeMainpageLines());
-  if(new Set(lines.map(l=>l.name)).size!==lines.length)throw Error('路線名が重複しています。');
+  const fullLines=state.stations.some(st=>st.guideOnly)?makeMainpageLines(true,editorTimetableSourceLines()):lines;
+  const configuredNames=edList(state.lines).map(line=>edText(line.name)).filter(Boolean);
+  if(new Set(lines.map(l=>l.name)).size!==lines.length||new Set(configuredNames).size!==configuredNames.length)throw Error('路線名が重複しています。');
   const raw=edClone(edObj(state.rawJson));delete raw._timetableEditor;
   writeDestinationAbbreviations(raw,lines);
   const typeColors=Object.create(null),typeShortMap=Object.create(null);
@@ -4738,7 +4977,7 @@ function buildMainpageJson(){
     const exported=new Map();
     for(const dir of ED_DIRS){
       trains[day][dir]=edList(state.trains[day][dir]).map(tr=>{
-        const result=exportTrain(tr,dir,lines,day,imageMap,dayMaps.get(day).ids.get(tr.id));exported.set(tr.id,result);
+        const result=exportTrain(tr,dir,lines,day,imageMap,dayMaps.get(day).ids.get(tr.id),fullLines);exported.set(tr.id,result);
         return result;
       });
     }
@@ -4773,7 +5012,10 @@ function buildMainpageJson(){
   }));
   const out=edMinimalMainpageRoute({...raw,routeName:state.routeName,operator:state.operator||'',routeColor:state.primaryColor,
     formationCountDefault:normalizeMaxFormationCoupling(state.maxFormationCoupling),
-    noTrainTypes:!!state.noTrainTypes,noTrainNumbers:!!state.noTrainNumbers,circular:!!state.circular,lines,typeColors,typeShortMap,diagram:makeMainpageDiagram(),trains,operationChains:remappedChains,formations,vehicleToFormation,defaultTrainImages:imageMap});
+    noTrainTypes:!!state.noTrainTypes,noTrainNumbers:!!state.noTrainNumbers,circular:!!state.circular,lines,typeColors,typeShortMap,diagram:makeMainpageDiagram(lines),trains,operationChains:remappedChains,formations,vehicleToFormation,defaultTrainImages:imageMap});
+  // mainpageの公開データはそのまま。図外駅や公開データだけで復元できない駅順・路線所属のみを保存。
+  const topologyMetadata=edBuildRouteTopologyMetadata(lines,out.diagram);
+  if(topologyMetadata)out._timetableEditor=topologyMetadata;
   // 共有JSONは路線キーと各路線のデータだけで読み込める。編集中でない路線は変更しない。
   if(state.sharedContainer&&state.sharedKey){
     const routes=edClone(state.sharedContainer.routes);
@@ -5652,59 +5894,6 @@ syncTopChromeHeight();
   let snapshot=null,snapshotVersion=0;
   const editorLines=()=>getSnapshot().lines;
   const editorLine=()=>editorLines()[0]||({name:editorRouteName(),color:state.primaryColor||'#ff6600',stations:[]});
-  // 案内専用駅はmainpage向けの路線図から除外したまま、エディタのダイヤグラムにだけ含める。
-  // JSON再読込で所属路線がない案内駅は、実際の停車順と駅の並びから線区を推定する。
-  function editorChartSourceLines(){
-    const lines=edList(state.lines).map(line=>({...line,stationIds:edList(line.stationIds).slice()}));
-    if(!lines.length)return lines;
-    const covered=new Set(lines.flatMap(line=>line.stationIds));
-    const rows=state.stations.filter(st=>st.name);
-    const missing=rows.filter(st=>st.guideOnly&&!covered.has(st.id));
-    if(!missing.length)return lines;
-    const rank=new Map(rows.map((st,i)=>[st.id,i]));
-    const membership=new Map();
-    const lineRanks=lines.map((line,i)=>line.stationIds.map(id=>{
-      const st=rows[rank.get(id)];
-      if(!st)return -1;
-      if(!st.guideOnly){
-        if(!membership.has(st.name))membership.set(st.name,new Set());
-        membership.get(st.name).add(i);
-      }
-      return rank.get(id);
-    }).filter(i=>i>=0));
-    const scores=new Map(missing.map(st=>[st.name,Array(lines.length).fill(0)]));
-    if(lines.length>1){
-      const namesByDir=Object.fromEntries(['下り','上り'].map(dir=>[dir,getDisplayStations(dir).map(st=>st.name).filter(Boolean)]));
-      for(const day of Object.values(state.trains||{}))for(const dir of ['下り','上り'])for(const tr of day?.[dir]||[]){
-        if(!edHasVisits(tr)&&!missing.some(st=>tr.times?.[st.name]?.arr||tr.times?.[st.name]?.dep))continue;
-        const names=(edHasVisits(tr)?tr.visitStops:edTrainTimedStops(tr,namesByDir[dir])).map(stop=>edText(stop.station));
-        if(!names.some(name=>scores.has(name)))continue;
-        let previous=null;
-        const neighbors=Array(names.length);
-        for(let i=names.length-1,next=null;i>=0;i--){
-          neighbors[i]=next;
-          if(membership.has(names[i]))next=membership.get(names[i]);
-        }
-        names.forEach((name,i)=>{
-          if(membership.has(name))previous=membership.get(name);
-          const score=scores.get(name);if(!score)return;
-          const next=neighbors[i];
-          for(const l of previous||[])score[l]+=2;
-          for(const l of next||[])score[l]+=2+(previous?.has(l)?6:0);
-        });
-      }
-    }
-    for(const st of missing){
-      const at=rank.get(st.id),score=scores.get(st.name);
-      const candidates=lines.map((_,i)=>{
-        const positions=lineRanks[i];
-        return {i,evidence:score[i],bracket:positions.some(p=>p<at)&&positions.some(p=>p>at)?1:0,distance:positions.reduce((d,p)=>Math.min(d,Math.abs(p-at)),Infinity)};
-      });
-      candidates.sort((a,b)=>b.evidence-a.evidence||a.distance-b.distance||b.bracket-a.bracket||a.i-b.i);
-      lines[candidates[0].i].stationIds.push(st.id);
-    }
-    return lines;
-  }
   const editorDiagram=sourceLines=>{
     const detected=deriveAutomaticDiagramTopology(true,sourceLines);
     const mainSet=new Set(detected.mainNames||[]);
@@ -5735,7 +5924,7 @@ syncTopChromeHeight();
       state.stations.map(st=>[st.id,st.name,st.nameEn,!!st.guideOnly]),state.lines.map(line=>[line.id,line.name,line.color,line.stationIds,line.branchPosition,line.branchDirection]),
       state.trainTypes.map(tp=>[tp.name,tp.color]),trainLists.map(list=>list.map(tr=>[tr.id,tr.no,tr.type,tr.originStation,tr.originTime,tr.terminusStation,tr.terminusTime,tr.visitStops||tr.times]))]);
     if(snapshot&&snapshot.source===state&&snapshot.signature===signature)return snapshot;
-    const sourceLines=editorChartSourceLines();
+    const sourceLines=editorTimetableSourceLines();
     const lines=makeMainpageLines(true,sourceLines),diagram=editorDiagram(sourceLines);
     const routeName=editorRouteName(),operator=state.operator||'';
     const json={routeName,company:operator,operator,lines,typeColors:Object.fromEntries(state.trainTypes.map(tp=>[tp.name,tp.color||state.primaryColor||'#ff6600'])),diagram,circular:!!state.circular,circularSplitStation:state.rawJson?.circularSplitStation||state.stations.find(st=>st.name)?.name||''};
