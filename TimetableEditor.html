@@ -1536,7 +1536,9 @@ function ensureEdgeInsertButtons(){
       e.preventDefault();
       e.stopPropagation();
       if(pendingRowInsert){
-        state.stations.splice(pendingRowInsert.insertPos, 0, createEmptyStation());
+        const station=createEmptyStation();
+        if(pendingRowInsert.targetId)station.ttGroupNeighbor=pendingRowInsert.targetId;
+        state.stations.splice(pendingRowInsert.insertPos, 0, station);
         hideEdgeInsertButtons();
         renderTimetable();
       }
@@ -1592,10 +1594,11 @@ function showRowEdgeInsertAt(clientX, clientY, tdEl){
 
   const isBottomHalf = clientY >= (rect.top + rect.bottom) / 2;
   const edgeY = isBottomHalf ? rect.bottom : rect.top;
-  const targetDispIdx = isBottomHalf ? dispStIdx + 1 : dispStIdx;
-  const insertPos = ttActiveDir === '下り' ? targetDispIdx : Math.max(0, state.stations.length - targetDispIdx);
+  const target=lastRenderedTimetableRows?.find(row=>row.dispStIdx===dispStIdx)?.station||getTimetableDisplayStations(ttActiveDir)[dispStIdx];
+  if(!target)return;
+  const insertPos=state.stations.indexOf(target)+(isBottomHalf!==(ttActiveDir==='上り')?1:0);
 
-  pendingRowInsert = { insertPos };
+  pendingRowInsert = { insertPos,targetId:target.id };
   rowEdgeInsertBtn.textContent = '＋ 駅挿入';
   rowEdgeInsertBtn.style.left = clientX + 'px';
   rowEdgeInsertBtn.style.top = edgeY + 'px';
@@ -2017,13 +2020,12 @@ function commitLongPressDrag(){
   if(sourceIndex < 0 || targetIndex < 0) return;
 
   if(kind === 'station'){
-    const dispList = getDisplayStations(ttActiveDir);
-    let dest = targetIndex + (insertAfter ? 1 : 0);
-    if(sourceIndex < dest) dest -= 1;
-    if(dest !== sourceIndex && dest >= 0 && dest < dispList.length){
-      const [moved] = dispList.splice(sourceIndex, 1);
-      dispList.splice(dest, 0, moved);
-      state.stations = ttActiveDir === '上り' ? dispList.reverse() : dispList;
+    const groups=getTimetableStationGroups(ttActiveDir),dispList=groups.flat();
+    const moved=dispList[sourceIndex],target=dispList[targetIndex];
+    if(moved&&target&&moved!==target&&groups.some(group=>group.includes(moved)&&group.includes(target))){
+      const old=state.stations.indexOf(moved);state.stations.splice(old,1);
+      const at=state.stations.indexOf(target),after=insertAfter!==(ttActiveDir==='上り');
+      state.stations.splice(at+(after?1:0),0,moved);
       updateDirectionLabels();
     }
   } else if(kind === 'train'){
@@ -2063,9 +2065,46 @@ function cancelLongPressDrag(){
 /* =========================================================
    1. ダイヤ表レンダリング＆操作
    ========================================================= */
+// 内部の下り駅順・分岐接続・JSON出力は変更しない。
 function getDisplayStations(dir){
   const list = [...state.stations];
   return dir === '上り' ? list.reverse() : list;
+}
+// JSON読込後の時刻表では、本線を1つの連続したグループにし、上分岐は上、下分岐は下へまとめる。
+// 方面を反転してもグループの配置は変えず、各線区内の駅順だけを逆転する。
+function getTimetableStationGroups(dir){
+  const ordered=getDisplayStations(dir);
+  if(!state.importedSingleTimesAsDeparture||edList(state.lines).length<2)return [ordered];
+  const source=state.stations.some(st=>st.guideOnly)?editorTimetableSourceLines():state.lines;
+  const topology=deriveAutomaticDiagramTopology(true,source);
+  const groupByName=new Map(topology.mainNames.map(name=>[name,0]));
+  const groups=[[]],upperGroups=new Set();
+  for(const branch of topology.branches){
+    const group=groups.length;groups.push([]);
+    if(branch.position==='upper')upperGroups.add(group);
+    for(const name of branch.stations)if(!groupByName.has(name))groupByName.set(name,group);
+  }
+  // 本線に両端で接続する短絡線や独立線区も、本線の途中へ割り込ませない。
+  for(const line of source){
+    const names=getRouteLineStations(line,true).filter(name=>!groupByName.has(name));
+    if(!names.length)continue;
+    const group=groups.length;groups.push([]);
+    names.forEach(name=>groupByName.set(name,group));
+  }
+  if(groups.length===1)return [ordered];
+  const byId=new Map(ordered.map(st=>[st.id,st]));
+  const groupFor=(st,visited=new Set())=>{
+    if(groupByName.has(st.name))return groupByName.get(st.name);
+    if(!st.ttGroupNeighbor||visited.has(st.id))return 0;
+    visited.add(st.id);
+    const neighbor=byId.get(st.ttGroupNeighbor);
+    return neighbor?groupFor(neighbor,visited):0;
+  };
+  for(const st of ordered)groups[groupFor(st)].push(st);
+  return [...[...upperGroups].map(i=>groups[i]),groups[0],...groups.filter((_,i)=>i!==0&&!upperGroups.has(i))].filter(g=>g.length);
+}
+function getTimetableDisplayStations(dir){
+  return getTimetableStationGroups(dir).flat();
 }
 
 let lastRenderedTimetableRows=null;
@@ -2165,7 +2204,7 @@ function timetableWriteVisitTerminal(tr,field,oldName){
 }
 
 function buildGridRows(dir,day=ttActiveDay){
-  const rows=[],orderedStations=getDisplayStations(dir),total=orderedStations.length;
+  const rows=[],orderedStations=getTimetableDisplayStations(dir),total=orderedStations.length;
   const visitMaps=new Map(),required=new Map();
   for(const tr of state.trains?.[day]?.[dir]||[]){
     if(!edHasVisits(tr))continue;
@@ -2445,7 +2484,9 @@ function getDiagramStationRouteScope(stationName){
 }
 function createGridReachability(gridRows,dir){
   const reachable=createRouteReachability(dir),byTrain=new WeakMap();
-  const names=gridRows.map(row=>row.station?.name||'');
+  // 表示上の分岐を下へ移動しても、到達可能性は実際の線区・駅順で判定する。
+  const ordered=getDisplayStations(dir),names=ordered.map(st=>st.name||'');
+  const rowRanks=new Map(ordered.map((st,i)=>[st.id,i]));
   function column(tr){
     if(byTrain.has(tr))return byTrain.get(tr);
     const timed=new Set(Object.keys(tr.times||{}).filter(name=>{
@@ -2459,7 +2500,8 @@ function createGridReachability(gridRows,dir){
     for(let i=names.length-1;i>=0;i--){following[i]=last;if(names[i]&&timed.has(names[i]))last=names[i];}
     const result=names.map((name,i)=>!timed.has(name)&&!explicitVisits?.has(name)&&(
       (preceding[i]&&!reachable(preceding[i],name))||(following[i]&&!reachable(name,following[i]))));
-    byTrain.set(tr,result);return result;
+    const visible=gridRows.map(row=>!!result[rowRanks.get(row.station?.id)]);
+    byTrain.set(tr,visible);return visible;
   }
   return {dir,column,clear:tr=>byTrain.delete(tr)};
 }
@@ -2649,7 +2691,11 @@ function createEmptyStation(){
 }
 function quickAddStation(){
   const station=createEmptyStation();
-  if(ttActiveDir==='上り')state.stations.unshift(station);else state.stations.push(station);
+  const last=getTimetableDisplayStations(ttActiveDir).at(-1);
+  if(last){
+    station.ttGroupNeighbor=last.id;
+    state.stations.splice(state.stations.indexOf(last)+(ttActiveDir==='下り'?1:0),0,station);
+  }else state.stations.push(station);
   hideEdgeInsertButtons();updateDirectionLabels();renderTimetable();
   const area=document.getElementById('timetableScrollArea');
   if(area){area.scrollTop=area.scrollHeight;area.querySelector(`.station-name-input[data-st-id="${station.id}"]:not(.station-en-input)`)?.focus({preventScroll:true});}
@@ -2666,7 +2712,13 @@ function addMultipleStations(){
   const count = Math.max(1, Math.min(50, Number(document.getElementById('addStationCountInput')?.value) || 1));
   const pos = document.getElementById('addStationPosSelect')?.value || 'end';
   const newItems = Array.from({ length: count }, () => createEmptyStation());
-  if(pos === 'start') state.stations.unshift(...newItems);
+  const groups=getTimetableStationGroups(ttActiveDir);
+  if(groups.length>1){
+    const target=pos==='start'?groups[0][0]:groups.at(-1).at(-1);
+    newItems.forEach(st=>st.ttGroupNeighbor=target.id);
+    const after=(pos==='end')!==(ttActiveDir==='上り');
+    state.stations.splice(state.stations.indexOf(target)+(after?1:0),0,...newItems);
+  }else if(pos === 'start') state.stations.unshift(...newItems);
   else state.stations.push(...newItems);
   renderTimetable();
 }
@@ -2674,7 +2726,8 @@ function insertStationAfterDisplayIdx(targetId){
   const origIdx = state.stations.findIndex(s => s.id === targetId);
   if(origIdx === -1) return;
   const insertPos = ttActiveDir === '下り' ? origIdx + 1 : origIdx;
-  state.stations.splice(insertPos, 0, createEmptyStation());
+  const station=createEmptyStation();station.ttGroupNeighbor=targetId;
+  state.stations.splice(insertPos, 0, station);
   renderTimetable();
 }
 function removeStationById(id){
@@ -3108,7 +3161,7 @@ function setCellTime(cIdx, stationId, kind, inputEl){
 /* =========================================================
    キーボード移動＆選択セルが上に見切れたら自動でページスクロール
    ========================================================= */
-function ensureCellVisibleInViewport(el){
+function ensureCellVisibleInViewport(el,header=false){
   if(!el) return;
   const scrollArea = document.getElementById('timetableScrollArea');
   if(!scrollArea)return;
@@ -3118,10 +3171,12 @@ function ensureCellVisibleInViewport(el){
   // 縦スクロールの主体はwindowではなく時刻表の内側。固定した見出しの高さを除く。
   const visibleTop = areaRect.top + (thead?.offsetHeight || 36);
   const visibleBottom = areaRect.top + scrollArea.clientHeight;
-  if(rect.top < visibleTop + 6){
-    scrollArea.scrollTop -= (visibleTop + 6) - rect.top;
-  } else if(rect.bottom > visibleBottom - 6){
-    scrollArea.scrollTop += rect.bottom - (visibleBottom - 6);
+  if(!header){
+    if(rect.top < visibleTop + 6){
+      scrollArea.scrollTop -= (visibleTop + 6) - rect.top;
+    } else if(rect.bottom > visibleBottom - 6){
+      scrollArea.scrollTop += rect.bottom - (visibleBottom - 6);
+    }
   }
   const stickyW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-total-w')) || 324;
   if(rect.left < areaRect.left + stickyW + 6){
@@ -3179,13 +3234,16 @@ function commitTrainNumberInput(col,input){
   if(String(tr.no??'')!==value)updateTrainMeta(col,'no',value);
 }
 function handleTrainNumberKeydown(ev,col){
-  if(ev.key!=='ArrowDown'||ev.ctrlKey||ev.altKey||ev.shiftKey||ev.metaKey||ev.isComposing||ev.keyCode===229||ev.defaultPrevented)return;
-  const selector=`tbody input.time-input[data-nav-row][data-col="${col}"]`;
+  if(!['ArrowDown','ArrowLeft','ArrowRight'].includes(ev.key)||ev.ctrlKey||ev.altKey||ev.shiftKey||ev.metaKey||ev.isComposing||ev.keyCode===229||ev.defaultPrevented)return;
+  const horizontal=ev.key!=='ArrowDown';
+  const targetCol=col+(ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0);
+  const selector=horizontal?`th.train-col-head[data-train-idx="${targetCol}"] input.train-no-input`:`tbody input.time-input[data-nav-row][data-col="${col}"]`;
   if(!document.getElementById('paperTimetable')?.querySelector(selector))return;
   ev.preventDefault();
   commitTrainNumberInput(col,ev.currentTarget);
-  const first=document.getElementById('paperTimetable')?.querySelector(selector);
-  if(first){first.focus();first.select();ensureCellVisibleInViewport(first);}
+  // 列番確定に伴う再描画後の入力欄を取得する。
+  const next=document.getElementById('paperTimetable')?.querySelector(selector);
+  if(next){next.focus({preventScroll:true});next.select();ensureCellVisibleInViewport(next,horizontal);}
 }
 function handleTimetableKeydown(ev, row, col){
   const dirMap = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1], Enter: [1, 0] };
@@ -3224,7 +3282,7 @@ function handleTimetableKeydown(ev, row, col){
       ev.preventDefault();
       commitTimeInputBeforeKeyboardMove(current,col);
       const numberInput=document.getElementById('paperTimetable')?.querySelector(selector);
-      if(numberInput){numberInput.focus();numberInput.select();}
+      if(numberInput){numberInput.focus({preventScroll:true});numberInput.select();ensureCellVisibleInViewport(numberInput,true);}
     }
   }
 }
@@ -4280,6 +4338,35 @@ function canonicalFormations(json){
   return [...groups.values()];
 }
 
+/* 旧JSON形式：同一停車の着時刻・発時刻を連続する2つの time レコードで表現。
+   離れた位置で再登場する同名駅や明示的な arrival/departure は別停車のままにする。
+   読み込み時だけ標準の arrival/departure に変換する。 */
+function edNormalizeAdjacentTimeStops(rows){
+  const timeOnly=stop=>!!edText(stop?.time)&&!edText(stop?.arrival)&&!edText(stop?.departure)&&!edRawPass(stop);
+  const result=[];let changed=false;
+  for(let i=0;i<rows.length;){
+    const first=rows[i],name=edText(first?.station);let j=i+1;
+    while(name&&j<rows.length&&edText(rows[j]?.station)===name)j++;
+    if(j-i===2&&timeOnly(first)&&timeOnly(rows[i+1])){
+      const second=rows[i+1],stop={...second,...first,arrival:first.time,departure:second.time};
+      delete stop.time;result.push(stop);changed=true;
+    }else result.push(...rows.slice(i,j));
+    i=j;
+  }
+  if(!changed)return rows;
+  // この旧形式では端の単独timeは始発発・終着着。通常のJSONの単独timeには触れない。
+  for(const [i,key] of [[0,'departure'],[result.length-1,'arrival']]){
+    const stop=result[i];if(timeOnly(stop)){const normalized={...stop,[key]:stop.time};delete normalized.time;result[i]=normalized;}
+  }
+  return result;
+}
+function edNormalizeImportedTrain(raw){
+  if(!raw||!Array.isArray(raw.stops))return raw;
+  const stops=edNormalizeAdjacentTimeStops(raw.stops);
+  const guide=Array.isArray(raw.stationGuideStops)?edNormalizeAdjacentTimeStops(raw.stationGuideStops):null;
+  if(stops===raw.stops&&(!guide||guide===raw.stationGuideStops))return raw;
+  return {...raw,stops,...(guide?{stationGuideStops:guide}:{})};
+}
 /* JSONの時刻表入力形式：着発のある駅では各欄を区別し、発のみの駅だけ片方の時刻を発欄に集約。 */
 // stopsは位置計算用の区間で、stationGuideStopsには停車駅案内用の駅も含まれる。
 function edEditableTrainStops(raw){
@@ -4440,6 +4527,12 @@ function importMainpageJson(doc){
   }
   if(!Array.isArray(json?.lines)||!json.trains||typeof json.trains!=='object')throw Error('mainpage形式の lines または trains がありません。');
   const lines=edList(json.lines),edit=edObj(json._timetableEditor);
+  const normalizedTrains=new WeakMap();
+  const normalizeImported=raw=>{
+    if(!raw||typeof raw!=='object')return raw;
+    if(!normalizedTrains.has(raw))normalizedTrains.set(raw,edNormalizeImportedTrain(raw));
+    return normalizedTrains.get(raw);
+  };
   const route=edText(json.routeName||json.route?.name||sharedKey||json.name||lines[0]?.name||'新規路線');
   const next={routeName:route,operator:edText(json.operator||json.company||json.route?.operator),primaryColor:normalizeHex(json.routeColor||json.color||lines[0]?.color),noTrainTypes:json.noTrainTypes===true,noTrainNumbers:json.noTrainNumbers===true,showOriginRow:!!edit.showOriginRow,showTerminusRow:!!edit.showTerminusRow,stations:[],lines:[],trainTypes:[],trains:{},diagramConfig:{},formations:canonicalFormations(json),operationNext:{},operationOriginal:{},rawJson:edClone(json)};
   next.maxFormationCoupling=normalizeMaxFormationCoupling(json.formationCountDefault??json.maxFormationCoupling??doc.formationCountDefault??doc.maxFormationCoupling);
@@ -4459,7 +4552,8 @@ function importMainpageJson(doc){
   }
   for(const source of Object.values(edObj(json.trains))){
     const entries=Array.isArray(source)?source.map(raw=>[edDirection(raw?.direction),raw]):Object.entries(edObj(source)).flatMap(([dir,list])=>edList(list).map(raw=>[edDirection(dir),raw]));
-    for(const [dir,raw] of entries){
+    for(const [dir,sourceRaw] of entries){
+      const raw=normalizeImported(sourceRaw);
       const guide=edList(raw?.stationGuideStops);if(!guide.length)continue;
       for(const row of guide){
         const name=edText(row?.station);
@@ -4536,7 +4630,7 @@ function importMainpageJson(doc){
     if(!sourceKey)continue;
     const source=json.trains[sourceKey];
     const trains=Array.isArray(source)?source:Object.values(edObj(source)).flatMap(edList);
-    for(const raw of trains)for(const stop of edEditableTrainStops(raw)){
+    for(const raw of trains)for(const stop of edEditableTrainStops(normalizeImported(raw))){
       if(!edText(stop?.arrival)||!edText(stop?.departure))continue;
       const station=stationByName.get(edText(stop.station));
       if(station){station.showBothTimes=true;station.importedBothTimes=true;}
@@ -4550,9 +4644,9 @@ function importMainpageJson(doc){
     const source=json.trains[sourceKey];
     const entries=Array.isArray(source)?source.map(raw=>[edDirection(raw?.direction),raw]):Object.entries(edObj(source)).flatMap(([d,list])=>edList(list).map(raw=>[edDirection(d),raw]));
     const usedIds=new Set(),visitIds=new Set(edList(edit.visitTrainIds?.[day]));
-    for(const [dir,raw] of entries){
-      if(!raw||!Array.isArray(raw.stops))throw Error(day+'：stops 配列がない列車があります。');
-      const fullStops=edEditableTrainStops(raw),seenStations=new Set();
+    for(const [dir,sourceRaw] of entries){
+      if(!sourceRaw||!Array.isArray(sourceRaw.stops))throw Error(day+'：stops 配列がない列車があります。');
+      const raw=normalizeImported(sourceRaw),fullStops=edEditableTrainStops(raw),seenStations=new Set();
       const visitMode=json.circular===true||visitIds.has(edText(raw.id||raw.uid))||fullStops.some(r=>{const name=edText(r?.station);if(!name)return false;if(seenStations.has(name))return true;seenStations.add(name);return false;});
       const rawId=edText(raw.id||raw.uid)||edUUID('train');
       const id=usedIds.has(rawId)?edUUID('train'):rawId;usedIds.add(id);
