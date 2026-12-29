@@ -6,68 +6,107 @@
       "stations": [
         {
           "name": "糸崎",
-          "number": null,
-          "nameEn": "Itozaki"
+          "number": "JR-G17",
+          "nameEn": "Itozaki",
+          "stationNumbering": {
+            "number": "17"
+          }
         },
         {
           "name": "三原",
           "number": "JR-G16",
-          "nameEn": "Mihara"
+          "nameEn": "Mihara",
+          "stationNumbering": {
+            "number": "16"
+          }
         },
         {
           "name": "本郷",
           "number": "JR-G15",
-          "nameEn": "Hongo"
+          "nameEn": "Hongo",
+          "stationNumbering": {
+            "number": "15"
+          }
         },
         {
           "name": "河内",
           "number": "JR-G14",
-          "nameEn": "Kochi"
+          "nameEn": "Kochi",
+          "stationNumbering": {
+            "number": "14"
+          }
         },
         {
           "name": "入野",
           "number": "JR-G13",
-          "nameEn": "Irino"
+          "nameEn": "Irino",
+          "stationNumbering": {
+            "number": "13"
+          }
         },
         {
           "name": "白市",
           "number": "JR-G12",
-          "nameEn": "Shiraichi"
+          "nameEn": "Shiraichi",
+          "stationNumbering": {
+            "number": "12"
+          }
         },
         {
           "name": "西高屋",
           "number": "JR-G11",
-          "nameEn": "Nishi-Takaya"
+          "nameEn": "Nishi-Takaya",
+          "stationNumbering": {
+            "number": "11"
+          }
         },
         {
           "name": "西条",
           "number": "JR-G10",
-          "nameEn": "Saijo"
+          "nameEn": "Saijo",
+          "stationNumbering": {
+            "number": "10"
+          }
         },
         {
           "name": "寺家",
           "number": "JR-G09",
-          "nameEn": "Jike"
+          "nameEn": "Jike",
+          "stationNumbering": {
+            "number": "09"
+          }
         },
         {
           "name": "八本松",
           "number": "JR-G08",
-          "nameEn": "Hachihonmatsu"
+          "nameEn": "Hachihonmatsu",
+          "stationNumbering": {
+            "number": "08"
+          }
         },
         {
           "name": "瀬野",
           "number": "JR-G07",
-          "nameEn": "Seno"
+          "nameEn": "Seno",
+          "stationNumbering": {
+            "number": "07"
+          }
         },
         {
           "name": "中野東",
           "number": "JR-G06",
-          "nameEn": "Nakano-Higashi"
+          "nameEn": "Nakano-Higashi",
+          "stationNumbering": {
+            "number": "06"
+          }
         },
         {
           "name": "安芸中野",
           "number": "JR-G05",
-          "nameEn": "Aki-Nakano"
+          "nameEn": "Aki-Nakano",
+          "stationNumbering": {
+            "number": "05"
+          }
         },
         {
           "name": "海田市",
@@ -76,6 +115,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "04"
           }
         },
         {
@@ -85,6 +127,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "03"
           }
         },
         {
@@ -94,6 +139,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "02"
           }
         },
         {
@@ -106,6 +154,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "01"
           }
         }
       ],
@@ -113,7 +164,13 @@
         "up": "糸崎方面",
         "down": "広島方面"
       },
-      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/SanyoG_numbering.png"
+      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/SanyoG_numbering.png",
+      "stationNumbering": {
+        "symbol": "G",
+        "type": "square",
+        "company": "jr_west",
+        "color": "#65B04C"
+      }
     },
     {
       "name": "山陽本線（広島～岩国）",
@@ -129,6 +186,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "01"
           }
         },
         {
@@ -138,6 +198,9 @@
           "directions": {
             "up": "広島・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "02"
           }
         },
         {
@@ -147,79 +210,127 @@
           "directions": {
             "up": "広島・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "03"
           }
         },
         {
           "name": "西広島",
           "number": "JR-R04",
-          "nameEn": "Nishi-Hiroshima"
+          "nameEn": "Nishi-Hiroshima",
+          "stationNumbering": {
+            "number": "04"
+          }
         },
         {
           "name": "新井口",
           "number": "JR-R05",
-          "nameEn": "Shin-Inokuchi"
+          "nameEn": "Shin-Inokuchi",
+          "stationNumbering": {
+            "number": "05"
+          }
         },
         {
           "name": "五日市",
           "number": "JR-R06",
-          "nameEn": "Itsukaichi"
+          "nameEn": "Itsukaichi",
+          "stationNumbering": {
+            "number": "06"
+          }
         },
         {
           "name": "廿日市",
           "number": "JR-R07",
-          "nameEn": "Hatsukaichi"
+          "nameEn": "Hatsukaichi",
+          "stationNumbering": {
+            "number": "07"
+          }
         },
         {
           "name": "宮内串戸",
           "number": "JR-R08",
-          "nameEn": "Miyauchi-Kusado"
+          "nameEn": "Miyauchi-Kusado",
+          "stationNumbering": {
+            "number": "08"
+          }
         },
         {
           "name": "阿品",
           "number": "JR-R09",
-          "nameEn": "Ajina"
+          "nameEn": "Ajina",
+          "stationNumbering": {
+            "number": "09"
+          }
         },
         {
           "name": "宮島口",
           "number": "JR-R10",
-          "nameEn": "Miyajima-guchi"
+          "nameEn": "Miyajima-guchi",
+          "stationNumbering": {
+            "number": "10"
+          }
         },
         {
           "name": "前空",
           "number": "JR-R11",
-          "nameEn": "Maezora"
+          "nameEn": "Maezora",
+          "stationNumbering": {
+            "number": "11"
+          }
         },
         {
           "name": "大野浦",
           "number": "JR-R12",
-          "nameEn": "Onoura"
+          "nameEn": "Onoura",
+          "stationNumbering": {
+            "number": "12"
+          }
         },
         {
           "name": "玖波",
           "number": "JR-R13",
-          "nameEn": "Kuba"
+          "nameEn": "Kuba",
+          "stationNumbering": {
+            "number": "13"
+          }
         },
         {
           "name": "大竹",
           "number": "JR-R14",
-          "nameEn": "Otake"
+          "nameEn": "Otake",
+          "stationNumbering": {
+            "number": "14"
+          }
         },
         {
           "name": "和木",
           "number": "JR-R15",
-          "nameEn": "Waki"
+          "nameEn": "Waki",
+          "stationNumbering": {
+            "number": "15"
+          }
         },
         {
           "name": "岩国",
           "number": "JR-R16",
-          "nameEn": "Iwakuni"
+          "nameEn": "Iwakuni",
+          "stationNumbering": {
+            "number": "16"
+          }
         }
       ],
       "directions": {
         "up": "広島方面",
         "down": "岩国方面"
       },
-      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/SanyoR_numbering.png"
+      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/SanyoR_numbering.png",
+      "stationNumbering": {
+        "symbol": "R",
+        "type": "square",
+        "company": "jr_west",
+        "color": "#CB3B3A"
+      }
     },
     {
       "name": "呉線",
@@ -228,142 +339,228 @@
         {
           "name": "糸崎",
           "number": null,
-          "nameEn": "Itozaki"
+          "nameEn": "Itozaki",
+          "stationNumbering": {
+            "number": "17",
+            "symbol": "G",
+            "color": "#65B04C"
+          }
         },
         {
           "name": "三原",
           "number": "JR-Y31",
-          "nameEn": "Mihara"
+          "nameEn": "Mihara",
+          "stationNumbering": {
+            "number": "31"
+          }
         },
         {
           "name": "須波",
           "number": "JR-Y30",
-          "nameEn": "Sunami"
+          "nameEn": "Sunami",
+          "stationNumbering": {
+            "number": "30"
+          }
         },
         {
           "name": "安芸幸崎",
           "number": "JR-Y29",
-          "nameEn": "Aki-Saizaki"
+          "nameEn": "Aki-Saizaki",
+          "stationNumbering": {
+            "number": "29"
+          }
         },
         {
           "name": "忠海",
           "number": "JR-Y28",
-          "nameEn": "Tadanoumi"
+          "nameEn": "Tadanoumi",
+          "stationNumbering": {
+            "number": "28"
+          }
         },
         {
           "name": "安芸長浜",
           "number": "JR-Y27",
-          "nameEn": "Aki-Nagahama"
+          "nameEn": "Aki-Nagahama",
+          "stationNumbering": {
+            "number": "27"
+          }
         },
         {
           "name": "大乗",
           "number": "JR-Y26",
-          "nameEn": "Ono"
+          "nameEn": "Ono",
+          "stationNumbering": {
+            "number": "26"
+          }
         },
         {
           "name": "竹原",
           "number": "JR-Y25",
-          "nameEn": "Takehara"
+          "nameEn": "Takehara",
+          "stationNumbering": {
+            "number": "25"
+          }
         },
         {
           "name": "吉名",
           "number": "JR-Y24",
-          "nameEn": "Yoshina"
+          "nameEn": "Yoshina",
+          "stationNumbering": {
+            "number": "24"
+          }
         },
         {
           "name": "安芸津",
           "number": "JR-Y23",
-          "nameEn": "Akitsu"
+          "nameEn": "Akitsu",
+          "stationNumbering": {
+            "number": "23"
+          }
         },
         {
           "name": "風早",
           "number": "JR-Y22",
-          "nameEn": "Kazahaya"
+          "nameEn": "Kazahaya",
+          "stationNumbering": {
+            "number": "22"
+          }
         },
         {
           "name": "安浦",
           "number": "JR-Y21",
-          "nameEn": "Yasuura"
+          "nameEn": "Yasuura",
+          "stationNumbering": {
+            "number": "21"
+          }
         },
         {
           "name": "安登",
           "number": "JR-Y20",
-          "nameEn": "Ato"
+          "nameEn": "Ato",
+          "stationNumbering": {
+            "number": "20"
+          }
         },
         {
           "name": "安芸川尻",
           "number": "JR-Y19",
-          "nameEn": "Aki-Kawajiri"
+          "nameEn": "Aki-Kawajiri",
+          "stationNumbering": {
+            "number": "19"
+          }
         },
         {
           "name": "仁方",
           "number": "JR-Y18",
-          "nameEn": "Nigata"
+          "nameEn": "Nigata",
+          "stationNumbering": {
+            "number": "18"
+          }
         },
         {
           "name": "広",
           "number": "JR-Y17",
-          "nameEn": "Hiro"
+          "nameEn": "Hiro",
+          "stationNumbering": {
+            "number": "17"
+          }
         },
         {
           "name": "新広",
           "number": "JR-Y16",
-          "nameEn": "Shin-Hiro"
+          "nameEn": "Shin-Hiro",
+          "stationNumbering": {
+            "number": "16"
+          }
         },
         {
           "name": "安芸阿賀",
           "number": "JR-Y15",
-          "nameEn": "Aki-Aga"
+          "nameEn": "Aki-Aga",
+          "stationNumbering": {
+            "number": "15"
+          }
         },
         {
           "name": "呉",
           "number": "JR-Y14",
-          "nameEn": "Kure"
+          "nameEn": "Kure",
+          "stationNumbering": {
+            "number": "14"
+          }
         },
         {
           "name": "川原石",
           "number": "JR-Y13",
-          "nameEn": "Kawaraishi"
+          "nameEn": "Kawaraishi",
+          "stationNumbering": {
+            "number": "13"
+          }
         },
         {
           "name": "吉浦",
           "number": "JR-Y12",
-          "nameEn": "Yoshiura"
+          "nameEn": "Yoshiura",
+          "stationNumbering": {
+            "number": "12"
+          }
         },
         {
           "name": "かるが浜",
           "number": "JR-Y11",
-          "nameEn": "Karugahama"
+          "nameEn": "Karugahama",
+          "stationNumbering": {
+            "number": "11"
+          }
         },
         {
           "name": "天応",
           "number": "JR-Y10",
-          "nameEn": "Tenno"
+          "nameEn": "Tenno",
+          "stationNumbering": {
+            "number": "10"
+          }
         },
         {
           "name": "呉ポートピア",
           "number": "JR-Y09",
-          "nameEn": "Kure-Portopia"
+          "nameEn": "Kure-Portopia",
+          "stationNumbering": {
+            "number": "09"
+          }
         },
         {
           "name": "小屋浦",
           "number": "JR-Y08",
-          "nameEn": "Koyaura"
+          "nameEn": "Koyaura",
+          "stationNumbering": {
+            "number": "08"
+          }
         },
         {
           "name": "水尻",
           "number": "JR-Y07",
-          "nameEn": "Mizushiri"
+          "nameEn": "Mizushiri",
+          "stationNumbering": {
+            "number": "07"
+          }
         },
         {
           "name": "坂",
           "number": "JR-Y06",
-          "nameEn": "Saka"
+          "nameEn": "Saka",
+          "stationNumbering": {
+            "number": "06"
+          }
         },
         {
           "name": "矢野",
           "number": "JR-Y05",
-          "nameEn": "Yano"
+          "nameEn": "Yano",
+          "stationNumbering": {
+            "number": "05"
+          }
         },
         {
           "name": "海田市",
@@ -372,6 +569,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "04"
           }
         },
         {
@@ -381,6 +581,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "03"
           }
         },
         {
@@ -390,6 +593,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "広島・岩国方面"
+          },
+          "stationNumbering": {
+            "number": "02"
           }
         },
         {
@@ -399,6 +605,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "01"
           }
         }
       ],
@@ -406,7 +615,13 @@
         "up": "糸崎方面",
         "down": "広島方面"
       },
-      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/Kure_numbering.png"
+      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/Kure_numbering.png",
+      "stationNumbering": {
+        "symbol": "Y",
+        "type": "square",
+        "company": "jr_west",
+        "color": "#D1882D"
+      }
     },
     {
       "name": "可部線",
@@ -419,6 +634,9 @@
           "directions": {
             "up": "白市・呉・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "01"
           }
         },
         {
@@ -428,6 +646,9 @@
           "directions": {
             "up": "広島・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "02"
           }
         },
         {
@@ -437,79 +658,127 @@
           "directions": {
             "up": "広島・糸崎方面",
             "down": "岩国・あき亀山方面"
+          },
+          "stationNumbering": {
+            "number": "03"
           }
         },
         {
           "name": "三滝",
           "number": "JR-B04",
-          "nameEn": "Mitaki"
+          "nameEn": "Mitaki",
+          "stationNumbering": {
+            "number": "04"
+          }
         },
         {
           "name": "安芸長束",
           "number": "JR-B05",
-          "nameEn": "Aki-Nagatsuka"
+          "nameEn": "Aki-Nagatsuka",
+          "stationNumbering": {
+            "number": "05"
+          }
         },
         {
           "name": "下祇園",
           "number": "JR-B06",
-          "nameEn": "Shimo-Gion"
+          "nameEn": "Shimo-Gion",
+          "stationNumbering": {
+            "number": "06"
+          }
         },
         {
           "name": "古市橋",
           "number": "JR-B07",
-          "nameEn": "Furuichibashi"
+          "nameEn": "Furuichibashi",
+          "stationNumbering": {
+            "number": "07"
+          }
         },
         {
           "name": "大町",
           "number": "JR-B08",
-          "nameEn": "Omachi"
+          "nameEn": "Omachi",
+          "stationNumbering": {
+            "number": "08"
+          }
         },
         {
           "name": "緑井",
           "number": "JR-B09",
-          "nameEn": "Midori"
+          "nameEn": "Midori",
+          "stationNumbering": {
+            "number": "09"
+          }
         },
         {
           "name": "七軒茶屋",
           "number": "JR-B10",
-          "nameEn": "Shichikenchaya"
+          "nameEn": "Shichikenchaya",
+          "stationNumbering": {
+            "number": "10"
+          }
         },
         {
           "name": "梅林",
           "number": "JR-B11",
-          "nameEn": "Bairin"
+          "nameEn": "Bairin",
+          "stationNumbering": {
+            "number": "11"
+          }
         },
         {
           "name": "上八木",
           "number": "JR-B12",
-          "nameEn": "Kami-Yagi"
+          "nameEn": "Kami-Yagi",
+          "stationNumbering": {
+            "number": "12"
+          }
         },
         {
           "name": "中島",
           "number": "JR-B13",
-          "nameEn": "Nakashima"
+          "nameEn": "Nakashima",
+          "stationNumbering": {
+            "number": "13"
+          }
         },
         {
           "name": "可部",
           "number": "JR-B14",
-          "nameEn": "Kabe"
+          "nameEn": "Kabe",
+          "stationNumbering": {
+            "number": "14"
+          }
         },
         {
           "name": "河戸帆待川",
           "number": "JR-B15",
-          "nameEn": "Kōdo-Homatsukawa"
+          "nameEn": "Kōdo-Homatsukawa",
+          "stationNumbering": {
+            "number": "15"
+          }
         },
         {
           "name": "あき亀山",
           "number": "JR-B16",
-          "nameEn": "Aki-Kameyama"
+          "nameEn": "Aki-Kameyama",
+          "stationNumbering": {
+            "number": "16"
+          }
         }
       ],
       "directions": {
         "up": "広島方面",
         "down": "あき亀山方面"
       },
-      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/Kabe_numbering.png"
+      "numberingImage": "https://minamikaze2700.github.io/Unyomatome/images/Kabe_numbering.png",
+      "stationNumbering": {
+        "symbol": "B",
+        "type": "square",
+        "company": "jr_west",
+        "color": "#00B0C1"
+      }
     }
   ],
   "stationAliases": {
