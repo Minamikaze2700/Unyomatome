@@ -1,0 +1,5364 @@
+{
+  "stationShortMap": {
+    "妙高高原": "妙高",
+    "直江津": "直江",
+    "二本木": "二本"
+  },
+  "routeName": "えちごトキめき鉄道線",
+  "routeColor": "#35c98e",
+  "formationCountDefault": 3,
+  "noTrainTypes": true,
+  "lines": [
+    {
+      "name": "妙高はねうまライン",
+      "color": "#35c98e",
+      "stations": [
+        {
+          "name": "直江津",
+          "nameEn": "Naoetsu"
+        },
+        {
+          "name": "春日山",
+          "nameEn": "Kasugayama"
+        },
+        {
+          "name": "高田",
+          "nameEn": "Takada"
+        },
+        {
+          "name": "南高田",
+          "nameEn": "Minami-Takada"
+        },
+        {
+          "name": "上越妙高",
+          "nameEn": "Jōetsu-Myōkō"
+        },
+        {
+          "name": "北新井",
+          "nameEn": "Kita-Arai"
+        },
+        {
+          "name": "新井",
+          "nameEn": "Arai"
+        },
+        {
+          "name": "二本木",
+          "nameEn": "Nihongi"
+        },
+        {
+          "name": "関山",
+          "nameEn": "Sekiyama"
+        },
+        {
+          "name": "妙高高原",
+          "nameEn": "Myōkō-Kōgen"
+        }
+      ]
+    }
+  ],
+  "typeColors": {
+    "普通": "#0088cc"
+  },
+  "diagram": {
+    "mainOrder": [
+      "直江津",
+      "春日山",
+      "高田",
+      "南高田",
+      "上越妙高",
+      "北新井",
+      "新井",
+      "二本木",
+      "関山",
+      "妙高高原"
+    ],
+    "mainOrderDirection": "up",
+    "fadeSegmentsWhenBranchOpen": [
+      {
+        "branch": "日本海ひすいライン・あいの風とやま鉄道線",
+        "from": "泊",
+        "to": "春日山",
+        "direction": "down",
+        "useLine": "妙高はねうまライン"
+      }
+    ]
+  },
+  "trains": {
+    "平日": {
+      "下り": [
+        {
+          "id": "下り2340M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:01"
+            },
+            {
+              "station": "春日山",
+              "departure": "05:06"
+            },
+            {
+              "station": "高田",
+              "departure": "05:10"
+            },
+            {
+              "station": "南高田",
+              "departure": "05:14"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "05:16",
+              "departure": "05:16"
+            },
+            {
+              "station": "北新井",
+              "departure": "05:20"
+            },
+            {
+              "station": "新井",
+              "departure": "05:24"
+            },
+            {
+              "station": "二本木",
+              "departure": "05:32"
+            },
+            {
+              "station": "関山",
+              "departure": "05:41"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "05:49"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "05:01",
+          "endTime": "05:49",
+          "no": "2340M"
+        },
+        {
+          "id": "下り2342M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:54"
+            },
+            {
+              "station": "春日山",
+              "departure": "05:59"
+            },
+            {
+              "station": "高田",
+              "departure": "06:03"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:06"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:10",
+              "departure": "06:11"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:14"
+            },
+            {
+              "station": "新井",
+              "departure": "06:24"
+            },
+            {
+              "station": "二本木",
+              "departure": "06:32"
+            },
+            {
+              "station": "関山",
+              "departure": "06:40"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "06:49"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "05:54",
+          "endTime": "06:49",
+          "no": "2342M"
+        },
+        {
+          "id": "下り2320M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "06:32"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:36"
+            },
+            {
+              "station": "高田",
+              "departure": "06:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:49",
+              "departure": "06:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:54"
+            },
+            {
+              "station": "新井",
+              "departure": "06:58"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "06:32",
+          "endTime": "06:58",
+          "no": "2320M"
+        },
+        {
+          "id": "下り2344M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "06:52"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:57"
+            },
+            {
+              "station": "高田",
+              "departure": "07:02"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:05"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:09",
+              "departure": "07:10"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:13"
+            },
+            {
+              "station": "新井",
+              "departure": "07:18"
+            },
+            {
+              "station": "二本木",
+              "departure": "07:29"
+            },
+            {
+              "station": "関山",
+              "departure": "07:37"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "07:46"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "06:52",
+          "endTime": "07:46",
+          "no": "2344M"
+        },
+        {
+          "id": "下り2322M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "07:09"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:14"
+            },
+            {
+              "station": "高田",
+              "departure": "07:19"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:23"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:31"
+            },
+            {
+              "station": "新井",
+              "departure": "07:35"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "07:09",
+          "endTime": "07:35",
+          "no": "2322M"
+        },
+        {
+          "id": "下り2346M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "07:44"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:49"
+            },
+            {
+              "station": "高田",
+              "departure": "07:55"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:59"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:07"
+            },
+            {
+              "station": "新井",
+              "departure": "08:10"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:19"
+            },
+            {
+              "station": "関山",
+              "departure": "08:27"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "08:36"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "07:44",
+          "endTime": "08:36",
+          "no": "2346M"
+        },
+        {
+          "id": "下り2348M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "08:12"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:16"
+            },
+            {
+              "station": "高田",
+              "departure": "08:21"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:24"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:28",
+              "departure": "08:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:42"
+            },
+            {
+              "station": "新井",
+              "departure": "08:46"
+            },
+            {
+              "station": "二本木",
+              "departure": "09:00"
+            },
+            {
+              "station": "関山",
+              "departure": "09:08"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "09:17"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "08:12",
+          "endTime": "09:17",
+          "no": "2348M"
+        },
+        {
+          "id": "下り2324M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "08:42"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:46"
+            },
+            {
+              "station": "高田",
+              "departure": "08:51"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:54"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:58",
+              "departure": "08:58"
+            },
+            {
+              "station": "北新井",
+              "departure": "09:02"
+            },
+            {
+              "station": "新井",
+              "departure": "09:06"
+            },
+            {
+              "station": "二本木",
+              "departure": "09:15"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "二本木",
+          "startTime": "08:42",
+          "endTime": "09:15",
+          "no": "2324M"
+        },
+        {
+          "id": "下り2350M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "09:45"
+            },
+            {
+              "station": "春日山",
+              "departure": "09:49"
+            },
+            {
+              "station": "高田",
+              "departure": "09:54"
+            },
+            {
+              "station": "南高田",
+              "departure": "09:57"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:01",
+              "departure": "10:13"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:17"
+            },
+            {
+              "station": "新井",
+              "departure": "10:21"
+            },
+            {
+              "station": "二本木",
+              "departure": "10:31"
+            },
+            {
+              "station": "関山",
+              "departure": "10:40"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "10:48"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "09:45",
+          "endTime": "10:48",
+          "no": "2350M"
+        },
+        {
+          "id": "下り2352M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "11:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "11:38"
+            },
+            {
+              "station": "高田",
+              "departure": "11:42"
+            },
+            {
+              "station": "南高田",
+              "departure": "11:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "11:49",
+              "departure": "12:08"
+            },
+            {
+              "station": "北新井",
+              "departure": "12:12"
+            },
+            {
+              "station": "新井",
+              "departure": "12:15"
+            },
+            {
+              "station": "二本木",
+              "departure": "12:26"
+            },
+            {
+              "station": "関山",
+              "departure": "12:34"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "12:43"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "11:33",
+          "endTime": "12:43",
+          "no": "2352M"
+        },
+        {
+          "id": "下り2354M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "12:38"
+            },
+            {
+              "station": "春日山",
+              "departure": "12:43"
+            },
+            {
+              "station": "高田",
+              "departure": "12:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "12:51"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "12:54",
+              "departure": "13:09"
+            },
+            {
+              "station": "北新井",
+              "departure": "13:13"
+            },
+            {
+              "station": "新井",
+              "departure": "13:25"
+            },
+            {
+              "station": "二本木",
+              "departure": "13:34"
+            },
+            {
+              "station": "関山",
+              "departure": "13:42"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "13:51"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "12:38",
+          "endTime": "13:51",
+          "no": "2354M"
+        },
+        {
+          "id": "下り2328M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "13:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "13:38"
+            },
+            {
+              "station": "高田",
+              "departure": "13:42"
+            },
+            {
+              "station": "南高田",
+              "departure": "13:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "13:49",
+              "departure": "14:08"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:12"
+            },
+            {
+              "station": "新井",
+              "departure": "14:16"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "13:33",
+          "endTime": "14:16",
+          "no": "2328M"
+        },
+        {
+          "id": "下り2356M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "14:26"
+            },
+            {
+              "station": "春日山",
+              "departure": "14:30"
+            },
+            {
+              "station": "高田",
+              "departure": "14:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "14:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "14:50",
+              "departure": "14:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:54"
+            },
+            {
+              "station": "新井",
+              "departure": "15:00"
+            },
+            {
+              "station": "二本木",
+              "departure": "15:10"
+            },
+            {
+              "station": "関山",
+              "departure": "15:18"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "15:27"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "14:26",
+          "endTime": "15:27",
+          "no": "2356M"
+        },
+        {
+          "id": "下り2330M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "15:10"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:14"
+            },
+            {
+              "station": "高田",
+              "departure": "15:19"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:26",
+              "departure": "15:26"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:30"
+            },
+            {
+              "station": "新井",
+              "departure": "15:34"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "15:10",
+          "endTime": "15:34",
+          "no": "2330M"
+        },
+        {
+          "id": "下り2358M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "15:30"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:34"
+            },
+            {
+              "station": "高田",
+              "departure": "15:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:46",
+              "departure": "16:01"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:05"
+            },
+            {
+              "station": "新井",
+              "departure": "16:09"
+            },
+            {
+              "station": "二本木",
+              "departure": "16:17"
+            },
+            {
+              "station": "関山",
+              "departure": "16:25"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "16:34"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "15:30",
+          "endTime": "16:34",
+          "no": "2358M"
+        },
+        {
+          "id": "下り2332M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "16:03"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:08"
+            },
+            {
+              "station": "高田",
+              "departure": "16:12"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:16"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:19",
+              "departure": "16:20"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:24"
+            },
+            {
+              "station": "新井",
+              "departure": "16:28"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "16:03",
+          "endTime": "16:28",
+          "no": "2332M"
+        },
+        {
+          "id": "下り2360M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "16:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:38"
+            },
+            {
+              "station": "高田",
+              "departure": "16:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:50",
+              "departure": "16:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:54"
+            },
+            {
+              "station": "新井",
+              "departure": "16:58"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:06"
+            },
+            {
+              "station": "関山",
+              "departure": "17:15"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "17:23"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "16:33",
+          "endTime": "17:23",
+          "no": "2360M"
+        },
+        {
+          "id": "下り2362M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "17:06"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:11"
+            },
+            {
+              "station": "高田",
+              "departure": "17:15"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:18"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:22",
+              "departure": "17:23"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:27"
+            },
+            {
+              "station": "新井",
+              "departure": "17:46"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:55"
+            },
+            {
+              "station": "関山",
+              "departure": "18:03"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "18:11"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "17:06",
+          "endTime": "18:11",
+          "no": "2362M"
+        },
+        {
+          "id": "下り2364M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "17:56"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:01"
+            },
+            {
+              "station": "高田",
+              "departure": "18:07"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:10"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:14",
+              "departure": "18:15"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:18"
+            },
+            {
+              "station": "新井",
+              "departure": "18:35"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:46"
+            },
+            {
+              "station": "関山",
+              "departure": "18:54"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "19:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "17:56",
+          "endTime": "19:03",
+          "no": "2364M"
+        },
+        {
+          "id": "下り2366M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "18:37"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:42"
+            },
+            {
+              "station": "高田",
+              "departure": "18:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:50"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:53",
+              "departure": "19:02"
+            },
+            {
+              "station": "北新井",
+              "departure": "19:05"
+            },
+            {
+              "station": "新井",
+              "departure": "19:09"
+            },
+            {
+              "station": "二本木",
+              "departure": "19:18"
+            },
+            {
+              "station": "関山",
+              "departure": "19:26"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "19:35"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "18:37",
+          "endTime": "19:35",
+          "no": "2366M"
+        },
+        {
+          "id": "下り2368M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "19:39"
+            },
+            {
+              "station": "春日山",
+              "departure": "19:44"
+            },
+            {
+              "station": "高田",
+              "departure": "19:49"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:52"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:55",
+              "departure": "20:02"
+            },
+            {
+              "station": "北新井",
+              "departure": "20:06"
+            },
+            {
+              "station": "新井",
+              "departure": "20:17"
+            },
+            {
+              "station": "二本木",
+              "departure": "20:25"
+            },
+            {
+              "station": "関山",
+              "departure": "20:34"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "20:42"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "19:39",
+          "endTime": "20:42",
+          "no": "2368M"
+        },
+        {
+          "id": "下り2370M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "21:00"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:04"
+            },
+            {
+              "station": "高田",
+              "departure": "21:09"
+            },
+            {
+              "station": "南高田",
+              "departure": "21:12"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "21:15",
+              "departure": "21:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "21:35"
+            },
+            {
+              "station": "新井",
+              "departure": "21:39"
+            },
+            {
+              "station": "二本木",
+              "departure": "21:47"
+            },
+            {
+              "station": "関山",
+              "departure": "21:56"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "22:04"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "21:00",
+          "endTime": "22:04",
+          "no": "2370M"
+        },
+        {
+          "id": "下り2334M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "21:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:52"
+            },
+            {
+              "station": "高田",
+              "departure": "21:57"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:00"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:03",
+              "departure": "22:04"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:08"
+            },
+            {
+              "station": "新井",
+              "departure": "22:12"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "21:47",
+          "endTime": "22:12",
+          "no": "2334M"
+        },
+        {
+          "id": "下り2336M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "22:29"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:34"
+            },
+            {
+              "station": "高田",
+              "departure": "22:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:45",
+              "departure": "22:47"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:50"
+            },
+            {
+              "station": "新井",
+              "departure": "22:54"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "22:29",
+          "endTime": "22:54",
+          "no": "2336M"
+        },
+        {
+          "id": "下り無番1",
+          "cars": 2,
+          "stops": [],
+          "servedLineNames": [
+            "日本海ひすいライン",
+            "あいの風とやま鉄道線"
+          ]
+        },
+        {
+          "id": "下り無番2",
+          "cars": 2,
+          "stops": [],
+          "servedLineNames": [
+            "日本海ひすいライン",
+            "あいの風とやま鉄道線"
+          ]
+        },
+        {
+          "id": "下り1624D",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:13"
+            }
+          ],
+          "servedLineNames": [
+            "日本海ひすいライン",
+            "あいの風とやま鉄道線"
+          ],
+          "start": "直江津",
+          "dest": "直江津",
+          "startTime": "05:13",
+          "endTime": "05:13",
+          "no": "1624D"
+        },
+        {
+          "id": "下り1626D",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:57"
+            }
+          ],
+          "servedLineNames": [
+            "日本海ひすいライン",
+            "あいの風とやま鉄道線"
+          ],
+          "start": "直江津",
+          "dest": "直江津",
+          "startTime": "05:57",
+          "endTime": "05:57",
+          "no": "1626D"
+        },
+        {
+          "id": "下り1628D",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "06:45"
+            }
+          ],
+          "servedLineNames": [
+            "日本海ひすいライン",
+            "あいの風とやま鉄道線"
+          ],
+          "start": "直江津",
+          "dest": "直江津",
+          "startTime": "06:45",
+          "endTime": "06:45",
+          "no": "1628D"
+        },
+        {
+          "id": "下り無番3",
+          "cars": 2,
+          "stops": [],
+          "servedLineNames": []
+        },
+        {
+          "id": "下り無番4",
+          "cars": 2,
+          "stops": [],
+          "servedLineNames": []
+        }
+      ],
+      "上り": [
+        {
+          "id": "上り2341M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "05:54"
+            },
+            {
+              "station": "関山",
+              "departure": "06:02"
+            },
+            {
+              "station": "二本木",
+              "departure": "06:10"
+            },
+            {
+              "station": "新井",
+              "departure": "06:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:27",
+              "departure": "06:34"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:37"
+            },
+            {
+              "station": "高田",
+              "departure": "06:41"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:45"
+            },
+            {
+              "station": "直江津",
+              "departure": "06:50"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "05:54",
+          "endTime": "06:50",
+          "no": "2341M"
+        },
+        {
+          "id": "上り2321M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "07:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:30"
+            },
+            {
+              "station": "高田",
+              "departure": "07:34"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:38"
+            },
+            {
+              "station": "直江津",
+              "departure": "07:44"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "07:18",
+          "endTime": "07:44",
+          "no": "2321M"
+        },
+        {
+          "id": "上り2343M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "07:09"
+            },
+            {
+              "station": "関山",
+              "departure": "07:18"
+            },
+            {
+              "station": "二本木",
+              "departure": "07:27"
+            },
+            {
+              "station": "新井",
+              "departure": "07:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:47",
+              "departure": "07:49"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:52"
+            },
+            {
+              "station": "高田",
+              "departure": "07:55"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:00"
+            },
+            {
+              "station": "直江津",
+              "departure": "08:05"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "07:09",
+          "endTime": "08:05",
+          "no": "2343M"
+        },
+        {
+          "id": "上り2323M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "07:53"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:57"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:06"
+            },
+            {
+              "station": "高田",
+              "departure": "08:22"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:26"
+            },
+            {
+              "station": "直江津",
+              "departure": "08:31"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "07:53",
+          "endTime": "08:31",
+          "no": "2323M"
+        },
+        {
+          "id": "上り2345M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "08:01"
+            },
+            {
+              "station": "関山",
+              "departure": "08:11"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:21"
+            },
+            {
+              "station": "新井",
+              "departure": "08:29"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:33"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:37",
+              "departure": "08:38"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:41"
+            },
+            {
+              "station": "高田",
+              "departure": "08:52"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:56"
+            },
+            {
+              "station": "直江津",
+              "departure": "09:01"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "08:01",
+          "endTime": "09:01",
+          "no": "2345M"
+        },
+        {
+          "id": "上り2347M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "08:41"
+            },
+            {
+              "station": "関山",
+              "departure": "08:50"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:58"
+            },
+            {
+              "station": "新井",
+              "departure": "09:06"
+            },
+            {
+              "station": "北新井",
+              "departure": "09:10"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "09:14",
+              "departure": "09:16"
+            },
+            {
+              "station": "南高田",
+              "departure": "09:19"
+            },
+            {
+              "station": "高田",
+              "departure": "09:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "09:37"
+            },
+            {
+              "station": "直江津",
+              "departure": "09:42"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "08:41",
+          "endTime": "09:42",
+          "no": "2347M"
+        },
+        {
+          "id": "上り2325M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "二本木",
+              "departure": "09:56"
+            },
+            {
+              "station": "新井",
+              "departure": "10:04"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:08"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:13",
+              "departure": "10:13"
+            },
+            {
+              "station": "南高田",
+              "departure": "10:16"
+            },
+            {
+              "station": "高田",
+              "departure": "10:20"
+            },
+            {
+              "station": "春日山",
+              "departure": "10:24"
+            },
+            {
+              "station": "直江津",
+              "departure": "10:29"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "二本木",
+          "dest": "直江津",
+          "startTime": "09:56",
+          "endTime": "10:29",
+          "no": "2325M"
+        },
+        {
+          "id": "上り2349M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "10:13"
+            },
+            {
+              "station": "関山",
+              "departure": "10:22"
+            },
+            {
+              "station": "二本木",
+              "departure": "10:29"
+            },
+            {
+              "station": "新井",
+              "departure": "10:43"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:47"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:52",
+              "departure": "10:53"
+            },
+            {
+              "station": "南高田",
+              "departure": "10:56"
+            },
+            {
+              "station": "高田",
+              "departure": "11:00"
+            },
+            {
+              "station": "春日山",
+              "departure": "11:04"
+            },
+            {
+              "station": "直江津",
+              "departure": "11:09"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "10:13",
+          "endTime": "11:09",
+          "no": "2349M"
+        },
+        {
+          "id": "上り2351M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "12:07"
+            },
+            {
+              "station": "関山",
+              "departure": "12:16"
+            },
+            {
+              "station": "二本木",
+              "departure": "12:24"
+            },
+            {
+              "station": "新井",
+              "departure": "12:32"
+            },
+            {
+              "station": "北新井",
+              "departure": "12:36"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "12:40",
+              "departure": "12:41"
+            },
+            {
+              "station": "南高田",
+              "departure": "12:44"
+            },
+            {
+              "station": "高田",
+              "departure": "12:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "12:52"
+            },
+            {
+              "station": "直江津",
+              "departure": "12:57"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "12:07",
+          "endTime": "12:57",
+          "no": "2351M"
+        },
+        {
+          "id": "上り2353M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "13:01"
+            },
+            {
+              "station": "関山",
+              "departure": "13:10"
+            },
+            {
+              "station": "二本木",
+              "departure": "13:17"
+            },
+            {
+              "station": "新井",
+              "departure": "13:26"
+            },
+            {
+              "station": "北新井",
+              "departure": "13:30"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "13:34",
+              "departure": "13:35"
+            },
+            {
+              "station": "南高田",
+              "departure": "13:38"
+            },
+            {
+              "station": "高田",
+              "departure": "13:42"
+            },
+            {
+              "station": "春日山",
+              "departure": "13:47"
+            },
+            {
+              "station": "直江津",
+              "departure": "13:52"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "13:01",
+          "endTime": "13:52",
+          "no": "2353M"
+        },
+        {
+          "id": "上り2329M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "14:21"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:25"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "14:30",
+              "departure": "14:31"
+            },
+            {
+              "station": "南高田",
+              "departure": "14:34"
+            },
+            {
+              "station": "高田",
+              "departure": "14:37"
+            },
+            {
+              "station": "春日山",
+              "departure": "14:41"
+            },
+            {
+              "station": "直江津",
+              "departure": "14:46"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "14:21",
+          "endTime": "14:46",
+          "no": "2329M"
+        },
+        {
+          "id": "上り2355M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "15:09"
+            },
+            {
+              "station": "関山",
+              "departure": "15:19"
+            },
+            {
+              "station": "二本木",
+              "departure": "15:30"
+            },
+            {
+              "station": "新井",
+              "departure": "15:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:46",
+              "departure": "15:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:50"
+            },
+            {
+              "station": "高田",
+              "departure": "15:53"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:58"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "15:09",
+          "endTime": "16:03",
+          "no": "2355M"
+        },
+        {
+          "id": "上り2331M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "15:52"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:56"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:00",
+              "departure": "16:05"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:09"
+            },
+            {
+              "station": "高田",
+              "departure": "16:16"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:20"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:25"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "15:52",
+          "endTime": "16:25",
+          "no": "2331M"
+        },
+        {
+          "id": "上り2357M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "15:43"
+            },
+            {
+              "station": "関山",
+              "departure": "15:57"
+            },
+            {
+              "station": "二本木",
+              "departure": "16:19"
+            },
+            {
+              "station": "新井",
+              "departure": "16:28"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:32"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:35",
+              "departure": "16:36"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:39"
+            },
+            {
+              "station": "高田",
+              "departure": "16:43"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:47"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:52"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "15:43",
+          "endTime": "16:52",
+          "no": "2357M"
+        },
+        {
+          "id": "上り2333M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "16:58"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:02"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:07",
+              "departure": "17:08"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:12"
+            },
+            {
+              "station": "高田",
+              "departure": "17:16"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:20"
+            },
+            {
+              "station": "直江津",
+              "departure": "17:25"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "16:58",
+          "endTime": "17:25",
+          "no": "2333M"
+        },
+        {
+          "id": "上り2359M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "17:05"
+            },
+            {
+              "station": "関山",
+              "departure": "17:15"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:23"
+            },
+            {
+              "station": "新井",
+              "departure": "17:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:35"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:38",
+              "departure": "17:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:42"
+            },
+            {
+              "station": "高田",
+              "departure": "17:45"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:50"
+            },
+            {
+              "station": "直江津",
+              "departure": "17:55"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "17:05",
+          "endTime": "17:55",
+          "no": "2359M"
+        },
+        {
+          "id": "上り2361M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "17:54"
+            },
+            {
+              "station": "関山",
+              "departure": "18:03"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:11"
+            },
+            {
+              "station": "新井",
+              "departure": "18:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:35"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:39",
+              "departure": "18:40"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:43"
+            },
+            {
+              "station": "高田",
+              "departure": "18:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:52"
+            },
+            {
+              "station": "直江津",
+              "departure": "18:57"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "17:54",
+          "endTime": "18:57",
+          "no": "2361M"
+        },
+        {
+          "id": "上り2363M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "18:27"
+            },
+            {
+              "station": "関山",
+              "departure": "18:36"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:44"
+            },
+            {
+              "station": "新井",
+              "departure": "18:52"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:56"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:00",
+              "departure": "19:01"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:04"
+            },
+            {
+              "station": "高田",
+              "departure": "19:07"
+            },
+            {
+              "station": "春日山",
+              "departure": "19:12"
+            },
+            {
+              "station": "直江津",
+              "departure": "19:17"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "18:27",
+          "endTime": "19:17",
+          "no": "2363M"
+        },
+        {
+          "id": "上り2365M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "19:17"
+            },
+            {
+              "station": "関山",
+              "departure": "19:26"
+            },
+            {
+              "station": "二本木",
+              "departure": "19:34"
+            },
+            {
+              "station": "新井",
+              "departure": "19:45"
+            },
+            {
+              "station": "北新井",
+              "departure": "19:49"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:53",
+              "departure": "19:56"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:59"
+            },
+            {
+              "station": "高田",
+              "departure": "20:03"
+            },
+            {
+              "station": "春日山",
+              "departure": "20:07"
+            },
+            {
+              "station": "直江津",
+              "departure": "20:12"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "19:17",
+          "endTime": "20:12",
+          "no": "2365M"
+        },
+        {
+          "id": "上り2367M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "19:47"
+            },
+            {
+              "station": "関山",
+              "departure": "20:01"
+            },
+            {
+              "station": "二本木",
+              "departure": "20:09"
+            },
+            {
+              "station": "新井",
+              "departure": "20:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "20:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "20:26",
+              "departure": "20:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "20:30"
+            },
+            {
+              "station": "高田",
+              "departure": "20:34"
+            },
+            {
+              "station": "春日山",
+              "departure": "20:38"
+            },
+            {
+              "station": "直江津",
+              "departure": "20:43"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "19:47",
+          "endTime": "20:43",
+          "no": "2367M"
+        },
+        {
+          "id": "上り2369M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "20:58"
+            },
+            {
+              "station": "関山",
+              "departure": "21:06"
+            },
+            {
+              "station": "二本木",
+              "departure": "21:14"
+            },
+            {
+              "station": "新井",
+              "departure": "21:22"
+            },
+            {
+              "station": "北新井",
+              "departure": "21:26"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "21:30",
+              "departure": "21:31"
+            },
+            {
+              "station": "南高田",
+              "departure": "21:34"
+            },
+            {
+              "station": "高田",
+              "departure": "21:38"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:42"
+            },
+            {
+              "station": "直江津",
+              "departure": "21:47"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "20:58",
+          "endTime": "21:47",
+          "no": "2369M"
+        },
+        {
+          "id": "上り2335M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "22:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:26",
+              "departure": "22:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:30"
+            },
+            {
+              "station": "高田",
+              "departure": "22:39"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:43"
+            },
+            {
+              "station": "直江津",
+              "departure": "22:48"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "22:18",
+          "endTime": "22:48",
+          "no": "2335M"
+        },
+        {
+          "id": "上り2371M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "22:13"
+            },
+            {
+              "station": "関山",
+              "departure": "22:21"
+            },
+            {
+              "station": "二本木",
+              "departure": "22:29"
+            },
+            {
+              "station": "新井",
+              "departure": "22:37"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:41"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:46",
+              "departure": "22:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:50"
+            },
+            {
+              "station": "高田",
+              "departure": "22:54"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:58"
+            },
+            {
+              "station": "直江津",
+              "departure": "23:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "22:13",
+          "endTime": "23:03",
+          "no": "2371M"
+        },
+        {
+          "id": "上り2337M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "23:03"
+            },
+            {
+              "station": "北新井",
+              "departure": "23:07"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "23:11",
+              "departure": "23:12"
+            },
+            {
+              "station": "南高田",
+              "departure": "23:15"
+            },
+            {
+              "station": "高田",
+              "departure": "23:18"
+            },
+            {
+              "station": "春日山",
+              "departure": "23:23"
+            },
+            {
+              "station": "直江津",
+              "departure": "23:28"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "23:03",
+          "endTime": "23:28",
+          "no": "2337M"
+        }
+      ]
+    },
+    "土休日": {
+      "下り": [
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:01"
+            },
+            {
+              "station": "春日山",
+              "departure": "05:06"
+            },
+            {
+              "station": "高田",
+              "departure": "05:10"
+            },
+            {
+              "station": "南高田",
+              "departure": "05:14"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "05:16",
+              "departure": "05:16"
+            },
+            {
+              "station": "北新井",
+              "departure": "05:20"
+            },
+            {
+              "station": "新井",
+              "departure": "05:24"
+            },
+            {
+              "station": "二本木",
+              "departure": "05:32"
+            },
+            {
+              "station": "関山",
+              "departure": "05:41"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "05:49"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "05:01",
+          "endTime": "05:49",
+          "no": "2340M",
+          "id": "下り2340M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "05:54"
+            },
+            {
+              "station": "春日山",
+              "departure": "05:59"
+            },
+            {
+              "station": "高田",
+              "departure": "06:03"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:06"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:10",
+              "departure": "06:11"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:14"
+            },
+            {
+              "station": "新井",
+              "departure": "06:24"
+            },
+            {
+              "station": "二本木",
+              "departure": "06:32"
+            },
+            {
+              "station": "関山",
+              "departure": "06:40"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "06:49"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "05:54",
+          "endTime": "06:49",
+          "no": "2342M",
+          "id": "下り2342M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "06:32"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:36"
+            },
+            {
+              "station": "高田",
+              "departure": "06:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:49",
+              "departure": "06:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:54"
+            },
+            {
+              "station": "新井",
+              "departure": "06:58"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "06:32",
+          "endTime": "06:58",
+          "no": "2320M",
+          "id": "下り2320M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "06:52"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:57"
+            },
+            {
+              "station": "高田",
+              "departure": "07:02"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:05"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:09",
+              "departure": "07:10"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:13"
+            },
+            {
+              "station": "新井",
+              "departure": "07:18"
+            },
+            {
+              "station": "二本木",
+              "departure": "07:29"
+            },
+            {
+              "station": "関山",
+              "departure": "07:37"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "07:46"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "06:52",
+          "endTime": "07:46",
+          "no": "2344M",
+          "id": "下り2344M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "07:09"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:14"
+            },
+            {
+              "station": "高田",
+              "departure": "07:19"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:23"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:31"
+            },
+            {
+              "station": "新井",
+              "departure": "07:35"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "07:09",
+          "endTime": "07:35",
+          "no": "2322M",
+          "id": "下り2322M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "07:44"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:49"
+            },
+            {
+              "station": "高田",
+              "departure": "07:55"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:59"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:07"
+            },
+            {
+              "station": "新井",
+              "departure": "08:10"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:19"
+            },
+            {
+              "station": "関山",
+              "departure": "08:27"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "08:36"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "07:44",
+          "endTime": "08:36",
+          "no": "2346M",
+          "id": "下り2346M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "08:12"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:16"
+            },
+            {
+              "station": "高田",
+              "departure": "08:21"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:24"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:28",
+              "departure": "08:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:42"
+            },
+            {
+              "station": "新井",
+              "departure": "08:46"
+            },
+            {
+              "station": "二本木",
+              "departure": "09:00"
+            },
+            {
+              "station": "関山",
+              "departure": "09:08"
+            },
+            {
+              "station": "妙高高原",
+              "arrival": "09:17"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "08:12",
+          "endTime": "09:17",
+          "no": "2348M",
+          "id": "下り2348M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "08:42"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:46"
+            },
+            {
+              "station": "高田",
+              "departure": "08:51"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:54"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:58",
+              "departure": "08:58"
+            },
+            {
+              "station": "北新井",
+              "departure": "09:02"
+            },
+            {
+              "station": "新井",
+              "departure": "09:06"
+            },
+            {
+              "station": "二本木",
+              "departure": "09:15"
+            },
+            {
+              "station": "関山",
+              "departure": "09:24"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "09:33"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "08:42",
+          "endTime": "09:33",
+          "no": "2324M",
+          "id": "下り2324M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "09:45"
+            },
+            {
+              "station": "春日山",
+              "departure": "09:49"
+            },
+            {
+              "station": "高田",
+              "departure": "09:54"
+            },
+            {
+              "station": "南高田",
+              "departure": "09:57"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:01",
+              "departure": "10:13"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:17"
+            },
+            {
+              "station": "新井",
+              "departure": "10:21"
+            },
+            {
+              "station": "二本木",
+              "departure": "10:31"
+            },
+            {
+              "station": "関山",
+              "departure": "10:40"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "10:48"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "id": "下り2350M",
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "09:45",
+          "endTime": "10:48",
+          "no": "2350M"
+        },
+        {
+          "id": "下り2352M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "11:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "11:38"
+            },
+            {
+              "station": "高田",
+              "departure": "11:42"
+            },
+            {
+              "station": "南高田",
+              "departure": "11:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "11:49",
+              "departure": "12:08"
+            },
+            {
+              "station": "北新井",
+              "departure": "12:12"
+            },
+            {
+              "station": "新井",
+              "departure": "12:15"
+            },
+            {
+              "station": "二本木",
+              "departure": "12:26"
+            },
+            {
+              "station": "関山",
+              "departure": "12:34"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "12:43"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "11:33",
+          "endTime": "12:43",
+          "no": "2352M"
+        },
+        {
+          "id": "下り2354M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "12:38"
+            },
+            {
+              "station": "春日山",
+              "departure": "12:43"
+            },
+            {
+              "station": "高田",
+              "departure": "12:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "12:51"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "12:54",
+              "departure": "13:09"
+            },
+            {
+              "station": "北新井",
+              "departure": "13:13"
+            },
+            {
+              "station": "新井",
+              "departure": "13:25"
+            },
+            {
+              "station": "二本木",
+              "departure": "13:34"
+            },
+            {
+              "station": "関山",
+              "departure": "13:42"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "13:51"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "12:38",
+          "endTime": "13:51",
+          "no": "2354M"
+        },
+        {
+          "id": "下り2328M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "13:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "13:38"
+            },
+            {
+              "station": "高田",
+              "departure": "13:42"
+            },
+            {
+              "station": "南高田",
+              "departure": "13:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "13:49",
+              "departure": "14:08"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:12"
+            },
+            {
+              "station": "新井",
+              "departure": "14:16"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "13:33",
+          "endTime": "14:16",
+          "no": "2328M"
+        },
+        {
+          "id": "下り2356M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "14:26"
+            },
+            {
+              "station": "春日山",
+              "departure": "14:30"
+            },
+            {
+              "station": "高田",
+              "departure": "14:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "14:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "14:50",
+              "departure": "14:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:54"
+            },
+            {
+              "station": "新井",
+              "departure": "15:00"
+            },
+            {
+              "station": "二本木",
+              "departure": "15:10"
+            },
+            {
+              "station": "関山",
+              "departure": "15:18"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "15:27"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "14:26",
+          "endTime": "15:27",
+          "no": "2356M"
+        },
+        {
+          "id": "下り2330M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "15:10"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:14"
+            },
+            {
+              "station": "高田",
+              "departure": "15:19"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:26",
+              "departure": "15:26"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:30"
+            },
+            {
+              "station": "新井",
+              "departure": "15:34"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "15:10",
+          "endTime": "15:34",
+          "no": "2330M"
+        },
+        {
+          "id": "下り2358M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "15:30"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:34"
+            },
+            {
+              "station": "高田",
+              "departure": "15:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:46",
+              "departure": "16:01"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:05"
+            },
+            {
+              "station": "新井",
+              "departure": "16:09"
+            },
+            {
+              "station": "二本木",
+              "departure": "16:17"
+            },
+            {
+              "station": "関山",
+              "departure": "16:25"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "16:34"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "15:30",
+          "endTime": "16:34",
+          "no": "2358M"
+        },
+        {
+          "id": "下り2332M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "16:03"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:08"
+            },
+            {
+              "station": "高田",
+              "departure": "16:12"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:16"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:19",
+              "departure": "16:20"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:24"
+            },
+            {
+              "station": "新井",
+              "departure": "16:28"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "16:03",
+          "endTime": "16:28",
+          "no": "2332M"
+        },
+        {
+          "id": "下り2360M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "16:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:38"
+            },
+            {
+              "station": "高田",
+              "departure": "16:43"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:46"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:50",
+              "departure": "16:50"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:54"
+            },
+            {
+              "station": "新井",
+              "departure": "16:58"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:06"
+            },
+            {
+              "station": "関山",
+              "departure": "17:15"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "17:23"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "16:33",
+          "endTime": "17:23",
+          "no": "2360M"
+        },
+        {
+          "id": "下り2362M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "17:06"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:11"
+            },
+            {
+              "station": "高田",
+              "departure": "17:15"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:18"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:22",
+              "departure": "17:23"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:27"
+            },
+            {
+              "station": "新井",
+              "departure": "17:46"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:55"
+            },
+            {
+              "station": "関山",
+              "departure": "18:03"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "18:11"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "17:06",
+          "endTime": "18:11",
+          "no": "2362M"
+        },
+        {
+          "id": "下り2364M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "17:56"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:01"
+            },
+            {
+              "station": "高田",
+              "departure": "18:07"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:10"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:14",
+              "departure": "18:15"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:18"
+            },
+            {
+              "station": "新井",
+              "departure": "18:35"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:46"
+            },
+            {
+              "station": "関山",
+              "departure": "18:54"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "19:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "17:56",
+          "endTime": "19:03",
+          "no": "2364M"
+        },
+        {
+          "id": "下り2366M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "18:37"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:42"
+            },
+            {
+              "station": "高田",
+              "departure": "18:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:50"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:53",
+              "departure": "19:02"
+            },
+            {
+              "station": "北新井",
+              "departure": "19:05"
+            },
+            {
+              "station": "新井",
+              "departure": "19:09"
+            },
+            {
+              "station": "二本木",
+              "departure": "19:18"
+            },
+            {
+              "station": "関山",
+              "departure": "19:26"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "19:35"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "18:37",
+          "endTime": "19:35",
+          "no": "2366M"
+        },
+        {
+          "id": "下り2368M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "19:39"
+            },
+            {
+              "station": "春日山",
+              "departure": "19:44"
+            },
+            {
+              "station": "高田",
+              "departure": "19:49"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:52"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:55",
+              "departure": "20:02"
+            },
+            {
+              "station": "北新井",
+              "departure": "20:06"
+            },
+            {
+              "station": "新井",
+              "departure": "20:17"
+            },
+            {
+              "station": "二本木",
+              "departure": "20:25"
+            },
+            {
+              "station": "関山",
+              "departure": "20:34"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "20:42"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "19:39",
+          "endTime": "20:42",
+          "no": "2368M"
+        },
+        {
+          "id": "下り2370M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "21:00"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:04"
+            },
+            {
+              "station": "高田",
+              "departure": "21:09"
+            },
+            {
+              "station": "南高田",
+              "departure": "21:12"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "21:15",
+              "departure": "21:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "21:35"
+            },
+            {
+              "station": "新井",
+              "departure": "21:39"
+            },
+            {
+              "station": "二本木",
+              "departure": "21:47"
+            },
+            {
+              "station": "関山",
+              "departure": "21:56"
+            },
+            {
+              "station": "妙高高原",
+              "departure": "22:04"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "妙高高原",
+          "startTime": "21:00",
+          "endTime": "22:04",
+          "no": "2370M"
+        },
+        {
+          "id": "下り2334M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "21:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:52"
+            },
+            {
+              "station": "高田",
+              "departure": "21:57"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:00"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:03",
+              "departure": "22:04"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:08"
+            },
+            {
+              "station": "新井",
+              "departure": "22:12"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "21:47",
+          "endTime": "22:12",
+          "no": "2334M"
+        },
+        {
+          "id": "下り2336M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "直江津",
+              "departure": "22:29"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:34"
+            },
+            {
+              "station": "高田",
+              "departure": "22:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:45",
+              "departure": "22:47"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:50"
+            },
+            {
+              "station": "新井",
+              "departure": "22:54"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "直江津",
+          "dest": "新井",
+          "startTime": "22:29",
+          "endTime": "22:54",
+          "no": "2336M"
+        }
+      ],
+      "上り": [
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "05:54"
+            },
+            {
+              "station": "関山",
+              "departure": "06:02"
+            },
+            {
+              "station": "二本木",
+              "departure": "06:10"
+            },
+            {
+              "station": "新井",
+              "departure": "06:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "06:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "06:27",
+              "departure": "06:34"
+            },
+            {
+              "station": "南高田",
+              "departure": "06:37"
+            },
+            {
+              "station": "高田",
+              "departure": "06:41"
+            },
+            {
+              "station": "春日山",
+              "departure": "06:45"
+            },
+            {
+              "station": "直江津",
+              "departure": "06:50"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "id": "上り2341M",
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "05:54",
+          "endTime": "06:50",
+          "no": "2341M"
+        },
+        {
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "07:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:27",
+              "departure": "07:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:30"
+            },
+            {
+              "station": "高田",
+              "departure": "07:34"
+            },
+            {
+              "station": "春日山",
+              "departure": "07:38"
+            },
+            {
+              "station": "直江津",
+              "departure": "07:44"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "id": "上り2321M",
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "07:18",
+          "endTime": "07:44",
+          "no": "2321M"
+        },
+        {
+          "id": "上り2343M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "07:09"
+            },
+            {
+              "station": "関山",
+              "departure": "07:18"
+            },
+            {
+              "station": "二本木",
+              "departure": "07:27"
+            },
+            {
+              "station": "新井",
+              "departure": "07:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "07:47",
+              "departure": "07:49"
+            },
+            {
+              "station": "南高田",
+              "departure": "07:52"
+            },
+            {
+              "station": "高田",
+              "departure": "07:55"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:00"
+            },
+            {
+              "station": "直江津",
+              "departure": "08:05"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "07:09",
+          "endTime": "08:05",
+          "no": "2343M"
+        },
+        {
+          "id": "上り2323M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "07:53"
+            },
+            {
+              "station": "北新井",
+              "departure": "07:57"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:02",
+              "departure": "08:03"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:06"
+            },
+            {
+              "station": "高田",
+              "departure": "08:22"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:26"
+            },
+            {
+              "station": "直江津",
+              "departure": "08:31"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "07:53",
+          "endTime": "08:31",
+          "no": "2323M"
+        },
+        {
+          "id": "上り2345M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "08:01"
+            },
+            {
+              "station": "関山",
+              "departure": "08:11"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:21"
+            },
+            {
+              "station": "新井",
+              "departure": "08:29"
+            },
+            {
+              "station": "北新井",
+              "departure": "08:33"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "08:37",
+              "departure": "08:38"
+            },
+            {
+              "station": "南高田",
+              "departure": "08:41"
+            },
+            {
+              "station": "高田",
+              "departure": "08:52"
+            },
+            {
+              "station": "春日山",
+              "departure": "08:56"
+            },
+            {
+              "station": "直江津",
+              "departure": "09:01"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "08:01",
+          "endTime": "09:01",
+          "no": "2345M"
+        },
+        {
+          "id": "上り2347M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "08:41"
+            },
+            {
+              "station": "関山",
+              "departure": "08:50"
+            },
+            {
+              "station": "二本木",
+              "departure": "08:58"
+            },
+            {
+              "station": "新井",
+              "departure": "09:06"
+            },
+            {
+              "station": "北新井",
+              "departure": "09:10"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "09:14",
+              "departure": "09:16"
+            },
+            {
+              "station": "南高田",
+              "departure": "09:19"
+            },
+            {
+              "station": "高田",
+              "departure": "09:33"
+            },
+            {
+              "station": "春日山",
+              "departure": "09:37"
+            },
+            {
+              "station": "直江津",
+              "departure": "09:42"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "08:41",
+          "endTime": "09:42",
+          "no": "2347M"
+        },
+        {
+          "id": "上り8347M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "09:39"
+            },
+            {
+              "station": "関山",
+              "departure": "09:48"
+            },
+            {
+              "station": "二本木",
+              "departure": "09:56"
+            },
+            {
+              "station": "新井",
+              "departure": "10:04"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:08"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:13",
+              "departure": "10:13"
+            },
+            {
+              "station": "南高田",
+              "departure": "10:16"
+            },
+            {
+              "station": "高田",
+              "departure": "10:20"
+            },
+            {
+              "station": "春日山",
+              "departure": "10:24"
+            },
+            {
+              "station": "直江津",
+              "departure": "10:29"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "09:39",
+          "endTime": "10:29",
+          "no": "8347M"
+        },
+        {
+          "id": "上り2349M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "10:13"
+            },
+            {
+              "station": "関山",
+              "departure": "10:22"
+            },
+            {
+              "station": "二本木",
+              "departure": "10:29"
+            },
+            {
+              "station": "新井",
+              "departure": "10:43"
+            },
+            {
+              "station": "北新井",
+              "departure": "10:47"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "10:52",
+              "departure": "10:53"
+            },
+            {
+              "station": "南高田",
+              "departure": "10:56"
+            },
+            {
+              "station": "高田",
+              "departure": "11:00"
+            },
+            {
+              "station": "春日山",
+              "departure": "11:04"
+            },
+            {
+              "station": "直江津",
+              "departure": "11:09"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "10:13",
+          "endTime": "11:09",
+          "no": "2349M"
+        },
+        {
+          "id": "上り2351M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "12:07"
+            },
+            {
+              "station": "関山",
+              "departure": "12:16"
+            },
+            {
+              "station": "二本木",
+              "departure": "12:24"
+            },
+            {
+              "station": "新井",
+              "departure": "12:32"
+            },
+            {
+              "station": "北新井",
+              "departure": "12:36"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "12:40",
+              "departure": "12:41"
+            },
+            {
+              "station": "南高田",
+              "departure": "12:44"
+            },
+            {
+              "station": "高田",
+              "departure": "12:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "12:52"
+            },
+            {
+              "station": "直江津",
+              "departure": "12:57"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "12:07",
+          "endTime": "12:57",
+          "no": "2351M"
+        },
+        {
+          "id": "上り2353M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "13:01"
+            },
+            {
+              "station": "関山",
+              "departure": "13:10"
+            },
+            {
+              "station": "二本木",
+              "departure": "13:17"
+            },
+            {
+              "station": "新井",
+              "departure": "13:26"
+            },
+            {
+              "station": "北新井",
+              "departure": "13:30"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "13:34",
+              "departure": "13:35"
+            },
+            {
+              "station": "南高田",
+              "departure": "13:38"
+            },
+            {
+              "station": "高田",
+              "departure": "13:42"
+            },
+            {
+              "station": "春日山",
+              "departure": "13:47"
+            },
+            {
+              "station": "直江津",
+              "departure": "13:52"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "13:01",
+          "endTime": "13:52",
+          "no": "2353M"
+        },
+        {
+          "id": "上り2329M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "14:21"
+            },
+            {
+              "station": "北新井",
+              "departure": "14:25"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "14:30",
+              "departure": "14:31"
+            },
+            {
+              "station": "南高田",
+              "departure": "14:34"
+            },
+            {
+              "station": "高田",
+              "departure": "14:37"
+            },
+            {
+              "station": "春日山",
+              "departure": "14:41"
+            },
+            {
+              "station": "直江津",
+              "departure": "14:46"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "14:21",
+          "endTime": "14:46",
+          "no": "2329M"
+        },
+        {
+          "id": "上り2355M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "15:09"
+            },
+            {
+              "station": "関山",
+              "departure": "15:19"
+            },
+            {
+              "station": "二本木",
+              "departure": "15:30"
+            },
+            {
+              "station": "新井",
+              "departure": "15:38"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:42"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "15:46",
+              "departure": "15:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "15:50"
+            },
+            {
+              "station": "高田",
+              "departure": "15:53"
+            },
+            {
+              "station": "春日山",
+              "departure": "15:58"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "15:09",
+          "endTime": "16:03",
+          "no": "2355M"
+        },
+        {
+          "id": "上り2331M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "15:52"
+            },
+            {
+              "station": "北新井",
+              "departure": "15:56"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:00",
+              "departure": "16:05"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:09"
+            },
+            {
+              "station": "高田",
+              "departure": "16:16"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:20"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:25"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "15:52",
+          "endTime": "16:25",
+          "no": "2331M"
+        },
+        {
+          "id": "上り2357M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "15:43"
+            },
+            {
+              "station": "関山",
+              "departure": "15:57"
+            },
+            {
+              "station": "二本木",
+              "departure": "16:19"
+            },
+            {
+              "station": "新井",
+              "departure": "16:28"
+            },
+            {
+              "station": "北新井",
+              "departure": "16:32"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "16:35",
+              "departure": "16:36"
+            },
+            {
+              "station": "南高田",
+              "departure": "16:39"
+            },
+            {
+              "station": "高田",
+              "departure": "16:43"
+            },
+            {
+              "station": "春日山",
+              "departure": "16:47"
+            },
+            {
+              "station": "直江津",
+              "departure": "16:52"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "15:43",
+          "endTime": "16:52",
+          "no": "2357M"
+        },
+        {
+          "id": "上り2333M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "16:58"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:02"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:07",
+              "departure": "17:08"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:12"
+            },
+            {
+              "station": "高田",
+              "departure": "17:16"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:20"
+            },
+            {
+              "station": "直江津",
+              "departure": "17:25"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "16:58",
+          "endTime": "17:25",
+          "no": "2333M"
+        },
+        {
+          "id": "上り2359M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "17:05"
+            },
+            {
+              "station": "関山",
+              "departure": "17:15"
+            },
+            {
+              "station": "二本木",
+              "departure": "17:23"
+            },
+            {
+              "station": "新井",
+              "departure": "17:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "17:35"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "17:38",
+              "departure": "17:39"
+            },
+            {
+              "station": "南高田",
+              "departure": "17:42"
+            },
+            {
+              "station": "高田",
+              "departure": "17:45"
+            },
+            {
+              "station": "春日山",
+              "departure": "17:50"
+            },
+            {
+              "station": "直江津",
+              "departure": "17:55"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "17:05",
+          "endTime": "17:55",
+          "no": "2359M"
+        },
+        {
+          "id": "上り2361M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "17:54"
+            },
+            {
+              "station": "関山",
+              "departure": "18:03"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:11"
+            },
+            {
+              "station": "新井",
+              "departure": "18:31"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:35"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "18:39",
+              "departure": "18:40"
+            },
+            {
+              "station": "南高田",
+              "departure": "18:43"
+            },
+            {
+              "station": "高田",
+              "departure": "18:47"
+            },
+            {
+              "station": "春日山",
+              "departure": "18:52"
+            },
+            {
+              "station": "直江津",
+              "departure": "18:57"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "17:54",
+          "endTime": "18:57",
+          "no": "2361M"
+        },
+        {
+          "id": "上り2363M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "18:27"
+            },
+            {
+              "station": "関山",
+              "departure": "18:36"
+            },
+            {
+              "station": "二本木",
+              "departure": "18:44"
+            },
+            {
+              "station": "新井",
+              "departure": "18:52"
+            },
+            {
+              "station": "北新井",
+              "departure": "18:56"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:00",
+              "departure": "19:01"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:04"
+            },
+            {
+              "station": "高田",
+              "departure": "19:07"
+            },
+            {
+              "station": "春日山",
+              "departure": "19:12"
+            },
+            {
+              "station": "直江津",
+              "departure": "19:17"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "18:27",
+          "endTime": "19:17",
+          "no": "2363M"
+        },
+        {
+          "id": "上り2365M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "19:17"
+            },
+            {
+              "station": "関山",
+              "departure": "19:26"
+            },
+            {
+              "station": "二本木",
+              "departure": "19:34"
+            },
+            {
+              "station": "新井",
+              "departure": "19:45"
+            },
+            {
+              "station": "北新井",
+              "departure": "19:49"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "19:53",
+              "departure": "19:56"
+            },
+            {
+              "station": "南高田",
+              "departure": "19:59"
+            },
+            {
+              "station": "高田",
+              "departure": "20:03"
+            },
+            {
+              "station": "春日山",
+              "departure": "20:07"
+            },
+            {
+              "station": "直江津",
+              "departure": "20:12"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "19:17",
+          "endTime": "20:12",
+          "no": "2365M"
+        },
+        {
+          "id": "上り2367M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "19:47"
+            },
+            {
+              "station": "関山",
+              "departure": "20:01"
+            },
+            {
+              "station": "二本木",
+              "departure": "20:09"
+            },
+            {
+              "station": "新井",
+              "departure": "20:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "20:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "20:26",
+              "departure": "20:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "20:30"
+            },
+            {
+              "station": "高田",
+              "departure": "20:34"
+            },
+            {
+              "station": "春日山",
+              "departure": "20:38"
+            },
+            {
+              "station": "直江津",
+              "departure": "20:43"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "19:47",
+          "endTime": "20:43",
+          "no": "2367M"
+        },
+        {
+          "id": "上り2369M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "20:58"
+            },
+            {
+              "station": "関山",
+              "departure": "21:06"
+            },
+            {
+              "station": "二本木",
+              "departure": "21:14"
+            },
+            {
+              "station": "新井",
+              "departure": "21:22"
+            },
+            {
+              "station": "北新井",
+              "departure": "21:26"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "21:30",
+              "departure": "21:31"
+            },
+            {
+              "station": "南高田",
+              "departure": "21:34"
+            },
+            {
+              "station": "高田",
+              "departure": "21:38"
+            },
+            {
+              "station": "春日山",
+              "departure": "21:42"
+            },
+            {
+              "station": "直江津",
+              "departure": "21:47"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "20:58",
+          "endTime": "21:47",
+          "no": "2369M"
+        },
+        {
+          "id": "上り2335M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "22:18"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:22"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:26",
+              "departure": "22:27"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:30"
+            },
+            {
+              "station": "高田",
+              "departure": "22:39"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:43"
+            },
+            {
+              "station": "直江津",
+              "departure": "22:48"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "22:18",
+          "endTime": "22:48",
+          "no": "2335M"
+        },
+        {
+          "id": "上り2371M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "妙高高原",
+              "departure": "22:13"
+            },
+            {
+              "station": "関山",
+              "departure": "22:21"
+            },
+            {
+              "station": "二本木",
+              "departure": "22:29"
+            },
+            {
+              "station": "新井",
+              "departure": "22:37"
+            },
+            {
+              "station": "北新井",
+              "departure": "22:41"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "22:46",
+              "departure": "22:47"
+            },
+            {
+              "station": "南高田",
+              "departure": "22:50"
+            },
+            {
+              "station": "高田",
+              "departure": "22:54"
+            },
+            {
+              "station": "春日山",
+              "departure": "22:58"
+            },
+            {
+              "station": "直江津",
+              "departure": "23:03"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "妙高高原",
+          "dest": "直江津",
+          "startTime": "22:13",
+          "endTime": "23:03",
+          "no": "2371M"
+        },
+        {
+          "id": "上り2337M",
+          "cars": 2,
+          "stops": [
+            {
+              "station": "新井",
+              "departure": "23:03"
+            },
+            {
+              "station": "北新井",
+              "departure": "23:07"
+            },
+            {
+              "station": "上越妙高",
+              "arrival": "23:11",
+              "departure": "23:12"
+            },
+            {
+              "station": "南高田",
+              "departure": "23:15"
+            },
+            {
+              "station": "高田",
+              "departure": "23:18"
+            },
+            {
+              "station": "春日山",
+              "departure": "23:23"
+            },
+            {
+              "station": "直江津",
+              "departure": "23:28"
+            }
+          ],
+          "servedLineNames": [
+            "妙高はねうまライン"
+          ],
+          "start": "新井",
+          "dest": "直江津",
+          "startTime": "23:03",
+          "endTime": "23:28",
+          "no": "2337M"
+        }
+      ]
+    }
+  },
+  "operationChains": {
+    "平日": [
+      [
+        "下り2340M",
+        "上り2341M",
+        "下り2344M",
+        "上り2345M",
+        "下り2352M",
+        "上り2353M",
+        "下り2358M",
+        "上り2359M",
+        "下り2368M",
+        "上り2369M"
+      ],
+      [
+        "下り2342M",
+        "上り2343M",
+        "下り2324M",
+        "上り2325M",
+        "下り2328M",
+        "上り2329M",
+        "下り2332M",
+        "上り2333M",
+        "下り2366M",
+        "上り2367M"
+      ],
+      [
+        "下り2320M",
+        "上り2321M",
+        "下り2348M",
+        "上り2349M",
+        "下り2356M",
+        "上り2357M",
+        "下り2364M",
+        "上り2365M",
+        "下り2336M",
+        "上り2337M"
+      ],
+      [
+        "下り2322M",
+        "上り2323M",
+        "下り2350M",
+        "上り2351M",
+        "下り2330M",
+        "上り2331M",
+        "下り2362M",
+        "上り2363M",
+        "下り2334M",
+        "上り2335M"
+      ],
+      [
+        "下り2346M",
+        "上り2347M",
+        "下り2354M",
+        "上り2355M",
+        "下り2360M",
+        "上り2361M",
+        "下り2370M",
+        "上り2371M"
+      ]
+    ],
+    "土休日": [
+      [
+        "下り2340M",
+        "上り2341M",
+        "下り2344M",
+        "上り2345M",
+        "下り2352M",
+        "上り2353M",
+        "下り2358M",
+        "上り2359M",
+        "下り2368M",
+        "上り2369M"
+      ],
+      [
+        "下り2342M",
+        "上り2343M",
+        "下り2324M",
+        "上り2349M",
+        "下り2356M",
+        "上り2357M",
+        "下り2364M",
+        "上り2365M",
+        "下り2336M",
+        "上り2337M"
+      ],
+      [
+        "下り2320M",
+        "上り2321M",
+        "下り2348M",
+        "上り8347M",
+        "下り2328M",
+        "上り2329M",
+        "下り2332M",
+        "上り2333M",
+        "下り2366M",
+        "上り2367M"
+      ],
+      [
+        "下り2322M",
+        "上り2323M",
+        "下り2350M",
+        "上り2351M",
+        "下り2330M",
+        "上り2331M",
+        "下り2362M",
+        "上り2363M",
+        "下り2334M",
+        "上り2335M"
+      ],
+      [
+        "下り2346M",
+        "上り2347M",
+        "下り2354M",
+        "上り2355M",
+        "下り2360M",
+        "上り2361M",
+        "下り2370M",
+        "上り2371M"
+      ]
+    ]
+  },
+  "formations": [
+    {
+      "type": "ET127系",
+      "items": [
+        {
+          "formation": "V1",
+          "cars": [
+            "クモハET127-1",
+            "クハET126-1"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V1",
+          "carCount": 2
+        },
+        {
+          "formation": "V2",
+          "cars": [
+            "クモハET127-2",
+            "クハET126-2"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V2",
+          "carCount": 2
+        },
+        {
+          "formation": "V3",
+          "cars": [
+            "クモハET127-3",
+            "クハET126-3"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V3",
+          "carCount": 2
+        },
+        {
+          "formation": "V4",
+          "cars": [
+            "クモハET127-4",
+            "クハET126-4"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V4",
+          "carCount": 2
+        },
+        {
+          "formation": "V5",
+          "cars": [
+            "クモハET127-5",
+            "クハET126-5"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V5",
+          "carCount": 2
+        },
+        {
+          "formation": "V6",
+          "cars": [
+            "クモハET127-6",
+            "クハET126-6"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V6",
+          "carCount": 2
+        },
+        {
+          "formation": "V7",
+          "cars": [
+            "クモハET127-7",
+            "クハET126-7"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V7",
+          "carCount": 2
+        },
+        {
+          "formation": "V8",
+          "cars": [
+            "クモハET127-8",
+            "クハET126-8"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V8",
+          "carCount": 2
+        },
+        {
+          "formation": "V9",
+          "cars": [
+            "クモハET127-9",
+            "クハET126-9"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V9",
+          "carCount": 2
+        },
+        {
+          "formation": "V10",
+          "cars": [
+            "クモハET127-10",
+            "クハET126-10"
+          ],
+          "weakCoolingCars": [],
+          "womenOnlyCars": [],
+          "img": "ET127_V10",
+          "carCount": 2
+        }
+      ],
+      "showTypeOption": false
+    }
+  ],
+  "noImage": "ET127_noimage",
+  "_timetableEditor": {
+    "trainTypes": [
+      {
+        "name": "普通",
+        "stopModes": {}
+      }
+    ]
+  }
+}
